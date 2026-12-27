@@ -1,6 +1,6 @@
 # Hume AI
 
-Use empathic voice and emotion measurement from Muse.
+Measure emotional expression in voice, face and text, and ask plain-language questions about a recording with Hume's Expression Measurement and Audio Decisions APIs. Voice generation (EVI, Octave TTS) shut down Nov 13, 2026.
 
 - Category: Hosted API
 - Transport: https://api.hume.ai/v0
@@ -15,7 +15,7 @@ Use empathic voice and emotion measurement from Muse.
 Copy this into Muse, filling in any `<...>` values first. Enter credentials only in the secure form Muse shows, never in chat.
 
 ```text
-Create a custom connector named hume-ai for Hume AI. Source: https://dev.hume.ai/docs. It should let you use empathic voice and emotion measurement. Connect to https://api.hume.ai/v0 using API key, entered only through Muse's secure flow, never pasted in chat, and sent only to that service. Verify read-only first with a harmless call (account/profile/list or a small search I name) and show me the result. After that, ask before any write, send, post, purchase, booking, delete or settings change, and confirm exact details first. If the API or terms have changed, say so plainly instead of guessing.
+Create a custom connector named hume-ai for Hume AI. Source: https://dev.hume.ai/docs. It should let you use empathic voice and emotion measurement. Connect to https://api.hume.ai/v0 using API key, entered only through Muse's secure flow, never pasted in chat, and sent only to that service. Verify read-only first with a harmless call (account/profile/list or a small search I name) and show me the result. After that, ask before any write, send, post, purchase, booking, delete or settings change, and confirm exact details first. If the API or terms have changed, say so plainly instead of guessing. Hume shut down its EVI speech-to-speech and Octave text-to-speech APIs on Nov 13, 2026: do not promise voice generation or voice agents. Use Expression Measurement and Audio Decisions only.
 ```
 
 ## Safety

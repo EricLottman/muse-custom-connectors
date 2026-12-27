@@ -1,6 +1,6 @@
 # Upstash
 
-Use serverless Redis, Kafka and QStash from Muse.
+Use serverless Redis and QStash from Muse.
 
 - Category: Hosted API
 - Transport: https://api.upstash.com/v2
@@ -15,7 +15,7 @@ Use serverless Redis, Kafka and QStash from Muse.
 Copy this into Muse, filling in any `<...>` values first. Enter credentials only in the secure form Muse shows, never in chat.
 
 ```text
-Create a custom connector named upstash for Upstash. Source: https://upstash.com/docs/devops/developer-api. It should let you use serverless Redis, Kafka and QStash. Connect to https://api.upstash.com/v2 using email and API key, entered only through Muse's secure flow, never pasted in chat, and sent only to that service. Verify read-only first with a harmless call (account/profile/list or a small search I name) and show me the result. After that, ask before any write, send, post, purchase, booking, delete or settings change, and confirm exact details first. If the API or terms have changed, say so plainly instead of guessing.
+Create a custom connector named upstash for Upstash. Source: https://upstash.com/docs/devops/developer-api. It should let you use serverless Redis and QStash. Connect to https://api.upstash.com/v2 using email and API key, entered only through Muse's secure flow, never pasted in chat, and sent only to that service. Verify read-only first with a harmless call (account/profile/list or a small search I name) and show me the result. After that, ask before any write, send, post, purchase, booking, delete or settings change, and confirm exact details first. If the API or terms have changed, say so plainly instead of guessing.
 ```
 
 ## Safety

@@ -34,7 +34,6 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | --- | --- | --- | --- |
 | [Actual Budget](recipes/actual-budget.md) | Self-hosted | Server password or token through the secure flow | Community recipe, unverified |
 | [Alpha Vantage](recipes/alphavantage.md) | Hosted API | Free API key | Community recipe, unverified |
-| [Amadeus](recipes/amadeus.md) | Hosted API | API key and secret (OAuth) | Community recipe, unverified |
 | [Amap (Gaode Maps)](recipes/amap.md) | Community package | API key as the key query parameter | Community, live-tested by author |
 | [Anthropic API](recipes/anthropic.md) | Hosted API | API key | Community recipe, unverified |
 | [Apollo.io](recipes/apollo.md) | Hosted API | API key | Community recipe, unverified |
@@ -46,7 +45,6 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Audiobookshelf](recipes/audiobookshelf.md) | Self-hosted | API token through the secure flow | Community recipe, unverified |
 | [Baby Papago (Taiwan)](recipes/baby-papago.md) | Hosted MCP | None | Community recipe, unverified |
 | [Beatoven.ai](recipes/beatoven.md) | Hosted API | API key | Community recipe, unverified |
-| [Black Forest Labs (FLUX)](recipes/black-forest-labs.md) | Hosted API | API key | Community recipe, unverified |
 | [Blotato](recipes/blotato.md) | Hosted MCP | API key in blotato-api-key header | Official vendor guide |
 | [Blender (MCP for Blender)](recipes/blender.md) | Community package | None, private tailnet only | Community recipe, unverified |
 | [Bluesky](recipes/bluesky.md) | Hosted API | App password | Community recipe, unverified |
@@ -152,7 +150,6 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Pi Muse Connector](recipes/pi-muse-connector.md) | Community package | Provider key | Community, link only, high risk |
 | [Pipedrive](recipes/pipedrive.md) | Hosted API | API token | Community recipe, unverified |
 | [Plain](recipes/plain.md) | Hosted API | API key | Community recipe, unverified |
-| [PlayHT](recipes/playht.md) | Hosted API | API key and user ID | Community recipe, unverified |
 | [Plex](recipes/plex.md) | Self-hosted | Plex token | Community recipe, unverified |
 | [Podbean](recipes/podbean.md) | Hosted API | OAuth client credentials | Community recipe, unverified |
 | [Polar](recipes/polar.md) | Hosted API | Organization token as Bearer header | Community recipe, unverified |
