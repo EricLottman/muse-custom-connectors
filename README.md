@@ -24,8 +24,10 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 
 | Connector | Category | Auth | Maturity |
 | --- | --- | --- | --- |
+| [Actual Budget](recipes/actual-budget.md) | Self-hosted | Server password or token through the secure flow | Community recipe, unverified |
 | [Amap (Gaode Maps)](recipes/amap.md) | Community package | API key as the key query parameter | Community, live-tested by author |
 | [Arcade](recipes/arcade.md) | Hosted MCP | OAuth sign-in | Official vendor guide |
+| [Audiobookshelf](recipes/audiobookshelf.md) | Self-hosted | API token through the secure flow | Community recipe, unverified |
 | [Baby Papago (Taiwan)](recipes/baby-papago.md) | Hosted MCP | None | Community recipe, unverified |
 | [Blotato](recipes/blotato.md) | Hosted MCP | API key in blotato-api-key header | Official vendor guide |
 | [Blender (MCP for Blender)](recipes/blender.md) | Community package | None, private tailnet only | Community recipe, unverified |
@@ -36,7 +38,9 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [DeepWiki](recipes/deepwiki.md) | Hosted MCP | None | Community recipe, unverified |
 | [Desktop Commander Remote](recipes/desktop-commander-remote.md) | Hosted MCP | OAuth sign-in | Community recipe, unverified |
 | [FODMAP Checker](recipes/fodmap-checker.md) | Community package | None, public data | Community recipe, unverified |
+| [Frankfurter Exchange Rates](recipes/frankfurter.md) | Hosted API | None | Community recipe, unverified |
 | [Free Recipes (TheMealDB)](recipes/themealdb.md) | Hosted API | None, public test key | Community recipe, unverified |
+| [Frigate](recipes/frigate.md) | Self-hosted | Frigate login or reverse-proxy auth, through the secure flow | Community recipe, unverified |
 | [Garmin](recipes/garmin.md) | Self-hosted | OAuth sign-in on your own server | Official project guide |
 | [Gemini API](recipes/gemini.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
 | [Govee Lights](recipes/govee.md) | Hosted API | API key from the Govee Home app | Community recipe, unverified |
@@ -47,10 +51,16 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Jellyfin](recipes/jellyfin.md) | Self-hosted | API key | Community recipe, unverified |
 | [macro102 textbook](recipes/macro102.md) | Hosted MCP | None | Academic project |
 | [Magnify](recipes/magnify.md) | Hosted MCP | OAuth sign-in | Community recipe, unverified |
+| [Mealie](recipes/mealie.md) | Self-hosted | API token through the secure flow | Community recipe, unverified |
 | [n8n](recipes/n8n.md) | Self-hosted | OAuth / token | Community recipe, unverified |
+| [Navidrome](recipes/navidrome.md) | Self-hosted | Username and password or token auth through the secure flow | Community recipe, unverified |
+| [Nextcloud](recipes/nextcloud.md) | Self-hosted | App password through the secure flow | Community recipe, unverified |
 | [NVIDIA NIM](recipes/nvidia-nim.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
 | [OBS Studio](recipes/obs-studio.md) | Self-hosted | WebSocket password | Community recipe, unverified |
 | [Obsidian](recipes/obsidian.md) | Self-hosted | Plugin API key as Bearer <redacted> | Community recipe, unverified |
+| [Open Food Facts](recipes/open-food-facts.md) | Hosted API | None | Community recipe, unverified |
+| [Open Library](recipes/open-library.md) | Hosted API | None | Community recipe, unverified |
+| [Open-Meteo](recipes/open-meteo.md) | Hosted API | None | Community recipe, unverified |
 | [OpenLore](recipes/openlore.md) | Self-hosted | Bearer token / OAuth | Official project guide |
 | [OpenRouter](recipes/openrouter.md) | Hosted API | API key as Bearer header | Community recipe, unverified |
 | [Paperless-ngx](recipes/paperless-ngx.md) | Self-hosted | Token | Community recipe, unverified |
@@ -60,13 +70,17 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Polar](recipes/polar.md) | Hosted API | Organization token as Bearer header | Community recipe, unverified |
 | [Ravelry (Crochet & Knitting Patterns)](recipes/ravelry.md) | Hosted API | Read-only developer credentials | Community recipe, unverified |
 | [Resend](recipes/resend.md) | Hosted API | API key as Bearer header | Community recipe, unverified |
+| [REST Countries](recipes/rest-countries.md) | Hosted API | None | Community recipe, unverified |
 | [RSS Reader](recipes/rss-reader.md) | Community package | None, public feeds | Community recipe, unverified |
 | [Seerr](recipes/seerr/README.md) | Self-hosted | API key + limited user header | Verified |
 | [Size Fit Profile](recipes/size-fit.md) | Community package | None | Community recipe, unverified |
 | [Splitwise](recipes/splitwise.md) | Community package | API key as Bearer token | Community package, code reviewed |
 | [Tapo (TP-Link)](recipes/tapo.md) | Self-hosted | TP-Link account, local network | Community recipe, unverified |
 | [TickTick](recipes/ticktick.md) | Hosted MCP | OAuth sign-in | Community recipe, unverified |
+| [Uptime Kuma](recipes/uptime-kuma.md) | Self-hosted | None for public status pages, or login through the secure flow | Community recipe, unverified |
+| [Vaultwarden](recipes/vaultwarden.md) | Self-hosted | Vault credentials through the secure flow | Community recipe, unverified |
 | [Wati](recipes/wati.md) | Hosted MCP | OAuth | Official vendor guide |
+| [Wikidata](recipes/wikidata.md) | Hosted API | None | Community recipe, unverified |
 | [YouTube comments](recipes/youtube.md) | Self-hosted | Bearer token you create | Community recipe, unverified |
 
 Machine-readable catalog: [`catalog.json`](catalog.json). The website at [muse-custom-connectors.vercel.app](https://muse-custom-connectors.vercel.app) renders it with search and Open in Muse / copy-prompt buttons; source lives in [`site/`](site/page.mjs) and is made of [Astryx](https://astryx.atmeta.com/) components, with plain-language copy and logos in [`connectors.json`](site/connectors.json). `python3 scripts/build.py` renders it to ready-made HTML in `docs/`, which Vercel and GitHub Pages serve, so visitors never download React. The site's own theme is [`theme.js`](site/theme.js); the other themes in the menu come from Astryx.

@@ -393,5 +393,123 @@
     "logo": "govee.svg",
     "size": "80%",
     "scope": "read-write"
+  },
+  "frigate": {
+    "name": "Frigate",
+    "does": "Ask who was at the door and see camera events.",
+    "need": "Frigate running at home, reachable over your tailnet.",
+    "note": "Read-only first. Footage stays on your server.",
+    "scope": "read-only"
+  },
+  "nextcloud": {
+    "name": "Nextcloud",
+    "does": "Search your files, calendar and contacts on your own server.",
+    "need": "Nextcloud with an app password.",
+    "note": "App password only, never your main password.",
+    "scope": "read-write",
+    "logo": "nextcloud.svg",
+    "size": "80%"
+  },
+  "mealie": {
+    "name": "Mealie",
+    "does": "Search your recipes, plan meals, make shopping lists.",
+    "need": "Mealie running at home with an API token.",
+    "note": "Your recipes stay on your server.",
+    "scope": "read-write",
+    "logo": "mealie.svg",
+    "size": "80%"
+  },
+  "actual-budget": {
+    "name": "Actual Budget",
+    "does": "Ask about spending and budgets from your own finance app.",
+    "need": "Actual Budget server reachable over your tailnet.",
+    "note": "Read-only first. Your money data stays home.",
+    "scope": "read-write",
+    "logo": "actual-budget.svg",
+    "size": "80%"
+  },
+  "uptime-kuma": {
+    "name": "Uptime Kuma",
+    "does": "See if your sites and services are up.",
+    "need": "Uptime Kuma with a status page.",
+    "note": "Read-only status checks.",
+    "scope": "read-only",
+    "logo": "uptime-kuma.svg",
+    "size": "80%"
+  },
+  "audiobookshelf": {
+    "name": "Audiobookshelf",
+    "does": "Browse your audiobooks and check listening progress.",
+    "need": "Audiobookshelf running at home with an API token.",
+    "note": "Your library stays on your server.",
+    "scope": "read-write",
+    "logo": "audiobookshelf.svg",
+    "size": "80%"
+  },
+  "navidrome": {
+    "name": "Navidrome",
+    "does": "Search and browse your own music library.",
+    "need": "Navidrome running at home.",
+    "note": "Your music stays on your server.",
+    "scope": "read-only",
+    "logo": "navidrome.svg",
+    "size": "80%"
+  },
+  "vaultwarden": {
+    "name": "Vaultwarden",
+    "does": "Look up logins in your own password vault.",
+    "need": "Vaultwarden reachable over your tailnet.",
+    "note": "Read-only. Passwords shown only when you ask.",
+    "scope": "read-only"
+  },
+  "open-meteo": {
+    "name": "Open-Meteo",
+    "does": "Free weather and air quality, no key needed.",
+    "need": "Nothing. No account or key.",
+    "note": "Forecasts, air quality and history.",
+    "scope": "read-only",
+    "logo": "open-meteo.svg",
+    "size": "80%"
+  },
+  "open-food-facts": {
+    "name": "Open Food Facts",
+    "does": "Check nutrition and allergens by barcode or name.",
+    "need": "Nothing. No account or key.",
+    "note": "Crowd-sourced, verify allergens on the label.",
+    "scope": "read-only",
+    "logo": "open-food-facts.svg",
+    "size": "80%"
+  },
+  "open-library": {
+    "name": "Open Library",
+    "does": "Search books, authors and editions.",
+    "need": "Nothing. No account or key.",
+    "note": "Free book data from the Internet Archive.",
+    "scope": "read-only",
+    "logo": "open-library.svg",
+    "size": "80%"
+  },
+  "wikidata": {
+    "name": "Wikidata",
+    "does": "Look up structured facts with sources.",
+    "need": "Nothing. No account or key.",
+    "note": "Facts cite their Wikidata entity.",
+    "scope": "read-only",
+    "logo": "wikidata.svg",
+    "size": "80%"
+  },
+  "frankfurter": {
+    "name": "Frankfurter Exchange Rates",
+    "does": "Convert currencies at reference rates.",
+    "need": "Nothing. No account or key.",
+    "note": "Reference rates, not trading rates.",
+    "scope": "read-only"
+  },
+  "rest-countries": {
+    "name": "REST Countries",
+    "does": "Country facts for travel planning.",
+    "need": "Nothing. No account or key.",
+    "note": "Currency, language, plugs and more.",
+    "scope": "read-only"
   }
 }
