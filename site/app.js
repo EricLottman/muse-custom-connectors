@@ -205,7 +205,7 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 
   // Hero: the example chat sets an app up, then asks it something. The steps below light up along with it.
-  const hero = $('.hero'), log = $('.log'), typed = $('.typed'), caret = $('.caret'), send = $('.send'), pause = $('[data-act=pause]');
+  const hero = $('.hero'), log = $('.log'), typed = $('.typed'), caret = $('.caret'), send = $('.send'), pauses = $$('[data-act=pause]');
   const examples = $$('.examples button[data-app]'), names = $$('.chat-app > span'), how = $$('.how li'), part = name => log.querySelector(`[data-chat=${name}]`);
   const still = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.24, 1, .4, 1)';
   const steps = ['build', 'access', 'check'].map(name => log.querySelector(`[data-step=${name}]`));
@@ -252,14 +252,19 @@
     later(t, () => play((i + 1) % examples.length));
   };
   // Play only while someone can see it. Otherwise show the finished chat, which costs nothing.
+  const paintPause = () => pauses.forEach(b => {
+    b.style.visibility = still.matches ? 'hidden' : '';
+    b.dataset.paused = paused;
+    b.setAttribute('aria-label', paused ? 'Play example' : 'Pause example');
+    b.title = paused ? 'Play example' : 'Pause example';
+  });
   const watch = () => {
-    pause.style.visibility = still.matches ? 'hidden' : '';
-    label(pause, paused ? 'Play' : 'Pause');
+    paintPause();
     const on = !paused && seen && !still.matches && !document.hidden && !dialog.open;
     if (on !== playing) { if (on) play(now); else settle(now); }
   };
-  examples.forEach((b, i) => b.addEventListener('click', () => { if (still.matches) return settle(i); paused = false; label(pause, 'Pause'); play(i); }));
-  pause.addEventListener('click', () => { paused = !paused; watch(); });
+  examples.forEach((b, i) => b.addEventListener('click', () => { if (still.matches) return settle(i); paused = false; paintPause(); play(i); }));
+  pauses.forEach(b => b.addEventListener('click', () => { paused = !paused; watch(); }));
   document.addEventListener('visibilitychange', watch);
   still.addEventListener('change', watch);
   dialog.addEventListener('close', watch); dialog.addEventListener('toggle', watch);
