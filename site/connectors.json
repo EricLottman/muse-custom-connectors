@@ -536,5 +536,1062 @@
     "scope": "read-only",
     "logo": "roblox.svg",
     "size": "80%"
+  },
+  "alphavantage": {
+    "name": "Alpha Vantage",
+    "does": "Stock, forex and crypto market data and indicators.",
+    "need": "Free API key.",
+    "note": "Read-only.",
+    "scope": "read-only"
+  },
+  "amadeus": {
+    "name": "Amadeus",
+    "does": "Flight, hotel and travel search data.",
+    "need": "API key and secret (OAuth).",
+    "note": "Read-only.",
+    "scope": "read-only"
+  },
+  "anthropic": {
+    "name": "Anthropic API",
+    "does": "Claude models for second opinions and drafting.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "you-decide"
+  },
+  "apollo": {
+    "name": "Apollo.io",
+    "does": "B2B contact and company enrichment.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "apollo.svg",
+    "size": "80%"
+  },
+  "aqara": {
+    "name": "Aqara",
+    "does": "Aqara smart-home devices and sensors.",
+    "need": "Aqara account / developer token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "ashby": {
+    "name": "Ashby",
+    "does": "Recruiting pipeline, candidates and jobs.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "ashby.svg",
+    "size": "80%"
+  },
+  "attio": {
+    "name": "Attio",
+    "does": "CRM records, people, companies and lists.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "beatoven": {
+    "name": "Beatoven.ai",
+    "does": "AI-generated background music tracks.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "beatoven.svg",
+    "size": "80%"
+  },
+  "black-forest-labs": {
+    "name": "Black Forest Labs (FLUX)",
+    "does": "FLUX image generation.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "bluesky": {
+    "name": "Bluesky",
+    "does": "Bluesky posts, feeds and profile.",
+    "need": "App password.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "bluesky.svg",
+    "size": "80%"
+  },
+  "brave-search": {
+    "name": "Brave Search",
+    "does": "Web search results from Brave's index.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "brave-search.svg",
+    "size": "80%"
+  },
+  "buttondown": {
+    "name": "Buttondown",
+    "does": "Newsletter subscribers and issues.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "buttondown.svg",
+    "size": "80%"
+  },
+  "buzzsprout": {
+    "name": "Buzzsprout",
+    "does": "Podcast episodes and stats.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "buzzsprout.svg",
+    "size": "80%"
+  },
+  "calcom": {
+    "name": "Cal.com",
+    "does": "Booking links, event types and bookings.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "cartesia": {
+    "name": "Cartesia",
+    "does": "Fast text-to-speech voices.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "cartesia.svg",
+    "size": "80%"
+  },
+  "clerk": {
+    "name": "Clerk",
+    "does": "Users and authentication for your app.",
+    "need": "Secret key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "clerk.svg",
+    "size": "80%"
+  },
+  "clickup": {
+    "name": "ClickUp",
+    "does": "Tasks, lists, spaces and docs.",
+    "need": "Personal token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "clickup.svg",
+    "size": "80%"
+  },
+  "cloudinary": {
+    "name": "Cloudinary",
+    "does": "Image and video upload, transform and delivery.",
+    "need": "API key and secret.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "cloudinary.svg",
+    "size": "80%"
+  },
+  "coda": {
+    "name": "Coda",
+    "does": "Coda docs, tables and rows.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "coda.svg",
+    "size": "80%"
+  },
+  "cohere": {
+    "name": "Cohere",
+    "does": "Cohere models, embeddings and rerank.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "you-decide",
+    "logo": "cohere.svg",
+    "size": "80%"
+  },
+  "deepgram": {
+    "name": "Deepgram",
+    "does": "Speech-to-text transcription.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "deepgram.svg",
+    "size": "80%"
+  },
+  "deepseek": {
+    "name": "DeepSeek",
+    "does": "DeepSeek models for second opinions.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "you-decide",
+    "logo": "deepseek.svg",
+    "size": "80%"
+  },
+  "devto": {
+    "name": "DEV Community",
+    "does": "DEV articles, drafts and comments.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "digitalocean": {
+    "name": "DigitalOcean",
+    "does": "Droplets, apps and cloud resources.",
+    "need": "Personal access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "digitalocean.svg",
+    "size": "80%"
+  },
+  "discord": {
+    "name": "Discord",
+    "does": "Discord servers, channels and messages via a bot.",
+    "need": "Bot token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "discord.svg",
+    "size": "80%"
+  },
+  "docusign": {
+    "name": "DocuSign",
+    "does": "Envelopes and e-signature status.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "docusign.svg",
+    "size": "80%"
+  },
+  "dub": {
+    "name": "Dub",
+    "does": "Short links and click analytics.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "ecovacs": {
+    "name": "Ecovacs",
+    "does": "Ecovacs robot vacuum status and cleaning.",
+    "need": "Ecovacs account.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "ecovacs.svg",
+    "size": "80%"
+  },
+  "elai": {
+    "name": "Elai.io",
+    "does": "AI avatar videos from text.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "etsy": {
+    "name": "Etsy",
+    "does": "Etsy shop listings, orders and receipts.",
+    "need": "API key and OAuth.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "etsy.svg",
+    "size": "80%"
+  },
+  "exa": {
+    "name": "Exa",
+    "does": "AI-native web search and contents.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "exa.svg",
+    "size": "80%"
+  },
+  "fal-ai": {
+    "name": "fal.ai",
+    "does": "Image, video and audio generation models.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "fal-ai.svg",
+    "size": "80%"
+  },
+  "firecrawl": {
+    "name": "Firecrawl",
+    "does": "Scrape and crawl websites into clean markdown.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "firecrawl.svg",
+    "size": "80%"
+  },
+  "flyio": {
+    "name": "Fly.io",
+    "does": "Fly apps, machines and deployments.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "flyio.svg",
+    "size": "80%"
+  },
+  "framer": {
+    "name": "Framer",
+    "does": "Framer sites and CMS collections.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "front": {
+    "name": "Front",
+    "does": "Shared inboxes, conversations and teammates.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "front.svg",
+    "size": "80%"
+  },
+  "gitlab": {
+    "name": "GitLab",
+    "does": "Projects, issues, merge requests and pipelines.",
+    "need": "Personal access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "gitlab.svg",
+    "size": "80%"
+  },
+  "google-nest": {
+    "name": "Google Nest",
+    "does": "Nest thermostats, cameras and doorbells.",
+    "need": "OAuth via Device Access.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "google-nest.svg",
+    "size": "80%"
+  },
+  "google-pollen": {
+    "name": "Google Pollen",
+    "does": "Pollen forecasts by location.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "google-pollen.svg",
+    "size": "80%"
+  },
+  "heygen": {
+    "name": "HeyGen",
+    "does": "AI avatar videos and translations.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "heygen.svg",
+    "size": "80%"
+  },
+  "homey": {
+    "name": "Homey",
+    "does": "Homey smart-home devices and flows.",
+    "need": "Homey API key / local token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "homey.svg",
+    "size": "80%"
+  },
+  "hubitat": {
+    "name": "Hubitat",
+    "does": "Hubitat hub devices and modes.",
+    "need": "Maker API access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "hubitat.svg",
+    "size": "80%"
+  },
+  "huggingface": {
+    "name": "Hugging Face",
+    "does": "Models, datasets, Spaces and inference.",
+    "need": "Access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "huggingface.svg",
+    "size": "80%"
+  },
+  "hume-ai": {
+    "name": "Hume AI",
+    "does": "Empathic voice and emotion measurement.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "hume-ai.svg",
+    "size": "80%"
+  },
+  "ideogram": {
+    "name": "Ideogram",
+    "does": "Image generation with strong text rendering.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "kit": {
+    "name": "Kit (ConvertKit)",
+    "does": "Email subscribers, forms and broadcasts.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "kit.svg",
+    "size": "80%"
+  },
+  "kling": {
+    "name": "Kling AI",
+    "does": "Kling video generation.",
+    "need": "Access key and secret.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "langfuse": {
+    "name": "Langfuse",
+    "does": "LLM traces, prompts and evals.",
+    "need": "Public and secret key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "langfuse.svg",
+    "size": "80%"
+  },
+  "lemon-squeezy": {
+    "name": "Lemon Squeezy",
+    "does": "Store orders, subscriptions and customers.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "lemon-squeezy.svg",
+    "size": "80%"
+  },
+  "letta": {
+    "name": "Letta",
+    "does": "Stateful AI agents with memory.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "lob": {
+    "name": "Lob",
+    "does": "Send physical mail and postcards via API.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "lob.svg",
+    "size": "80%"
+  },
+  "loops": {
+    "name": "Loops",
+    "does": "Email contacts, campaigns and loops.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "loops.svg",
+    "size": "80%"
+  },
+  "mastodon": {
+    "name": "Mastodon",
+    "does": "Mastodon posts, timelines and notifications.",
+    "need": "Access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "mastodon.svg",
+    "size": "80%"
+  },
+  "mem0": {
+    "name": "Mem0",
+    "does": "Long-term memory layer for AI apps.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "mem0.svg",
+    "size": "80%"
+  },
+  "mistral": {
+    "name": "Mistral AI",
+    "does": "Mistral models for second opinions.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "you-decide",
+    "logo": "mistral.svg",
+    "size": "80%"
+  },
+  "monday": {
+    "name": "monday.com",
+    "does": "Boards, items and updates.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "monday.svg",
+    "size": "80%"
+  },
+  "moonraker": {
+    "name": "Moonraker (Klipper)",
+    "does": "Klipper 3D printer status and control.",
+    "need": "None on LAN, or API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "moonraker.svg",
+    "size": "80%"
+  },
+  "neon": {
+    "name": "Neon",
+    "does": "Serverless Postgres projects and branches.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "neon.svg",
+    "size": "80%"
+  },
+  "netlify": {
+    "name": "Netlify",
+    "does": "Sites, deploys and forms.",
+    "need": "Personal access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "netlify.svg",
+    "size": "80%"
+  },
+  "newsapi": {
+    "name": "NewsAPI",
+    "does": "News headlines and articles search.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only"
+  },
+  "octoprint": {
+    "name": "OctoPrint",
+    "does": "3D printer status, jobs and webcam.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "octoprint.svg",
+    "size": "80%"
+  },
+  "onedrive": {
+    "name": "OneDrive",
+    "does": "OneDrive files and folders.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "onedrive.svg",
+    "size": "80%"
+  },
+  "openai": {
+    "name": "OpenAI API",
+    "does": "OpenAI models for second opinions and drafting.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "you-decide"
+  },
+  "openweathermap": {
+    "name": "OpenWeatherMap",
+    "does": "Weather, forecasts and air pollution.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "openweathermap.svg",
+    "size": "80%"
+  },
+  "oura": {
+    "name": "Oura Ring",
+    "does": "Sleep, readiness, activity and heart rate.",
+    "need": "Personal access token / OAuth.",
+    "note": "Read-only.",
+    "scope": "read-only"
+  },
+  "paddle": {
+    "name": "Paddle",
+    "does": "Payments, subscriptions and customers.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "paddle.svg",
+    "size": "80%"
+  },
+  "patreon": {
+    "name": "Patreon",
+    "does": "Campaigns, members and posts.",
+    "need": "OAuth access token.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "patreon.svg",
+    "size": "80%"
+  },
+  "perplexity": {
+    "name": "Perplexity API",
+    "does": "Search-grounded answers with citations.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "perplexity.svg",
+    "size": "80%"
+  },
+  "pexels": {
+    "name": "Pexels",
+    "does": "Free stock photos and videos.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "pexels.svg",
+    "size": "80%"
+  },
+  "pipedrive": {
+    "name": "Pipedrive",
+    "does": "Deals, people, organizations and activities.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "pipedrive.svg",
+    "size": "80%"
+  },
+  "plain": {
+    "name": "Plain",
+    "does": "Customer support threads and customers.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "plain.svg",
+    "size": "80%"
+  },
+  "playht": {
+    "name": "PlayHT",
+    "does": "Text-to-speech voices and audio.",
+    "need": "API key and user ID.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "podbean": {
+    "name": "Podbean",
+    "does": "Podcast episodes and publishing.",
+    "need": "OAuth client credentials.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "podbean.svg",
+    "size": "80%"
+  },
+  "polymarket": {
+    "name": "Polymarket",
+    "does": "Prediction market odds and events.",
+    "need": "None for public data.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "polymarket.svg",
+    "size": "80%"
+  },
+  "posthog": {
+    "name": "PostHog",
+    "does": "Product analytics, events and feature flags.",
+    "need": "Personal API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "posthog.svg",
+    "size": "80%"
+  },
+  "postmark": {
+    "name": "Postmark",
+    "does": "Transactional email sending and stats.",
+    "need": "Server token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "postmark.svg",
+    "size": "80%"
+  },
+  "printful": {
+    "name": "Printful",
+    "does": "Print-on-demand products and orders.",
+    "need": "OAuth / API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "printful.svg",
+    "size": "80%"
+  },
+  "prusa-connect": {
+    "name": "Prusa Connect",
+    "does": "Prusa printer status and jobs.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "prusa-connect.svg",
+    "size": "80%"
+  },
+  "rachio": {
+    "name": "Rachio",
+    "does": "Smart sprinkler zones and schedules.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "rachio.svg",
+    "size": "80%"
+  },
+  "railway": {
+    "name": "Railway",
+    "does": "Projects, services and deployments.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "railway.svg",
+    "size": "80%"
+  },
+  "ramp": {
+    "name": "Ramp",
+    "does": "Corporate cards, spend and bills.",
+    "need": "OAuth client credentials.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "ramp.svg",
+    "size": "80%"
+  },
+  "remove-bg": {
+    "name": "remove.bg",
+    "does": "Remove image backgrounds.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "remove-bg.svg",
+    "size": "80%"
+  },
+  "render": {
+    "name": "Render",
+    "does": "Services, deploys and jobs.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "render.svg",
+    "size": "80%"
+  },
+  "replicate": {
+    "name": "Replicate",
+    "does": "Run open image, video and language models.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "replicate.svg",
+    "size": "80%"
+  },
+  "restream": {
+    "name": "Restream",
+    "does": "Multistream channels and events.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "sendgrid": {
+    "name": "SendGrid",
+    "does": "Email sending, lists and stats.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "sendgrid.svg",
+    "size": "80%"
+  },
+  "sentry": {
+    "name": "Sentry",
+    "does": "Errors, issues and releases.",
+    "need": "Auth token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "sentry.svg",
+    "size": "80%"
+  },
+  "shippo": {
+    "name": "Shippo",
+    "does": "Shipping labels, rates and tracking.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "shippo.svg",
+    "size": "80%"
+  },
+  "smartcar": {
+    "name": "Smartcar",
+    "does": "Connected car location, battery and lock state.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "smartthings": {
+    "name": "SmartThings",
+    "does": "SmartThings devices, scenes and locations.",
+    "need": "Personal access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "smartthings.svg",
+    "size": "80%"
+  },
+  "square": {
+    "name": "Square",
+    "does": "Payments, orders, catalog and customers.",
+    "need": "Access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "square.svg",
+    "size": "80%"
+  },
+  "supabase": {
+    "name": "Supabase",
+    "does": "Postgres database, auth and storage projects.",
+    "need": "Personal access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "supabase.svg",
+    "size": "80%"
+  },
+  "switchbot": {
+    "name": "SwitchBot",
+    "does": "SwitchBot devices, scenes and sensors.",
+    "need": "Token and secret.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "switchbot.svg",
+    "size": "80%"
+  },
+  "tally": {
+    "name": "Tally",
+    "does": "Forms and submissions.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "tavily": {
+    "name": "Tavily",
+    "does": "AI search and extract for agents.",
+    "need": "API key.",
+    "note": "Read-only.",
+    "scope": "read-only"
+  },
+  "telegram": {
+    "name": "Telegram",
+    "does": "Telegram bot messages and updates.",
+    "need": "Bot token from BotFather.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "telegram.svg",
+    "size": "80%"
+  },
+  "tesla-fleet-api": {
+    "name": "Tesla Fleet API",
+    "does": "Tesla vehicle state, charging and commands.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "tesla-fleet-api.svg",
+    "size": "80%"
+  },
+  "tesla-powerwall": {
+    "name": "Tesla Powerwall",
+    "does": "Powerwall battery and solar energy data.",
+    "need": "OAuth access token.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "tesla-powerwall.svg",
+    "size": "80%"
+  },
+  "tiktok": {
+    "name": "TikTok",
+    "does": "TikTok profile, videos and posting.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "tiktok.svg",
+    "size": "80%"
+  },
+  "transistor": {
+    "name": "Transistor",
+    "does": "Podcast shows, episodes and analytics.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "triggerdev": {
+    "name": "Trigger.dev",
+    "does": "Background jobs and task runs.",
+    "need": "Secret key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "triggerdev.svg",
+    "size": "80%"
+  },
+  "tuya": {
+    "name": "Tuya",
+    "does": "Tuya smart-home devices and scenes.",
+    "need": "Access ID and secret.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "tuya.svg",
+    "size": "80%"
+  },
+  "twitch": {
+    "name": "Twitch",
+    "does": "Streams, channels, clips and chat.",
+    "need": "OAuth access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "twitch.svg",
+    "size": "80%"
+  },
+  "uber-direct": {
+    "name": "Uber Direct",
+    "does": "Local delivery quotes and couriers.",
+    "need": "OAuth client credentials.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "uber-direct.svg",
+    "size": "80%"
+  },
+  "unifi-protect": {
+    "name": "UniFi Protect",
+    "does": "UniFi cameras, events and snapshots.",
+    "need": "Local account credentials.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "unifi-protect.svg",
+    "size": "80%"
+  },
+  "unsplash": {
+    "name": "Unsplash",
+    "does": "Free high-quality photos search.",
+    "need": "Access key.",
+    "note": "Read-only.",
+    "scope": "read-only"
+  },
+  "upstash": {
+    "name": "Upstash",
+    "does": "Serverless Redis, Kafka and QStash.",
+    "need": "Email and API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "upstash.svg",
+    "size": "80%"
+  },
+  "vapi": {
+    "name": "Vapi",
+    "does": "Voice AI phone agents and calls.",
+    "need": "Private API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write"
+  },
+  "veed": {
+    "name": "VEED",
+    "does": "AI video editing and subtitles.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "veed.svg",
+    "size": "80%"
+  },
+  "webflow": {
+    "name": "Webflow",
+    "does": "Webflow sites, CMS items and forms.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "webflow.svg",
+    "size": "80%"
+  },
+  "wise": {
+    "name": "Wise",
+    "does": "Multi-currency balances, rates and transfers.",
+    "need": "API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "wise.svg",
+    "size": "80%"
+  },
+  "x": {
+    "name": "X (Twitter)",
+    "does": "Posts, timelines, search and posting.",
+    "need": "Bearer token / OAuth.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "x.svg",
+    "size": "80%"
+  },
+  "xai": {
+    "name": "xAI (Grok)",
+    "does": "Grok models for second opinions.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "you-decide",
+    "logo": "xai.svg",
+    "size": "80%"
+  },
+  "ynab": {
+    "name": "YNAB",
+    "does": "Budgets, accounts and transactions.",
+    "need": "Personal access token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "ynab.svg",
+    "size": "80%"
+  },
+  "zep": {
+    "name": "Zep",
+    "does": "Memory layer for AI assistants.",
+    "need": "API key.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "zep.svg",
+    "size": "80%"
+  },
+  "dowser": {
+    "name": "Dowser",
+    "does": "Find forgotten subscriptions and money leaks, read-only.",
+    "need": "Per its setup docs.",
+    "note": "Read-only.",
+    "scope": "read-only",
+    "logo": "dowser.svg",
+    "size": "80%"
+  },
+  "linkedin": {
+    "name": "LinkedIn",
+    "does": "LinkedIn profile and posts via community connector.",
+    "need": "LinkedIn sign-in per its docs.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "linkedin.svg",
+    "size": "80%"
+  },
+  "atlassian": {
+    "name": "Atlassian (Jira + Confluence)",
+    "does": "Jira issues and Confluence pages from chat.",
+    "need": "Atlassian API token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "atlassian.svg",
+    "size": "80%"
+  },
+  "plex": {
+    "name": "Plex",
+    "does": "Search and play your Plex library.",
+    "need": "Plex token.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "plex.svg",
+    "size": "80%"
+  },
+  "wechat-bridge": {
+    "name": "WeChat Bridge",
+    "does": "Chat with Muse through WeChat.",
+    "need": "Owner binding per its docs.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "wechat-bridge.svg",
+    "size": "80%"
+  },
+  "s3-blob-store": {
+    "name": "S3 Blob Store",
+    "does": "Encrypted blob storage on your own S3.",
+    "need": "Per its setup docs.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "s3-blob-store.svg",
+    "size": "80%"
+  },
+  "burner": {
+    "name": "Burner (Spare Android)",
+    "does": "Use apps on a spare Android phone.",
+    "need": "Per its setup docs.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "burner.svg",
+    "size": "80%"
+  },
+  "muse-local-gateway": {
+    "name": "Muse Local Gateway",
+    "does": "Work on your own computer over Tailscale, sandboxed.",
+    "need": "Tailnet access.",
+    "note": "Read-only first. Confirm before changes.",
+    "scope": "read-write",
+    "logo": "muse-local-gateway.svg",
+    "size": "80%"
   }
 }
