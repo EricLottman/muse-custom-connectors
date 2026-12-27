@@ -38,7 +38,7 @@ const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {backgroun
 // Lucide's copy icon.
 const copyIcon = svg(h('rect', {key: 1, x: 8, y: 8, width: 14, height: 14, rx: 2}), h('path', {key: 2, d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'}));
 
-// Play/pause for the example chat. app.js keeps every copy in sync and swaps the icon.
+// Play/pause for the example chat, in its top bar. app.js swaps the icon.
 const PlayPause = () => h('button', {type: 'button', className: 'playpause', 'data-act': 'pause', 'data-paused': 'false',
   'aria-label': 'Pause example', title: 'Pause example', style: {visibility: 'hidden'}},
   h('svg', {className: 'icon-pause', viewBox: '0 0 24 24', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': true},
@@ -73,8 +73,7 @@ const Hero = ({connectors, master}) => {
         h('a', {href: 'https://muse.ai/', target: '_blank', rel: 'noopener', hidden: true}, 'Open Muse')),
       h('details', {className: 'master'}, h('summary', null, 'See the prompt'), h('div', {className: 'text', tabIndex: 0}, master)),
       h('div', {className: 'examples', role: 'group', 'aria-label': 'Example conversations'}, demos.map((d, i) =>
-        h('button', {key: d.id, type: 'button', 'aria-pressed': !i, 'aria-label': d.title, title: d.title, 'data-app': d.title, 'data-say': d.say, 'data-ask': d.ask, 'data-reply': d.reply, 'data-sign-in': d.signIn}, h(Tile, {c: d, px: 44}))),
-        h(PlayPause))),
+        h('button', {key: d.id, type: 'button', 'aria-pressed': !i, 'aria-label': d.title, title: d.title, 'data-app': d.title, 'data-say': d.say, 'data-ask': d.ask, 'data-reply': d.reply, 'data-sign-in': d.signIn}, h(Tile, {c: d, px: 44}))))),
     h('div', {className: 'chat', role: 'group', 'aria-label': 'Example conversation'},
       h('div', {className: 'chat-top'}, h('span', null, 'Example'),
         h('span', {className: 'chat-top-right'},
