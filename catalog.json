@@ -426,12 +426,12 @@
       "category": "Hosted API",
       "summary": "Ask Google's Gemini models for a second opinion through a free AI Studio key, with per-model daily limits on the free tier.",
       "transport": "REST API at https://generativelanguage.googleapis.com/v1beta/openai (OpenAI-compatible)",
-      "auth": "API key as a Bearer token in the Authorization header, collected through the secure flow",
+      "auth": "API key as Authorization: Bearer <redacted>, collected through the secure flow",
       "maturity": "Community recipe, unverified",
       "risk": "Free-tier content may be used to improve Google's products, so keep private material out. Daily request caps are per model and per project; linking a billing account moves you to paid usage, so check before enabling billing.",
       "source": "https://ai.google.dev/gemini-api/docs/openai",
       "recipe": "recipes/gemini.md",
-      "prompt": "Build a custom connector named gemini for the Gemini API OpenAI-compatible endpoint at https://generativelanguage.googleapis.com/v1beta/openai. Auth is my AI Studio API key sent as a Bearer token in the Authorization header; ask me for the key through the secure credential flow, never in this chat, and only ever send it to generativelanguage.googleapis.com. Verify by listing models from GET /models, then, only if I say yes, send one short test message to a Flash-Lite model. Stay on free-tier models unless I approve a paid one, warn me that free-tier content may be used to improve Google's products, and never enable billing or change project settings.",
+      "prompt": "Build a custom connector named gemini for the Gemini API OpenAI-compatible endpoint at https://generativelanguage.googleapis.com/v1beta/openai. Auth is my AI Studio API key sent as an Authorization: Bearer <redacted>; ask me for the key through the secure credential flow, never in this chat, and only ever send it to generativelanguage.googleapis.com. Verify by listing models from GET /models, then, only if I say yes, send one short test message to a Flash-Lite model. Stay on free-tier models unless I approve a paid one, warn me that free-tier content may be used to improve Google's products, and never enable billing or change project settings.",
       "attribution": "Added 2026-12-25 after a free-tier comparison for second-opinion models"
     },
     {
@@ -440,12 +440,12 @@
       "category": "Hosted API",
       "summary": "Very fast answers from open models like GPT-OSS and Qwen on Groq's free plan, handy for a quick second opinion.",
       "transport": "REST API at https://api.groq.com/openai/v1 (OpenAI-compatible)",
-      "auth": "API key as a Bearer token in the Authorization header, collected through the secure flow",
+      "auth": "API key as Authorization: Bearer <redacted>, collected through the secure flow",
       "maturity": "Community recipe, unverified",
       "risk": "Free-plan limits are per organization (about 100 requests and 200,000 tokens a day per chat model as of December 2026) and prompts go to Groq. Upgrading to the Developer plan starts metered billing, so do not upgrade without asking.",
       "source": "https://console.groq.com/docs/quickstart",
       "recipe": "recipes/groq.md",
-      "prompt": "Build a custom connector named groq for the Groq API at https://api.groq.com/openai/v1. Auth is my API key sent as a Bearer token in the Authorization header; ask me for the key through the secure credential flow, never in this chat, and only ever send it to api.groq.com. Verify by listing models from GET /models, then, only if I say yes, send one short test message to openai/gpt-oss-120b. Keep requests short to respect the free-plan daily caps, tell me if a call hits a rate limit instead of retrying in a loop, and never upgrade my plan or add a payment method.",
+      "prompt": "Build a custom connector named groq for the Groq API at https://api.groq.com/openai/v1. Auth is my API key sent as an Authorization: Bearer <redacted>; ask me for the key through the secure credential flow, never in this chat, and only ever send it to api.groq.com. Verify by listing models from GET /models, then, only if I say yes, send one short test message to openai/gpt-oss-120b. Keep requests short to respect the free-plan daily caps, tell me if a call hits a rate limit instead of retrying in a loop, and never upgrade my plan or add a payment method.",
       "attribution": "Added 2026-12-25 after a free-tier comparison for second-opinion models"
     },
     {
@@ -454,12 +454,12 @@
       "category": "Hosted API",
       "summary": "Free prototyping access to hosted open models like Kimi, GLM, Nemotron and DeepSeek on NVIDIA's API catalog, rate-limited instead of billed per token.",
       "transport": "REST API at https://integrate.api.nvidia.com/v1 (OpenAI-compatible)",
-      "auth": "API key as a Bearer token in the Authorization header, collected through the secure flow",
+      "auth": "API key as Authorization: Bearer <redacted>, collected through the secure flow",
       "maturity": "Community recipe, unverified",
       "risk": "Trial terms allow internal testing and evaluation only, not production, and NVIDIA records prompts and answers to improve its products. Hosted models retire often, so a model that worked last month may return an error.",
       "source": "https://build.nvidia.com",
       "recipe": "recipes/nvidia-nim.md",
-      "prompt": "Build a custom connector named nvidia-nim for the NVIDIA API catalog endpoint at https://integrate.api.nvidia.com/v1. Auth is my NVIDIA API key sent as a Bearer token in the Authorization header; ask me for the key through the secure credential flow, never in this chat, and only ever send it to integrate.api.nvidia.com. Verify by listing models from GET /models, then, only if I say yes, send one short test message to a free-endpoint model. Remind me this is evaluation-only with prompts recorded, keep private material out, and if a model returns an end-of-life error, pick another free model instead of retrying.",
+      "prompt": "Build a custom connector named nvidia-nim for the NVIDIA API catalog endpoint at https://integrate.api.nvidia.com/v1. Auth is my NVIDIA API key sent as an Authorization: Bearer <redacted>; ask me for the key through the secure credential flow, never in this chat, and only ever send it to integrate.api.nvidia.com. Verify by listing models from GET /models, then, only if I say yes, send one short test message to a free-endpoint model. Remind me this is evaluation-only with prompts recorded, keep private material out, and if a model returns an end-of-life error, pick another free model instead of retrying.",
       "attribution": "Added 2026-12-25 after a free-tier comparison for second-opinion models"
     },
     {
@@ -468,7 +468,7 @@
       "category": "Hosted API",
       "summary": "Run open models on Cloudflare's GPUs with 10,000 free Neurons a day on every account; on the free plan the cap just errors, no surprise bill.",
       "transport": "REST API at https://api.cloudflare.com/client/v4/accounts/<account-id>/ai/v1 (OpenAI-compatible)",
-      "auth": "Scoped API token as a Bearer token in the Authorization header, collected through the secure flow",
+      "auth": "Scoped API token as Authorization: Bearer <redacted>, collected through the secure flow",
       "maturity": "Community recipe, unverified",
       "risk": "Use a token scoped to Workers AI only, never a global API key. On Workers Paid, usage past the free daily Neurons is billed, and some frontier models need a paid plan. Muse also has an official Cloudflare connector for managing your account; this recipe is inference only.",
       "source": "https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/",
@@ -587,6 +587,20 @@
       "recipe": "recipes/size-fit.md",
       "prompt": "Create a custom connector named size-fit that remembers my clothing and shoe sizes. Ask me for: shoe size and width, tops, bottoms, dress size if relevant, height, and any brands whose fit I already know (for example, size 10 in one brand, 12 in another), plus whether I prefer snug, regular or relaxed fit. Store that profile and use it whenever I shop: convert between AU, US, UK and EU sizes, compare against the brand's own size chart when you can fetch it, and tell me which size to order and how confident you are. When I report that something fit well or badly, update the profile. Verify setup by showing me my saved profile and converting my shoe size across AU, US, UK and EU. Never share my measurements outside our chat.",
       "attribution": "Requested by a commenter on Reddit, https://www.reddit.com/r/MuseAgent/s/6FZy6V55E5, 2026-12-26"
+    },
+    {
+      "id": "govee",
+      "name": "Govee Lights",
+      "category": "Hosted API",
+      "summary": "Control Govee lights and devices: power, brightness, color, color temperature and scenes. Set a light to a color as a status signal, like amber when Muse is waiting on you.",
+      "transport": "HTTPS API at https://openapi.api.govee.com/router/api/v1",
+      "auth": "API key in Govee-API-Key header, applied for in the Govee Home app",
+      "maturity": "Community recipe, unverified",
+      "risk": "Physical-world writes. The key controls every device on the account, and generating a new key invalidates the old one. Control only devices you name, respect rate limits, no strobing or rapid color cycling.",
+      "source": "https://developer.govee.com/reference/control-you-devices",
+      "recipe": "recipes/govee.md",
+      "prompt": "Create a custom connector named govee for the Govee Platform API at https://openapi.api.govee.com/router/api/v1. I will apply for an API key in the Govee Home app (Profile, Settings, Apply for API Key) and enter it through Muse's secure flow, never in chat. Send the key only as the Govee-API-Key header to openapi.api.govee.com. First verify read-only: GET /user/devices and list my devices with their capabilities, then check the state of one light I name. After that, control only devices I name: power, brightness, RGB color (packed 0xRRGGBB), color temperature and scenes through POST /device/control, using only capabilities each device advertises. A use I like: set a named light to a specific color as a status signal, for example amber when you are waiting for my reply and green when a task finishes. Respect rate limits (about 2 control requests per second per device), never strobe or cycle colors rapidly, and confirm before changing lights in rooms other people are using. Note that generating a new Govee API key invalidates the previous one.",
+      "attribution": "Suggested in community feedback on the catalog, 2026-12-26"
     }
   ],
   "description": "Installable community recipes for Muse custom connectors. Copy a setup prompt, paste it to your Muse, and it builds the connector with your own account and credentials.",

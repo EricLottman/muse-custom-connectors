@@ -384,5 +384,14 @@
     "logo": "size-fit.svg",
     "size": "80%",
     "scope": "you-decide"
+  },
+  "govee": {
+    "name": "Govee Lights",
+    "does": "Control your Govee lights, or set one to a color as a status signal.",
+    "need": "Govee lights and a free API key from the Govee Home app.",
+    "note": "Controls only the devices you name. No strobing.",
+    "logo": "govee.svg",
+    "size": "80%",
+    "scope": "read-write"
   }
 }

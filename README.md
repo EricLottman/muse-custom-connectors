@@ -39,6 +39,7 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Free Recipes (TheMealDB)](recipes/themealdb.md) | Hosted API | None, public test key | Community recipe, unverified |
 | [Garmin](recipes/garmin.md) | Self-hosted | OAuth sign-in on your own server | Official project guide |
 | [Gemini API](recipes/gemini.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
+| [Govee Lights](recipes/govee.md) | Hosted API | API key from the Govee Home app | Community recipe, unverified |
 | [Google Maps](recipes/google-maps.md) | Hosted MCP | API key in X-Goog-Api-Key header | Community recipe, unverified |
 | [Groq](recipes/groq.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
 | [Home Assistant](recipes/home-assistant.md) | Self-hosted | OAuth | Community recipe, unverified |
