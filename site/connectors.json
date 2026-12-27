@@ -606,14 +606,6 @@
     "note": "Read-only.",
     "scope": "read-only"
   },
-  "amadeus": {
-    "name": "Amadeus",
-    "does": "Flight, hotel and travel search data.",
-    "ask": "What flights go to Lisbon in May?",
-    "need": "API key and secret (OAuth).",
-    "note": "Read-only.",
-    "scope": "read-only"
-  },
   "anthropic": {
     "name": "Anthropic API",
     "does": "Claude models for second opinions and drafting.",
@@ -667,14 +659,6 @@
     "scope": "read-write",
     "logo": "beatoven.svg",
     "size": "80%"
-  },
-  "black-forest-labs": {
-    "name": "Black Forest Labs (FLUX)",
-    "does": "FLUX image generation.",
-    "ask": "Make a picture of a lighthouse at dusk",
-    "need": "API key.",
-    "note": "Read-only first. Confirm before changes.",
-    "scope": "read-write"
   },
   "bluesky": {
     "name": "Bluesky",
@@ -1008,7 +992,7 @@
   },
   "hume-ai": {
     "name": "Hume AI",
-    "does": "Empathic voice and emotion measurement.",
+    "does": "Measure emotion in voice and recordings. No voice generation.",
     "ask": "How does this voice clip sound?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
@@ -1057,7 +1041,7 @@
     "does": "Store orders, subscriptions and customers.",
     "ask": "How many sales did I make today?",
     "need": "API key.",
-    "note": "Read-only first. Confirm before changes.",
+    "note": "Winding down: payments stop Mar 31, 2027. Existing merchants only.",
     "scope": "read-write",
     "logo": "lemon-squeezy.svg",
     "size": "80%"
@@ -1273,14 +1257,6 @@
     "scope": "read-write",
     "logo": "plain.svg",
     "size": "80%"
-  },
-  "playht": {
-    "name": "PlayHT",
-    "does": "Text-to-speech voices and audio.",
-    "ask": "Turn this article into audio",
-    "need": "API key and user ID.",
-    "note": "Read-only first. Confirm before changes.",
-    "scope": "read-write"
   },
   "podbean": {
     "name": "Podbean",
@@ -1612,7 +1588,7 @@
   },
   "upstash": {
     "name": "Upstash",
-    "does": "Serverless Redis, Kafka and QStash.",
+    "does": "Serverless Redis and QStash.",
     "ask": "How big is my Redis database?",
     "need": "Email and API key.",
     "note": "Read-only first. Confirm before changes.",
