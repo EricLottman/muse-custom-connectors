@@ -511,5 +511,30 @@
     "need": "Nothing. No account or key.",
     "note": "Currency, language, plugs and more.",
     "scope": "read-only"
+  },
+  "vinted": {
+    "name": "Vinted",
+    "does": "Get alerts when matching secondhand deals are posted.",
+    "need": "Items, sizes and a price cap to watch.",
+    "note": "Watch and alert only. No auto-buying, ban risk otherwise.",
+    "scope": "read-only",
+    "logo": "vinted.svg",
+    "size": "80%"
+  },
+  "musetap": {
+    "name": "MuseTap",
+    "does": "Muse taps, swipes and types on your Android phone.",
+    "need": "Android phone and the MuseTap app.",
+    "note": "Very high risk: full phone control, closed-source app.",
+    "scope": "read-write"
+  },
+  "roblox": {
+    "name": "Roblox",
+    "does": "Look up Roblox users, friends and games, read-only.",
+    "need": "Nothing. No account or key.",
+    "note": "Public data only, no account actions.",
+    "scope": "read-only",
+    "logo": "roblox.svg",
+    "size": "80%"
   }
 }

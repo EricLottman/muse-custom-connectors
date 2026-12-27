@@ -797,9 +797,51 @@
       "recipe": "recipes/rest-countries.md",
       "prompt": "Create a custom connector named rest-countries using https://restcountries.com/v3.1, no key needed. Verify by looking up a country I name: capital, currency, languages, calling code and timezones. Then answer travel fact questions and compare countries when I ask.",
       "attribution": "Added 2026-12-26 from an open APIs and self-hosted shortlist"
+    },
+    {
+      "id": "vinted",
+      "name": "Vinted",
+      "category": "Community package",
+      "summary": "Watch Vinted for new secondhand listings matching your items, sizes and price caps, with alerts. You do the buying.",
+      "transport": "Public Vinted search pages watched by Muse; no official API",
+      "auth": "None for watching public listings; your own Vinted account for buying",
+      "maturity": "Community recipe, unverified",
+      "risk": "No official API. Automation can break Vinted terms and risk an account ban: watch and alert only, no auto-buying, no bulk scraping, human pace.",
+      "source": "https://www.vinted.com/",
+      "recipe": "recipes/vinted.md",
+      "prompt": "Create a custom connector named vinted that watches Vinted for deals. Ask me which items, brands, sizes, condition and maximum price to watch, and which Vinted country site I use. Check public search results at a human pace a few times a day and alert me with title, price, size, condition, seller rating and link when a new listing matches. Verify first by showing me five current matches for one search I name. Never log in as me, never auto-buy, message sellers or make offers, and never scrape in bulk: Vinted has no official API and automation can get an account banned. I do the buying myself.",
+      "attribution": "Requested by @offmybach on GitHub, https://github.com/JaiminBrahmbhatt/muse-custom-connectors/issues/14, 2026-12-27"
+    },
+    {
+      "id": "musetap",
+      "name": "MuseTap",
+      "category": "Hosted API",
+      "summary": "Let Muse control your Android phone: screenshot, tap, swipe, type and open apps.",
+      "transport": "Hosted API with five tools: screenshot, tap, swipe, type, open app",
+      "auth": "Your own MuseTap api_key through the secure flow",
+      "maturity": "Community recipe, unverified",
+      "risk": "Very high risk: full phone control, closed-source Android app, no license on the docs repo. Free during testing. Confirm before sending, posting or paying anything.",
+      "source": "https://github.com/wl0x0/MuseTap",
+      "recipe": "recipes/musetap.md",
+      "prompt": "Create a custom connector named musetap following https://github.com/wl0x0/MuseTap. Read its SKILL.md and tools.json first and walk me through installing the Android app. I will enter my own api_key through Muse's secure flow, never in chat. Verify read-only first: take one screenshot and tell me what is on screen, no taps. After that, control the phone only for tasks I name, show me a screenshot before and after consequential steps, and confirm before sending messages, posting, buying or changing settings. Warn me plainly: this is full phone control through a closed-source app, free during testing, Android only.",
+      "attribution": "Submitted by its author @wl0x0 on GitHub, https://github.com/JaiminBrahmbhatt/muse-custom-connectors/issues/13, 2026-12-27"
+    },
+    {
+      "id": "roblox",
+      "name": "Roblox",
+      "category": "Hosted API",
+      "summary": "Read-only Roblox lookup: search users, followers, following, friends and games.",
+      "transport": "Public Roblox APIs at https://users.roblox.com and https://friends.roblox.com",
+      "auth": "None",
+      "maturity": "Community recipe, unverified",
+      "risk": "Low and read-only. Public profile data only; respect rate limits, no account actions.",
+      "source": "https://create.roblox.com/docs",
+      "recipe": "recipes/roblox.md",
+      "prompt": "Create a custom connector named roblox using Roblox's public APIs, no login or key. Verify read-only by looking up a username I name: display name, account age, follower/following/friend counts and their games. Then answer questions about users and games from public data only. Never log in as me, send friend requests, messages or trades, and slow down if rate limited.",
+      "attribution": "Requested by @krypt1ng-k0r3 on GitHub, https://github.com/JaiminBrahmbhatt/muse-custom-connectors/issues/11, 2026-12-26"
     }
   ],
   "description": "Installable community recipes for Muse custom connectors. Copy a setup prompt, paste it to your Muse, and it builds the connector with your own account and credentials.",
   "name": "Muse Custom Connectors",
-  "updated": "2026-12-26"
+  "updated": "2026-12-27"
 }

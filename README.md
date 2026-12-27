@@ -60,6 +60,7 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [macro102 textbook](recipes/macro102.md) | Hosted MCP | None | Academic project |
 | [Magnify](recipes/magnify.md) | Hosted MCP | OAuth sign-in | Community recipe, unverified |
 | [Mealie](recipes/mealie.md) | Self-hosted | API token through the secure flow | Community recipe, unverified |
+| [MuseTap](recipes/musetap.md) | Hosted API | Your own MuseTap api_key through the secure flow | Community recipe, unverified |
 | [n8n](recipes/n8n.md) | Self-hosted | OAuth / token | Community recipe, unverified |
 | [Navidrome](recipes/navidrome.md) | Self-hosted | Username and password or token auth through the secure flow | Community recipe, unverified |
 | [Nextcloud](recipes/nextcloud.md) | Self-hosted | App password through the secure flow | Community recipe, unverified |
@@ -79,6 +80,7 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Ravelry (Crochet & Knitting Patterns)](recipes/ravelry.md) | Hosted API | Read-only developer credentials | Community recipe, unverified |
 | [Resend](recipes/resend.md) | Hosted API | API key as Bearer header | Community recipe, unverified |
 | [REST Countries](recipes/rest-countries.md) | Hosted API | None | Community recipe, unverified |
+| [Roblox](recipes/roblox.md) | Hosted API | None | Community recipe, unverified |
 | [RSS Reader](recipes/rss-reader.md) | Community package | None, public feeds | Community recipe, unverified |
 | [Seerr](recipes/seerr/README.md) | Self-hosted | API key + limited user header | Verified |
 | [Size Fit Profile](recipes/size-fit.md) | Community package | None | Community recipe, unverified |
@@ -87,6 +89,7 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [TickTick](recipes/ticktick.md) | Hosted MCP | OAuth sign-in | Community recipe, unverified |
 | [Uptime Kuma](recipes/uptime-kuma.md) | Self-hosted | None for public status pages, or login through the secure flow | Community recipe, unverified |
 | [Vaultwarden](recipes/vaultwarden.md) | Self-hosted | Vault credentials through the secure flow | Community recipe, unverified |
+| [Vinted](recipes/vinted.md) | Community package | None for watching public listings; your own Vinted account for buying | Community recipe, unverified |
 | [Wati](recipes/wati.md) | Hosted MCP | OAuth | Official vendor guide |
 | [Wikidata](recipes/wikidata.md) | Hosted API | None | Community recipe, unverified |
 | [YouTube comments](recipes/youtube.md) | Self-hosted | Bearer token you create | Community recipe, unverified |
