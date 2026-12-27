@@ -3,14 +3,13 @@
 :root { --ink: var(--color-text-primary); --soft: var(--color-text-secondary); --line: var(--color-border);
   /* Design tokens: reuse these instead of one-off sizes so lists, sheets and tabs stay in sync. */
   --tile-size: 56px; --tile-radius: 14px; --tile-logo-fill: 80%;
+  --ease: cubic-bezier(.24, 1, .4, 1); /* Astryx's standard curve */
   --pill-radius: 99px; --pill-border: 1px solid var(--line); }
 [data-astryx-theme] {
   --wash-1: color-mix(in srgb, var(--color-accent) 12%, transparent); --wash-2: var(--wash-1); --wash-3: color-mix(in srgb, var(--color-accent) 5%, transparent);
-  --wire-1: var(--color-accent); --wire-2: var(--color-accent); --wire-3: var(--color-accent);
 }
 [data-astryx-theme="muse"] {
   --wash-1: light-dark(#c3f5ee, #0d4a55); --wash-2: light-dark(#ffd6f3, #57245f); --wash-3: light-dark(#d9e5ff, #1b2c78);
-  --wire-1: light-dark(#12b8b0, #2fd9cf); --wire-2: light-dark(#2f6bff, #7096ff); --wire-3: light-dark(#e04fc0, #ff7fe0);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; overflow-x: clip; background: var(--color-background-body); }
@@ -19,7 +18,6 @@ body {
   background: radial-gradient(720px 480px at 4% -60px, var(--wash-1), transparent), radial-gradient(760px 520px at 98% 0, var(--wash-2), transparent), radial-gradient(900px 620px at 55% 40px, var(--wash-3), transparent), var(--color-background-body);
   background-repeat: no-repeat;
 }
-.w1 { stop-color: var(--wire-1); } .w2 { stop-color: var(--wire-2); } .w3 { stop-color: var(--wire-3); }
 [hidden] { display: none !important; }
 h1, h2 { font-weight: 700; line-height: 1.1; text-wrap: balance; }
 [data-astryx-theme="muse"] :is(h1, h2) { letter-spacing: -.03em; }
@@ -36,12 +34,12 @@ p { margin: 0; }
 .top .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; letter-spacing: -.01em; }
 .brand img { display: block; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 24px 56px; padding-block: 32px 72px; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 56px 64px; padding-block: 24px 72px; }
 .pitch h1 { font-size: clamp(44px, 6.2vw, 76px); line-height: 1; }
 [data-astryx-theme="muse"] .pitch h1 { letter-spacing: -.045em; }
 [data-astryx-theme="matcha"] :is(h1, h2) { font-weight: 400; line-height: 1.5; }
 [data-astryx-theme="matcha"] .pitch h1 { line-height: 1.5; font-size: clamp(36px, 5vw, 58px); }
-.pitch p { max-width: 34ch; margin: 22px 0 30px; font-size: 20px; line-height: 1.5; }
+.pitch p { max-width: 38ch; margin: 20px 0 26px; font-size: 20px; line-height: 1.5; }
 .pitch .cta > *, .actions > * { min-height: 52px; padding-inline: 24px; font-size: 17px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .pitch [data-act="master"] { min-height: 60px; padding-inline: 28px; font-size: 19px; }
@@ -69,12 +67,33 @@ p { margin: 0; }
 
 .tile { color-scheme: light; color: #0c1440; font-size: 25px; font-weight: 700; display: grid; place-items: center; flex: none; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px #0c14401a; }
 .tile img { display: block; object-fit: contain; }
-.map { position: relative; width: 100%; max-width: 520px; aspect-ratio: 480 / 420; margin-inline: auto; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map path { stroke-dasharray: 1; animation: draw 1s ease-out backwards; }
-.map .tile { position: absolute; width: 15%; aspect-ratio: 1; border-radius: 24%; transform: translate(-50%, -50%); }
-.hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: .5em 1em; border-radius: 99px; background: var(--color-accent); color: var(--color-on-accent); font-size: clamp(20px, 2.4vw, 27px); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-@keyframes draw { from { stroke-dashoffset: 1; } }
+
+/* Example chat */
+.chat { display: flex; flex-direction: column; height: 560px; border: 1px solid var(--line); border-radius: min(var(--radius-container), 24px); background: var(--color-background-card); box-shadow: var(--shadow-med); overflow: hidden; }
+/* These two themes have roomier type, so the same words need a taller box. */
+:is([data-astryx-theme="matcha"], [data-astryx-theme="y2k"]) .chat { height: 600px; }
+.chat-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 62px; padding: 10px 18px 10px 22px; border-bottom: 1px solid var(--line); font-weight: 650; }
+.chat-app > span { display: flex; align-items: center; gap: 10px; }
+.chat-app .tile { width: 32px; height: 32px; border-radius: 8px; }
+.log { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 0; padding: 18px 20px; overflow: hidden; }
+.log [data-chat="say"] article, .log [data-chat="ask"] article { margin: 0; }
+.chat .astryx-chat-message-bubble { font-size: 16px; line-height: 1.4; }
+.chat [data-sender="user"].astryx-chat-message-bubble { background: var(--color-accent); color: var(--color-on-accent); }
+.chat [data-variant="ghost"] { padding-inline: 0; font-size: 17px; }
+.step { min-height: 30px; }
+.step span[dir] { font: 16px/1.4 var(--font-family-body); padding-inline-start: 6px; }
+.step .did .astryx-icon { color: color-mix(in srgb, var(--color-success) 70%, var(--ink)); font-size: 20px; width: 20px; height: 20px; }
+.composer { display: flex; align-items: center; gap: 10px; min-height: 62px; margin: 0 14px 14px; padding: 8px 8px 8px 18px; border: 1px solid var(--color-border-control, var(--color-border-emphasized)); border-radius: min(var(--radius-container), 20px); font-size: 16px; line-height: 1.35; }
+.composer > span:first-child { flex: 1; min-width: 0; }
+.caret { display: inline-block; width: 2px; height: 1.1em; margin-inline-start: 1px; background: var(--color-text-accent); vertical-align: -.18em; animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { to { opacity: 0; } }
+.send { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-neutral); color: var(--soft); transition: background-color .175s var(--ease), color .175s var(--ease); }
+.send.hot { background: var(--color-accent); color: var(--color-on-accent); }
+.examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 18px 0 0 -6px; }
+.examples button:not([data-act]) { display: grid; padding: 4px; border: 2px solid transparent; border-radius: 18px; background: none; cursor: pointer; }
+.examples button[aria-pressed="true"] { border-color: var(--color-accent); }
+.examples .tile { width: 44px; height: 44px; border-radius: 12px; }
+.examples [data-act] { min-height: 44px; padding-inline: 12px; font-size: 16px; }
 
 #connectors, #how { scroll-margin-top: 20px; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-bottom: 20px; }
@@ -104,11 +123,15 @@ p { margin: 0; }
 .all button { min-height: 48px; padding-inline: 24px; background: none; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
 .none { padding: 32px 0; border-top: 1px solid var(--line); }
 
-.how { padding-top: 88px; }
-.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: step; }
-.how li { counter-increment: step; }
-.how h3 { margin-bottom: 4px; }
-.how li::before { content: counter(step); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 50%; background: var(--color-background-muted); color: var(--color-text-accent); font-weight: 700; }
+/* The steps light up along with the example chat. */
+.how { grid-column: 1 / -1; }
+.how ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; margin: 0; padding: 0; list-style: none; }
+.how li { position: relative; padding-top: 18px; }
+.how h3 { margin-bottom: 4px; color: var(--soft); transition: color .41s var(--ease); }
+.how .on h3 { color: var(--ink); }
+.how li::before, .how li::after { content: ""; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 4px; background: var(--color-border-emphasized); }
+.how li::after { background: var(--color-accent); transform: scaleX(0); transform-origin: 0 0; transition: transform .975s var(--ease); }
+.how .past::after { transform: none; }
 footer { margin-top: 72px; padding-block: 26px 40px; }
 footer p { max-width: 82ch; font-size: 15px; }
 
@@ -144,13 +167,19 @@ dl dd { color: var(--soft); font-size: 17px; line-height: 1.5; }
 .source { padding: 12px 0; font-size: 16px; }
 .source * { font-size: inherit; }
 
-@media (max-width: 960px) { .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) {
+  .examples { gap: 2px; }
+  .examples .tile { width: 34px; height: 34px; border-radius: 9px; }
+  .examples button:not([data-act]) { border-radius: 14px; }
+  .examples [data-act] { padding-inline: 6px; }
+  .hero { column-gap: 36px; } .list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .official-list { grid-template-columns: minmax(0, 1fr); }
   .hero { grid-template-columns: minmax(0, 1fr); padding-block: 24px 52px; }
-  .map { max-width: 400px; }
+  .chat { height: 600px; }
+  :is([data-astryx-theme="matcha"], [data-astryx-theme="y2k"]) .chat { height: 650px; }
+  .hero { gap: 32px; }
   .how ol { grid-template-columns: minmax(0, 1fr); }
-  .how { padding-top: 64px; }
 }
 @media (max-width: 620px) {
   .top nav a[href="#how"] { display: none; }
@@ -173,7 +202,7 @@ dl dd { color: var(--soft); font-size: 17px; line-height: 1.5; }
 @media (max-width: 360px) { .tabs button { padding-inline: 12px; font-size: 15px; } }
 /* Phones get the logo alone. Its name stays for screen readers. */
 @media (max-width: 620px) { .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .map path, dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } dialog[open], .caret { animation: none; } .how li::after, .how h3 { transition: none; } }
 
 
 

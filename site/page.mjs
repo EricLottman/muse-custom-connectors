@@ -1,6 +1,7 @@
 // The page, made of Astryx components. build.mjs renders it to plain HTML, so visitors never download React.
 import React from 'react';
 import {Button} from '@astryxdesign/core/Button';
+import {ChatMessage, ChatMessageBubble, ChatToolCalls} from '@astryxdesign/core/Chat';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {Heading} from '@astryxdesign/core/Heading';
 import {Icon} from '@astryxdesign/core/Icon';
@@ -21,12 +22,15 @@ const halfMoon = svg(h('circle', {key: 1, cx: 12, cy: 12, r: 9}), h('path', {key
 // GitHub's own mark, from their @primer/octicons package.
 const githubMark = h('svg', {viewBox: '0 0 24 24', width: 24, height: 24, fill: 'currentColor', 'aria-hidden': true}, h('path', {d: 'M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943'}));
 
-// Hero picture: where each app sits (x, y) on a 480 x 420 canvas, wired to Muse in the middle.
-const HERO = {
-  'home-assistant': [74, 72], immich: [240, 44], jellyfin: [406, 78],
-  openlore: [44, 212], n8n: [436, 218],
-  seerr: [80, 348], 'paperless-ngx': [240, 376], composio: [400, 350],
-};
+// Hero examples. The question comes from connectors.json. `say` is the start of the real setup prompt; the reply is made up.
+const DEMO = [
+  {id: 'garmin', signIn: true, say: 'Install garmin-mcp-app as a custom connector named garmin.', reply: 'You averaged a little over seven hours, and Thursday was your best night. Want a day by day view?'},
+  {id: 'home-assistant', signIn: true, say: 'Create a custom connector named home-assistant.', reply: 'Two are still on: the kitchen and the hallway. Should I turn them off?'},
+  {id: 'splitwise', say: 'Install the Splitwise custom connector for me.', reply: 'Two friends do, both from the cabin trip. Want me to draft a reminder?'},
+  {id: 'jellyfin', say: 'Build a custom connector to my Jellyfin server.', reply: 'You have three unwatched films under two hours. Want them sorted by length or by rating?'},
+  {id: 'immich', say: 'Build a custom connector to my Immich server.', reply: 'I found two beach days, one in July and one in August. Which one do you want to see?'},
+  {id: 'paperless-ngx', say: 'Build a custom connector to my Paperless-ngx.', reply: 'It’s in your scanned documents, filed under Home. Want me to look up the end date?'},
+];
 
 const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {background: c.tile, ...style}},
   c.logo ? h('img', {src: c.logo, alt: '', loading: 'lazy', 'data-letter': c.title[0], width: px, height: px, style: {width: c.size, height: c.size}}) : c.title[0]);
@@ -34,26 +38,51 @@ const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {backgroun
 // Lucide's copy icon.
 const copyIcon = svg(h('rect', {key: 1, x: 8, y: 8, width: 14, height: 14, rx: 2}), h('path', {key: 2, d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'}));
 
-const Hero = ({connectors, repo, master}) => {
-  const spots = Object.entries(HERO).filter(([id]) => connectors[id]);
+const STEPS = [
+  ['Pick a connector', 'See what it does and what you’ll need before you start.'],
+  ['Send the prompt to Muse', 'Open it in Muse, or copy it and paste it in.'],
+  ['Add your key in the secure form', 'Muse checks that it works. Never paste a key into a chat.'],
+];
+
+// One setup step in the example chat, in both of its states. app.js shows the one that applies.
+const Step = ({name, doing, did}) => h('div', {className: 'step', 'data-step': name},
+  h('div', {className: 'doing', hidden: true}, h(ChatToolCalls, {calls: [{name: doing, status: 'running'}]})),
+  h('div', {className: 'did'}, h(ChatToolCalls, {calls: [{name: did, status: 'complete'}]})));
+
+// The chat sets one app up and answers a question with it, while the steps below light up. Without JavaScript it is shown finished.
+const Hero = ({connectors, master}) => {
+  const demos = DEMO.filter(d => connectors[d.id]?.ask).map(d => ({...d, ...connectors[d.id], ...d}));
+  const first = demos[0];
+  const bubble = (sender, name, text) => h('div', {'data-chat': name}, h(ChatMessage, {sender}, h(ChatMessageBubble, {variant: sender === 'user' ? 'filled' : 'ghost'}, text)));
   return h('section', {className: 'hero wrap'},
     h('div', {className: 'pitch'},
       h(Heading, {level: 1}, 'Connect your apps to Muse'),
-      h(Text, {as: 'p', display: 'block', type: 'large', weight: 'normal', color: 'secondary'}, 'Pick an app and send its setup prompt. Muse builds the connection and checks that it works.'),
+      h(Text, {as: 'p', display: 'block', type: 'large', weight: 'normal', color: 'secondary'}, 'Send one prompt. Muse builds the connection, asks for your key in a secure form, and checks that it works.'),
       h('div', {className: 'cta'},
         h(Button, {label: 'Copy master prompt', variant: 'primary', size: 'lg', icon: copyIcon, 'data-act': 'master'}),
         h(Button, {label: 'Browse connectors', variant: 'secondary', size: 'lg', href: '#connectors'})),
       h('p', {className: 'master-note', role: 'status'}, h('span', null, 'Not sure where to start? Paste the master prompt into Muse and it picks the 10 connectors that suit you best.'), ' ',
         h('a', {href: 'https://muse.ai/', target: '_blank', rel: 'noopener', hidden: true}, 'Open Muse')),
-      h('details', {className: 'master'}, h('summary', null, 'See the prompt'), h('div', {className: 'text', tabIndex: 0}, master))),
-    h('div', {className: 'map', 'aria-hidden': true},
-      h('svg', {viewBox: '0 0 480 420', fill: 'none'},
-        h('defs', null, h('linearGradient', {id: 'wire', gradientUnits: 'userSpaceOnUse', x1: 40, y1: 40, x2: 440, y2: 380},
-          h('stop', {className: 'w1'}), h('stop', {className: 'w2', offset: .5}), h('stop', {className: 'w3', offset: 1}))),
-        h('g', {stroke: 'url(#wire)', strokeWidth: 2.5, strokeLinecap: 'round'}, spots.map(([id, [x, y]]) =>
-          h('path', {key: id, pathLength: 1, d: Math.abs(x - 240) > 20 ? `M${x} ${y}Q${x} ${(y + 210) >> 1} 240 210` : `M${x} ${y}V210`})))),
-      spots.map(([id, [x, y]]) => h(Tile, {key: id, c: connectors[id], px: 72, style: {left: `${(x / 4.8).toFixed(1)}%`, top: `${(y / 4.2).toFixed(1)}%`}})),
-      h('span', {className: 'hub'}, 'Muse')));
+      h('details', {className: 'master'}, h('summary', null, 'See the prompt'), h('div', {className: 'text', tabIndex: 0}, master)),
+      h('div', {className: 'examples', role: 'group', 'aria-label': 'Example conversations'}, demos.map((d, i) =>
+        h('button', {key: d.id, type: 'button', 'aria-pressed': !i, 'aria-label': d.title, title: d.title, 'data-app': d.title, 'data-say': d.say, 'data-ask': d.ask, 'data-reply': d.reply, 'data-sign-in': d.signIn}, h(Tile, {c: d, px: 44}))),
+        h(Button, {label: 'Pause', variant: 'ghost', size: 'lg', 'data-act': 'pause', style: {visibility: 'hidden'}}))),
+    h('div', {className: 'chat', role: 'group', 'aria-label': 'Example conversation'},
+      h('div', {className: 'chat-top'}, h('span', null, 'Example'),
+        h('span', {className: 'chat-app'}, demos.map((d, i) => h('span', {key: d.id, hidden: !!i}, h(Tile, {c: d, px: 28}), d.title)))),
+      h('div', {className: 'log', 'aria-hidden': true},
+        bubble('user', 'say', first.say),
+        h('div', {'data-chat': 'steps'},
+          h(Step, {name: 'build', doing: `Building the ${first.title} connector`, did: `Built the ${first.title} connector`}),
+          h(Step, {name: 'access', doing: 'Waiting for your sign-in', did: 'Signed in securely'}),
+          h(Step, {name: 'check', doing: 'Checking that it works', did: 'Checked. It works.'})),
+        bubble('user', 'ask', first.ask),
+        bubble('assistant', 'reply', first.reply)),
+      h('div', {className: 'composer', 'aria-hidden': true}, h('span', null, h('span', {className: 'typed'}, 'Message Muse'), h('span', {className: 'caret', hidden: true})),
+        h('span', {className: 'send'}, svg(h('path', {key: 1, d: 'M12 19V5M5 12l7-7 7 7'}))))),
+    h('section', {className: 'how', id: 'how', 'aria-labelledby': 'how-title'},
+      h('h2', {className: 'sr', id: 'how-title'}, 'How it works'),
+      h('ol', null, STEPS.map(([title, text], i) => h('li', {key: title, className: i < 2 ? 'past' : 'past on'}, h(Heading, {level: 3}, title), h(Text, {as: 'p', display: 'block', color: 'secondary'}, text))))));
 };
 
 const ThemeMenu = ({themes}) => h('div', {id: 'themes', popover: 'auto', role: 'dialog', 'aria-label': 'Theme'},
@@ -90,12 +119,6 @@ const Details = () => h(Dialog, {isOpen: false, onOpenChange: noop, width: 560, 
         h(Button, {label: 'Share', size: 'lg', 'data-act': 'share'}))),
   }));
 
-const STEPS = [
-  ['Pick a connector', 'See what it does and what you’ll need before you start.'],
-  ['Send the prompt to Muse', 'Open it in Muse, or copy it and paste it in.'],
-  ['Add your key in the secure form', 'Muse checks that it works. Never paste a key into a chat.'],
-];
-
 export const Page = ({connectors, official, themes, repo, master}) => h(React.Fragment, null,
   h('header', {className: 'top wrap'},
     h('a', {className: 'brand', href: './'}, h('img', {src: 'favicon.svg', alt: '', width: 36, height: 36}), h('span', null, 'Muse Custom Connectors')),
@@ -103,7 +126,7 @@ export const Page = ({connectors, official, themes, repo, master}) => h(React.Fr
       h(Button, {label: 'Theme', icon: halfMoon, size: 'lg', popoverTarget: 'themes'}))),
   h(ThemeMenu, {themes}),
   h('main', null,
-    h(Hero, {connectors, repo, master}),
+    h(Hero, {connectors, master}),
     h('section', {className: 'wrap', id: 'connectors', 'aria-labelledby': 'connectors-title'},
       h('div', {className: 'bar'},
         h(Heading, {level: 2, id: 'connectors-title'}, 'Connectors'),
@@ -116,7 +139,7 @@ export const Page = ({connectors, official, themes, repo, master}) => h(React.Fr
         h('button', {type: 'button', role: 'tab', id: 'tab-community', 'aria-controls': 'panel-community', 'aria-selected': 'true', 'data-tab': 'community', 'data-label': 'Community'}, `Community (${Object.keys(connectors).length})`),
         h('button', {type: 'button', role: 'tab', id: 'tab-official', 'aria-controls': 'panel-official', tabIndex: -1, 'aria-selected': 'false', 'data-tab': 'official', 'data-label': 'Official'}, `Official (${official.connectors.length})`)),
       h('div', {'data-panel': 'community', id: 'panel-community', role: 'tabpanel', 'aria-labelledby': 'tab-community'}, h(List, {className: 'list'}, Object.entries(connectors).map(([id, c]) =>
-        h(ListItem, {key: id, href: `#${id}`, 'data-text': c.text, label: c.title, description: h('span', null, c.does, ' ', h('span', {className: 'pill pill-sm'}, c.scope)), startContent: h(Tile, {c, px: 56})})))),
+        h(ListItem, {key: id, href: `#${id}`, 'data-text': c.text, label: c.title, description: h('span', null, c.ask || c.does, ' ', h('span', {className: 'pill pill-sm'}, c.scope)), startContent: h(Tile, {c, px: 56})})))),
       h('div', {'data-panel': 'official', id: 'panel-official', role: 'tabpanel', 'aria-labelledby': 'tab-official', hidden: true},
         h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'official-note'},
           'Apps Muse already supports. ', h('span', {className: 'official-how'}, 'Tap Connect to open Muse and start connecting.'), ' You can also find them in Muse under Settings, then Connectors. Availability varies by country and account, and this list isn’t from Meta.'),
@@ -128,10 +151,7 @@ export const Page = ({connectors, official, themes, repo, master}) => h(React.Fr
         h('p', {className: 'all'}, h('button', {type: 'button', className: 'pill pill-action'}, `Show all ${official.connectors.length} apps`))),
       h('p', {className: 'elsewhere', role: 'status', hidden: true}, h('button', {type: 'button', className: 'pill pill-action'}), ' No matches in this tab.'),
       h('p', {className: 'none', role: 'status', hidden: true}, 'Nothing matches that. Try an app name, or ',
-        h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'request it on GitHub'), '.')),
-    h('section', {className: 'wrap how', id: 'how'},
-      h(Heading, {level: 2}, 'How it works'),
-      h('ol', null, STEPS.map(([title, text]) => h('li', {key: title}, h(Heading, {level: 3}, title), h(Text, {as: 'p', display: 'block', color: 'secondary'}, text)))))),
+        h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'request it on GitHub'), '.'))),
   h('footer', {className: 'wrap'}, h(Text, {as: 'p', display: 'block', color: 'secondary', type: 'supporting'},
     'Independent community project, not affiliated with Meta or the apps shown. Logos belong to their owners. Meta doesn’t review custom connectors, so check each one before you install it. ', h(Link, {href: 'https://github.com/sponsors/JaiminBrahmbhatt', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Support this project'), '.')),
   h(Details));

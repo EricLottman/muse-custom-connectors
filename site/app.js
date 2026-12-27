@@ -204,5 +204,66 @@
   modes.forEach(b => b.addEventListener('click', () => { mode = b.dataset.modeChoice; store('mode', mode); paint(); }));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 
-  filter(); paint(); sync();
+  // Hero: the example chat sets an app up, then asks it something. The steps below light up along with it.
+  const hero = $('.hero'), log = $('.log'), typed = $('.typed'), caret = $('.caret'), send = $('.send'), pause = $('[data-act=pause]');
+  const examples = $$('.examples button[data-app]'), names = $$('.chat-app > span'), how = $$('.how li'), part = name => log.querySelector(`[data-chat=${name}]`);
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.24, 1, .4, 1)';
+  const steps = ['build', 'access', 'check'].map(name => log.querySelector(`[data-step=${name}]`));
+  const words = (node, text) => { node.querySelector('.astryx-chat-message-bubble').textContent = text; };
+  let now = 0, timers = [], paused = false, seen = true, playing = false;
+  const later = (ms, run) => timers.push(setTimeout(run, ms));
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+  const compose = text => { typed.textContent = text; caret.hidden = text === 'Message Muse'; send.classList.toggle('hot', !!text && caret.hidden === false); };
+  // Stages: 1 prompt sent, 2 to 4 one setup step each, 5 all done, 6 question asked, 7 answered.
+  const draw = stage => {
+    part('say').hidden = stage < 1; part('steps').hidden = stage < 2; part('ask').hidden = stage < 6; part('reply').hidden = stage < 7;
+    const at = stage < 1 ? 0 : stage < 3 ? 1 : 2;
+    how.forEach((li, i) => { li.classList.toggle('past', i <= at); li.classList.toggle('on', i === at); });
+    steps.forEach((s, i) => {
+      s.hidden = stage < i + 2;
+      s.querySelector('.doing').hidden = stage > i + 2; s.querySelector('.did').hidden = stage <= i + 2;
+    });
+  };
+  const pick = i => {
+    const d = examples[now = i].dataset, key = !('signIn' in d);
+    examples.forEach((b, n) => { b.setAttribute('aria-pressed', n === i); });
+    names.forEach((s, n) => { s.hidden = n !== i; });
+    ['say', 'ask', 'reply'].forEach(name => words(part(name), d[name]));
+    const say = (s, doing, did) => { s.querySelector('.doing span[dir]').textContent = doing; s.querySelector('.did span[dir]').textContent = did; };
+    say(steps[0], `Building the ${d.app} connector`, `Built the ${d.app} connector`);
+    say(steps[1], key ? 'Waiting for your key in the secure form' : 'Waiting for your sign-in', key ? 'Key saved in the secure form' : 'Signed in securely');
+  };
+  const settle = i => { stop(); playing = false; pick(i); draw(7); compose('Message Muse'); };
+  const go = stage => {
+    const shown = [...log.children].filter(n => !n.hidden).map(n => [n, n.getBoundingClientRect().top]);
+    draw(stage); compose('Message Muse');
+    [...log.children].filter(n => !n.hidden).forEach(n => {
+      const was = shown.find(s => s[0] === n);
+      if (was) { const up = was[1] - n.getBoundingClientRect().top; if (up) n.animate([{transform: `translateY(${up}px)`}, {transform: 'none'}], {duration: 410, easing: EASE}); }
+      else n.animate([{opacity: 0, transform: 'translateY(24px) scale(.96)'}, {opacity: 1, transform: 'none'}], {duration: 410, easing: EASE});
+    });
+  };
+  const play = i => {
+    stop(); playing = true; pick(i); draw(0); compose('');
+    const {say, ask} = examples[i].dataset;
+    const type = (text, from) => { for (let n = 2; n < text.length + 2; n += 2) later(from + n * 17, () => compose(text.slice(0, n))); return text.length * 17 + 350; };
+    let t = 700 + type(say, 700);
+    [400, 900, 1000, 900, 500, 900, 4800].forEach((wait, n) => { later(t, () => go(n + 1)); t += wait; if (n === 4) t += type(ask, t); });
+    later(t, () => play((i + 1) % examples.length));
+  };
+  // Play only while someone can see it. Otherwise show the finished chat, which costs nothing.
+  const watch = () => {
+    pause.style.visibility = still.matches ? 'hidden' : '';
+    label(pause, paused ? 'Play' : 'Pause');
+    const on = !paused && seen && !still.matches && !document.hidden && !dialog.open;
+    if (on !== playing) { if (on) play(now); else settle(now); }
+  };
+  examples.forEach((b, i) => b.addEventListener('click', () => { if (still.matches) return settle(i); paused = false; label(pause, 'Pause'); play(i); }));
+  pause.addEventListener('click', () => { paused = !paused; watch(); });
+  document.addEventListener('visibilitychange', watch);
+  still.addEventListener('change', watch);
+  dialog.addEventListener('close', watch); dialog.addEventListener('toggle', watch);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; watch(); }).observe(hero);
+
+  filter(); paint(); sync(); watch();
 })();
