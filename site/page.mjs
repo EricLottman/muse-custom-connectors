@@ -38,6 +38,14 @@ const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {backgroun
 // Lucide's copy icon.
 const copyIcon = svg(h('rect', {key: 1, x: 8, y: 8, width: 14, height: 14, rx: 2}), h('path', {key: 2, d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'}));
 
+// Play/pause for the example chat. app.js keeps every copy in sync and swaps the icon.
+const PlayPause = () => h('button', {type: 'button', className: 'playpause', 'data-act': 'pause', 'data-paused': 'false',
+  'aria-label': 'Pause example', title: 'Pause example', style: {visibility: 'hidden'}},
+  h('svg', {className: 'icon-pause', viewBox: '0 0 24 24', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': true},
+    h('rect', {x: 6, y: 5, width: 4, height: 14, rx: 1}), h('rect', {x: 14, y: 5, width: 4, height: 14, rx: 1})),
+  h('svg', {className: 'icon-play', viewBox: '0 0 24 24', width: 20, height: 20, fill: 'currentColor', 'aria-hidden': true},
+    h('path', {d: 'M8 5.5v13a1 1 0 0 0 1.52.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z'})));
+
 const STEPS = [
   ['Pick a connector', 'See what it does and what you’ll need before you start.'],
   ['Send the prompt to Muse', 'Open it in Muse, or copy it and paste it in.'],
@@ -66,10 +74,12 @@ const Hero = ({connectors, master}) => {
       h('details', {className: 'master'}, h('summary', null, 'See the prompt'), h('div', {className: 'text', tabIndex: 0}, master)),
       h('div', {className: 'examples', role: 'group', 'aria-label': 'Example conversations'}, demos.map((d, i) =>
         h('button', {key: d.id, type: 'button', 'aria-pressed': !i, 'aria-label': d.title, title: d.title, 'data-app': d.title, 'data-say': d.say, 'data-ask': d.ask, 'data-reply': d.reply, 'data-sign-in': d.signIn}, h(Tile, {c: d, px: 44}))),
-        h(Button, {label: 'Pause', variant: 'ghost', size: 'lg', 'data-act': 'pause', style: {visibility: 'hidden'}}))),
+        h(PlayPause))),
     h('div', {className: 'chat', role: 'group', 'aria-label': 'Example conversation'},
       h('div', {className: 'chat-top'}, h('span', null, 'Example'),
-        h('span', {className: 'chat-app'}, demos.map((d, i) => h('span', {key: d.id, hidden: !!i}, h(Tile, {c: d, px: 28}), d.title)))),
+        h('span', {className: 'chat-top-right'},
+          h('span', {className: 'chat-app'}, demos.map((d, i) => h('span', {key: d.id, hidden: !!i}, h(Tile, {c: d, px: 28}), d.title))),
+          h(PlayPause))),
       h('div', {className: 'log', 'aria-hidden': true},
         bubble('user', 'say', first.say),
         h('div', {'data-chat': 'steps'},
