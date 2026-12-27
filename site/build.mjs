@@ -29,12 +29,12 @@ const extras = JSON.parse(read(SITE, 'connectors.json'));
 const connectors = Object.fromEntries(JSON.parse(read(ROOT, 'catalog.json')).connectors.map(e => {
   const x = extras[e.id] ?? {};
   return [e.id, {
-    title: x.name ?? e.name, does: x.does ?? e.summary, need: x.need ?? e.auth, note: x.note ?? e.risk,
+    title: x.name ?? e.name, does: x.does ?? e.summary, ask: x.ask ?? '', need: x.need ?? e.auth, note: x.note ?? e.risk,
     scope: {'read-only': 'Read-only', 'read-write': 'Read + write', 'you-decide': 'You decide the scope'}[x.scope] ?? '',
     logo: x.logo ? `logos/${x.logo}` : '', size: x.size ?? '100%',
     tile: x.tile ?? (x.logo ? '#fff' : TINTS[[...e.id].reduce((n, ch) => n + ch.codePointAt(0), 0) % TINTS.length]),
     prompt: fullPrompt(e), source: e.source.startsWith('http') && !e.source.startsWith(HOME) ? e.source : '',
-    text: `${e.name} ${x.name ?? ''} ${e.summary} ${x.does ?? ''}`.toLowerCase(),
+    text: `${e.name} ${x.name ?? ''} ${e.summary} ${x.does ?? ''} ${x.ask ?? ''}`.toLowerCase(),
   }];
 }).sort(([, a], [, b]) => a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1));
 
@@ -154,7 +154,7 @@ for (const {slug} of themes.slice(1)) {
 
 /* ---- Write ---- */
 
-const data = JSON.stringify(Object.fromEntries(Object.entries(connectors).map(([id, {text, ...c}]) => [id, c]))).replaceAll('<', '\\u003c');
+const data = JSON.stringify(Object.fromEntries(Object.entries(connectors).map(([id, {text, ask, ...c}]) => [id, c]))).replaceAll('<', '\\u003c');
 const js = s => s.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 const page = Object.entries({css, app, data, early: js(read(SITE, 'early.js')), js: js(appJs)})
   .reduce((html, [key, value]) => html.replace(`{{${key}}}`, () => value), read(SITE, 'shell.html'));

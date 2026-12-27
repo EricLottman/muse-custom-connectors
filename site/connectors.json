@@ -2,6 +2,7 @@
   "home-assistant": {
     "name": "Home Assistant",
     "does": "Check and control your smart home.",
+    "ask": "Did I leave the lights on?",
     "need": "Your server address and sign-in.",
     "note": "Keep locks, garage doors and alarms unshared.",
     "logo": "home-assistant.webp",
@@ -11,6 +12,7 @@
   "immich": {
     "name": "Immich",
     "does": "Find photos, albums and people in your library.",
+    "ask": "Find the beach photos from last summer",
     "need": "Your server address and an API key.",
     "note": "Give the key read-only access.",
     "logo": "immich.svg",
@@ -20,6 +22,7 @@
   "jellyfin": {
     "name": "Jellyfin",
     "does": "Browse your movies and shows.",
+    "ask": "What can I watch tonight?",
     "need": "Your server address and an API key.",
     "note": "This key is close to admin access, so keep it private.",
     "logo": "jellyfin.svg",
@@ -29,6 +32,7 @@
   "seerr": {
     "name": "Seerr",
     "does": "Ask for a movie or show and Muse requests it on your server.",
+    "ask": "Can you request the new Dune movie?",
     "need": "Your server address, an API key and a limited Seerr user.",
     "note": "The key alone has admin access. The limited user keeps Muse in bounds.",
     "logo": "seerr.svg",
@@ -38,6 +42,7 @@
   "paperless-ngx": {
     "name": "Paperless-ngx",
     "does": "Search your scanned documents.",
+    "ask": "Where is my lease?",
     "need": "Your server address and a token.",
     "note": "Set up a separate user for Muse and start read-only.",
     "logo": "paperless-ngx.svg",
@@ -47,6 +52,7 @@
   "n8n": {
     "name": "n8n",
     "does": "Run the workflows you choose.",
+    "ask": "Run my weekly report workflow",
     "need": "Your server address and sign-in.",
     "note": "Share only a few. A workflow can do anything its logins allow.",
     "logo": "n8n.svg",
@@ -56,6 +62,7 @@
   "composio": {
     "name": "Composio",
     "does": "Reach many apps through one connection.",
+    "ask": "What can you do with the apps I connected?",
     "need": "A Composio API key.",
     "note": "One key reaches every app you link there, so link only what you need.",
     "logo": "composio.webp",
@@ -66,6 +73,7 @@
   "wati": {
     "name": "Wati",
     "does": "Work with WhatsApp contacts, chats and campaigns.",
+    "ask": "Which customers are waiting for a reply?",
     "need": "Your Wati sign-in.",
     "note": "Muse can message customers. Read each draft before it goes out.",
     "logo": "wati.svg",
@@ -75,6 +83,7 @@
   "openlore": {
     "name": "OpenLore",
     "does": "Search your team’s knowledge base.",
+    "ask": "What did our team decide about pricing?",
     "need": "Your server address and a read-only token.",
     "note": "Your server will be on the public internet, so require sign-in.",
     "logo": "openlore.svg",
@@ -84,6 +93,7 @@
   "macro102": {
     "name": "macro102",
     "does": "Ask questions of an open economics textbook.",
+    "ask": "Why do prices rise when interest rates fall?",
     "need": "Nothing. It’s free and public.",
     "note": "A safe one to try first.",
     "logo": "macro102.webp",
@@ -94,6 +104,7 @@
   "muse-china-shopping": {
     "name": "China Shopping",
     "does": "Compare prices on Taobao, JD and Pinduoduo.",
+    "ask": "Where is this rice cooker cheapest?",
     "need": "A Haina API key, which needs approval.",
     "note": "It can’t order or pay. Check the final price on the product page.",
     "scope": "read-only"
@@ -101,6 +112,7 @@
   "pi-muse-connector": {
     "name": "Pi Muse",
     "does": "Hand coding tasks to the Pi agent on your computer.",
+    "ask": "Fix the failing test in my project",
     "need": "Pi running at a public web address.",
     "note": "High risk. It runs code on your machine with weak protection, so read the source first.",
     "logo": "pi.svg",
@@ -111,6 +123,7 @@
   "amap": {
     "name": "Amap",
     "does": "Find places and routes in China.",
+    "ask": "How do I get to the Bund from here?",
     "need": "A free Amap developer key (Web Service type).",
     "note": "Your searches and start point go to Amap. This installs community code.",
     "logo": "amap.svg",
@@ -120,6 +133,7 @@
   "arcade": {
     "name": "Arcade",
     "does": "Bring your work apps through one gateway.",
+    "ask": "What’s new across my work apps?",
     "need": "An Arcade gateway with the tools you want.",
     "note": "Muse can use every tool in the gateway, so start with a few.",
     "logo": "arcade.svg",
@@ -129,6 +143,7 @@
   "blotato": {
     "name": "Blotato",
     "does": "Schedule posts to your social accounts.",
+    "ask": "Schedule this post for Friday morning",
     "need": "A Blotato API key.",
     "note": "Posts are public. Check the text, account and time before you approve.",
     "logo": "blotato.svg",
@@ -138,6 +153,7 @@
   "context7": {
     "name": "Context7",
     "does": "Look up current docs for code libraries.",
+    "ask": "What changed in the latest Next.js docs?",
     "need": "Nothing to start. A free key raises the limits.",
     "note": "Your questions go to Context7, so leave private code out.",
     "logo": "context7.webp",
@@ -147,6 +163,7 @@
   "deepwiki": {
     "name": "DeepWiki",
     "does": "Ask how any public GitHub project works.",
+    "ask": "How does React’s scheduler work?",
     "need": "Nothing. It’s free and public.",
     "note": "Answers are AI-written, so check important ones against the code.",
     "logo": "deepwiki.svg",
@@ -156,6 +173,7 @@
   "garmin": {
     "name": "Garmin",
     "does": "Ask about your sleep, heart rate and training.",
+    "ask": "How did I sleep this week?",
     "need": "Your own copy running on a free Cloudflare account.",
     "note": "Unofficial, not made by Garmin. Your data stays in your own account.",
     "logo": "garmin.svg",
@@ -165,6 +183,7 @@
   "google-maps": {
     "name": "Google Maps",
     "does": "Find places, routes and weather.",
+    "ask": "Which cafes are near the station?",
     "need": "A Google Maps API key with billing on.",
     "note": "Google can charge for use, so set a limit on the key.",
     "logo": "google-maps.svg",
@@ -174,6 +193,7 @@
   "parallel": {
     "name": "Parallel Search",
     "does": "Search the web and read pages.",
+    "ask": "What’s the latest research on sleep?",
     "need": "Nothing to start. It’s free without an account.",
     "note": "Your searches go to Parallel.",
     "logo": "parallel.svg",
@@ -183,6 +203,7 @@
   "splitwise": {
     "name": "Splitwise",
     "does": "See who owes what and add shared expenses.",
+    "ask": "Who owes me money?",
     "need": "Splitwise Pro and an API key.",
     "note": "The key has full account access. This installs community code.",
     "logo": "splitwise.svg",
@@ -192,6 +213,7 @@
   "ticktick": {
     "name": "TickTick",
     "does": "Manage your tasks, lists and habits.",
+    "ask": "What’s left on my list today?",
     "need": "Your TickTick sign-in.",
     "note": "Muse can change and complete tasks, so check before you approve.",
     "logo": "ticktick.svg",
@@ -201,6 +223,7 @@
   "youtube": {
     "name": "YouTube",
     "does": "Read and sort new comments on your channel.",
+    "ask": "Any new comments worth a reply?",
     "need": "Your own copy on a free Cloudflare account, and a YouTube API key.",
     "note": "It’s read-only unless you turn on replies.",
     "logo": "youtube.svg",
@@ -210,6 +233,7 @@
   "magnify": {
     "name": "Magnify",
     "does": "Search flights, check Mag Miles and gift cards.",
+    "ask": "How many Mag Miles do I have?",
     "need": "Your Magnify sign-in.",
     "note": "It can book and buy, so approve the exact total first.",
     "logo": "magnify.svg",
@@ -219,6 +243,7 @@
   "blender": {
     "name": "Blender",
     "does": "Build 3D scenes in your Blender by describing them.",
+    "ask": "Build me a cozy cabin in the snow",
     "need": "Blender with the MCP for Blender addon, on your tailnet.",
     "note": "No password on that port. Keep it private, never public.",
     "logo": "blender.svg",
@@ -228,6 +253,7 @@
   "obs-studio": {
     "name": "OBS Studio",
     "does": "Build and switch OBS scenes by describing them.",
+    "ask": "Switch to my interview scene",
     "need": "OBS with its WebSocket server on, and its password.",
     "note": "It can go live. Nothing streams until you say so.",
     "logo": "obs-studio.svg",
@@ -237,6 +263,7 @@
   "baby-papago": {
     "name": "Baby Papago",
     "does": "Find nursing rooms and family toilets in Taiwan.",
+    "ask": "Where is the nearest nursing room?",
     "need": "Nothing. No sign-in.",
     "note": "Public Taiwan open data, read-only.",
     "scope": "read-only"
@@ -244,6 +271,7 @@
   "desktop-commander-remote": {
     "name": "Desktop Commander",
     "does": "Reach files and terminal on your own computer.",
+    "ask": "Find the budget file on my computer",
     "need": "The device agent running on your computer, OAuth sign-in.",
     "note": "Full access to that machine. Approve every command.",
     "logo": "desktop-commander-remote.svg",
@@ -253,6 +281,7 @@
   "openrouter": {
     "name": "OpenRouter",
     "does": "Ask hundreds of AI models with one key.",
+    "ask": "Ask three models the same question",
     "need": "An OpenRouter API key with a credit limit.",
     "note": "Paid models cost credits. Muse asks first.",
     "logo": "openrouter.svg",
@@ -262,6 +291,7 @@
   "polar": {
     "name": "Polar",
     "does": "Check products, orders and subscriptions in your store.",
+    "ask": "How many orders came in this week?",
     "need": "A scoped Polar organization token.",
     "note": "It can refund and change prices, so changes need your yes.",
     "logo": "polar.svg",
@@ -271,6 +301,7 @@
   "resend": {
     "name": "Resend",
     "does": "Send email from your own domain.",
+    "ask": "Email me a test from my own domain",
     "need": "A sending-only Resend key and a verified domain.",
     "note": "You approve the exact email before it sends.",
     "logo": "resend.svg",
@@ -280,6 +311,7 @@
   "gemini": {
     "name": "Gemini API",
     "does": "Ask Gemini for a second opinion, free tier.",
+    "ask": "What does Gemini think of this plan?",
     "need": "A free AI Studio API key.",
     "note": "Free-tier chats may train Google models.",
     "logo": "gemini.svg",
@@ -289,6 +321,7 @@
   "groq": {
     "name": "Groq",
     "does": "Fast open-model answers on the free plan.",
+    "ask": "Give me a quick answer from an open model",
     "need": "A free Groq API key.",
     "note": "About 100 requests a day per model.",
     "logo": "groq.svg",
@@ -298,6 +331,7 @@
   "nvidia-nim": {
     "name": "NVIDIA NIM",
     "does": "Free hosted Kimi, GLM, Nemotron and more.",
+    "ask": "What would Kimi say about this?",
     "need": "A free NVIDIA API key.",
     "note": "Evaluation only, prompts are recorded.",
     "logo": "nvidia-nim.svg",
@@ -307,6 +341,7 @@
   "cloudflare-workers-ai": {
     "name": "Cloudflare Workers AI",
     "does": "Open models on Cloudflare, 10k free Neurons a day.",
+    "ask": "Summarize this with an open model",
     "need": "A Workers AI scoped token.",
     "note": "Free plan cap errors, no surprise bill.",
     "logo": "cloudflare-workers-ai.svg",
@@ -316,6 +351,7 @@
   "tapo": {
     "name": "Tapo",
     "does": "Check camera detections and sensor state at home.",
+    "ask": "Did the camera see anyone today?",
     "need": "Tapo cameras or hub on your home network, reachable over your tailnet.",
     "note": "Read-only first. Newer models are untested.",
     "logo": "tapo.svg",
@@ -325,6 +361,7 @@
   "rss-reader": {
     "name": "RSS Reader",
     "does": "Follow websites in a swipeable reader app, with a morning digest.",
+    "ask": "What’s new on the sites I follow?",
     "need": "Just the websites you want to follow. No account or key.",
     "note": "Some sites have no feed. Muse says so instead of guessing.",
     "logo": "rss-reader.svg",
@@ -334,6 +371,7 @@
   "obsidian": {
     "name": "Obsidian",
     "does": "Search and write notes in your local vault.",
+    "ask": "What did I write about Lisbon?",
     "need": "Obsidian running on your computer, reachable over your tailnet, with the Local REST API plugin.",
     "note": "Read-only first. Your vault stays on your machine.",
     "logo": "obsidian.svg",
@@ -343,6 +381,7 @@
   "photoprism": {
     "name": "PhotoPrism",
     "does": "Search your self-hosted photo library by label, place or date.",
+    "ask": "Show my photos from Japan",
     "need": "Your PhotoPrism server, reachable over your tailnet, and an app password.",
     "note": "Read-only first. Photos and locations stay private.",
     "logo": "photoprism.svg",
@@ -352,6 +391,7 @@
   "fodmap-checker": {
     "name": "FODMAP Checker",
     "does": "Check if a food is low FODMAP, with portions and swaps.",
+    "ask": "Is garlic low FODMAP?",
     "need": "Nothing. No account or key.",
     "note": "Community data, not Monash. Not medical advice.",
     "logo": "fodmap-checker.svg",
@@ -361,6 +401,7 @@
   "ravelry": {
     "name": "Ravelry",
     "does": "Find free crochet and knitting patterns.",
+    "ask": "Find me a free scarf pattern",
     "need": "Free Ravelry developer credentials.",
     "note": "Read-only. Links to designer pages.",
     "logo": "ravelry.svg",
@@ -370,6 +411,7 @@
   "themealdb": {
     "name": "Free Recipes",
     "does": "Search recipes by ingredient or cuisine.",
+    "ask": "What can I make with chicken and rice?",
     "need": "Nothing. No account or key.",
     "note": "Crowd-sourced, quality varies.",
     "logo": "themealdb.svg",
@@ -379,6 +421,7 @@
   "size-fit": {
     "name": "Size Fit Profile",
     "does": "Remember your sizes and convert AU/US/UK/EU when shopping.",
+    "ask": "What’s my US size in these shoes?",
     "need": "Your sizes and brands that fit you.",
     "note": "Guidance, not a guarantee.",
     "logo": "size-fit.svg",
@@ -388,6 +431,7 @@
   "govee": {
     "name": "Govee Lights",
     "does": "Control your Govee lights, or set one to a color as a status signal.",
+    "ask": "Turn my lights warm orange",
     "need": "Govee lights and a free API key from the Govee Home app.",
     "note": "Controls only the devices you name. No strobing.",
     "logo": "govee.svg",
@@ -397,6 +441,7 @@
   "frigate": {
     "name": "Frigate",
     "does": "Ask who was at the door and see camera events.",
+    "ask": "Who was at the door this morning?",
     "need": "Frigate running at home, reachable over your tailnet.",
     "note": "Read-only first. Footage stays on your server.",
     "scope": "read-only"
@@ -404,6 +449,7 @@
   "nextcloud": {
     "name": "Nextcloud",
     "does": "Search your files, calendar and contacts on your own server.",
+    "ask": "What’s on my calendar tomorrow?",
     "need": "Nextcloud with an app password.",
     "note": "App password only, never your main password.",
     "scope": "read-write",
@@ -413,6 +459,7 @@
   "mealie": {
     "name": "Mealie",
     "does": "Search your recipes, plan meals, make shopping lists.",
+    "ask": "What can I cook with chickpeas?",
     "need": "Mealie running at home with an API token.",
     "note": "Your recipes stay on your server.",
     "scope": "read-write",
@@ -422,6 +469,7 @@
   "actual-budget": {
     "name": "Actual Budget",
     "does": "Ask about spending and budgets from your own finance app.",
+    "ask": "What did I spend on food this month?",
     "need": "Actual Budget server reachable over your tailnet.",
     "note": "Read-only first. Your money data stays home.",
     "scope": "read-write",
@@ -431,6 +479,7 @@
   "uptime-kuma": {
     "name": "Uptime Kuma",
     "does": "See if your sites and services are up.",
+    "ask": "Is my site up?",
     "need": "Uptime Kuma with a status page.",
     "note": "Read-only status checks.",
     "scope": "read-only",
@@ -440,6 +489,7 @@
   "audiobookshelf": {
     "name": "Audiobookshelf",
     "does": "Browse your audiobooks and check listening progress.",
+    "ask": "How far am I in my audiobook?",
     "need": "Audiobookshelf running at home with an API token.",
     "note": "Your library stays on your server.",
     "scope": "read-write",
@@ -449,6 +499,7 @@
   "navidrome": {
     "name": "Navidrome",
     "does": "Search and browse your own music library.",
+    "ask": "Do I have any Nina Simone?",
     "need": "Navidrome running at home.",
     "note": "Your music stays on your server.",
     "scope": "read-only",
@@ -458,6 +509,7 @@
   "vaultwarden": {
     "name": "Vaultwarden",
     "does": "Look up logins in your own password vault.",
+    "ask": "Which login do I use for the library?",
     "need": "Vaultwarden reachable over your tailnet.",
     "note": "Read-only. Passwords shown only when you ask.",
     "scope": "read-only"
@@ -465,6 +517,7 @@
   "open-meteo": {
     "name": "Open-Meteo",
     "does": "Free weather and air quality, no key needed.",
+    "ask": "Will it rain on Saturday?",
     "need": "Nothing. No account or key.",
     "note": "Forecasts, air quality and history.",
     "scope": "read-only",
@@ -474,6 +527,7 @@
   "open-food-facts": {
     "name": "Open Food Facts",
     "does": "Check nutrition and allergens by barcode or name.",
+    "ask": "Does this cereal contain nuts?",
     "need": "Nothing. No account or key.",
     "note": "Crowd-sourced, verify allergens on the label.",
     "scope": "read-only",
@@ -483,6 +537,7 @@
   "open-library": {
     "name": "Open Library",
     "does": "Search books, authors and editions.",
+    "ask": "What else has this author written?",
     "need": "Nothing. No account or key.",
     "note": "Free book data from the Internet Archive.",
     "scope": "read-only",
@@ -492,6 +547,7 @@
   "wikidata": {
     "name": "Wikidata",
     "does": "Look up structured facts with sources.",
+    "ask": "How tall is Mount Fuji?",
     "need": "Nothing. No account or key.",
     "note": "Facts cite their Wikidata entity.",
     "scope": "read-only",
@@ -501,6 +557,7 @@
   "frankfurter": {
     "name": "Frankfurter Exchange Rates",
     "does": "Convert currencies at reference rates.",
+    "ask": "How much is 50 euros in dollars?",
     "need": "Nothing. No account or key.",
     "note": "Reference rates, not trading rates.",
     "scope": "read-only"
@@ -508,6 +565,7 @@
   "rest-countries": {
     "name": "REST Countries",
     "does": "Country facts for travel planning.",
+    "ask": "What currency does Peru use?",
     "need": "Nothing. No account or key.",
     "note": "Currency, language, plugs and more.",
     "scope": "read-only"
@@ -515,6 +573,7 @@
   "vinted": {
     "name": "Vinted",
     "does": "Get alerts when matching secondhand deals are posted.",
+    "ask": "Any wool coats under 40 euros?",
     "need": "Items, sizes and a price cap to watch.",
     "note": "Watch and alert only. No auto-buying, ban risk otherwise.",
     "scope": "read-only",
@@ -524,6 +583,7 @@
   "musetap": {
     "name": "MuseTap",
     "does": "Muse taps, swipes and types on your Android phone.",
+    "ask": "What’s on my phone screen right now?",
     "need": "Android phone and the MuseTap app.",
     "note": "Very high risk: full phone control, closed-source app.",
     "scope": "read-write"
@@ -531,6 +591,7 @@
   "roblox": {
     "name": "Roblox",
     "does": "Look up Roblox users, friends and games, read-only.",
+    "ask": "When did this player join Roblox?",
     "need": "Nothing. No account or key.",
     "note": "Public data only, no account actions.",
     "scope": "read-only",
@@ -540,6 +601,7 @@
   "alphavantage": {
     "name": "Alpha Vantage",
     "does": "Stock, forex and crypto market data and indicators.",
+    "ask": "How did Apple stock do this week?",
     "need": "Free API key.",
     "note": "Read-only.",
     "scope": "read-only"
@@ -547,6 +609,7 @@
   "amadeus": {
     "name": "Amadeus",
     "does": "Flight, hotel and travel search data.",
+    "ask": "What flights go to Lisbon in May?",
     "need": "API key and secret (OAuth).",
     "note": "Read-only.",
     "scope": "read-only"
@@ -554,6 +617,7 @@
   "anthropic": {
     "name": "Anthropic API",
     "does": "Claude models for second opinions and drafting.",
+    "ask": "What does Claude think of this draft?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "you-decide"
@@ -561,6 +625,7 @@
   "apollo": {
     "name": "Apollo.io",
     "does": "B2B contact and company enrichment.",
+    "ask": "What does this company do?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -570,6 +635,7 @@
   "aqara": {
     "name": "Aqara",
     "does": "Aqara smart-home devices and sensors.",
+    "ask": "Is the front door sensor closed?",
     "need": "Aqara account / developer token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -577,6 +643,7 @@
   "ashby": {
     "name": "Ashby",
     "does": "Recruiting pipeline, candidates and jobs.",
+    "ask": "Which candidates are waiting on us?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -586,6 +653,7 @@
   "attio": {
     "name": "Attio",
     "does": "CRM records, people, companies and lists.",
+    "ask": "When did we last talk to this client?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -593,6 +661,7 @@
   "beatoven": {
     "name": "Beatoven.ai",
     "does": "AI-generated background music tracks.",
+    "ask": "Make calm music for my travel video",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -602,6 +671,7 @@
   "black-forest-labs": {
     "name": "Black Forest Labs (FLUX)",
     "does": "FLUX image generation.",
+    "ask": "Make a picture of a lighthouse at dusk",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -609,6 +679,7 @@
   "bluesky": {
     "name": "Bluesky",
     "does": "Bluesky posts, feeds and profile.",
+    "ask": "What’s new in my Bluesky feed?",
     "need": "App password.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -618,6 +689,7 @@
   "brave-search": {
     "name": "Brave Search",
     "does": "Web search results from Brave's index.",
+    "ask": "Search the web for quiet hiking trails",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -627,6 +699,7 @@
   "buttondown": {
     "name": "Buttondown",
     "does": "Newsletter subscribers and issues.",
+    "ask": "How many subscribers joined this month?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -636,6 +709,7 @@
   "buzzsprout": {
     "name": "Buzzsprout",
     "does": "Podcast episodes and stats.",
+    "ask": "Which episode got the most downloads?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -645,6 +719,7 @@
   "calcom": {
     "name": "Cal.com",
     "does": "Booking links, event types and bookings.",
+    "ask": "Who has booked time with me this week?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -652,6 +727,7 @@
   "cartesia": {
     "name": "Cartesia",
     "does": "Fast text-to-speech voices.",
+    "ask": "Read this paragraph out loud",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -661,6 +737,7 @@
   "clerk": {
     "name": "Clerk",
     "does": "Users and authentication for your app.",
+    "ask": "How many people signed up this week?",
     "need": "Secret key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -670,6 +747,7 @@
   "clickup": {
     "name": "ClickUp",
     "does": "Tasks, lists, spaces and docs.",
+    "ask": "Which of my tasks are due today?",
     "need": "Personal token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -679,6 +757,7 @@
   "cloudinary": {
     "name": "Cloudinary",
     "does": "Image and video upload, transform and delivery.",
+    "ask": "Make this photo smaller for the web",
     "need": "API key and secret.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -688,6 +767,7 @@
   "coda": {
     "name": "Coda",
     "does": "Coda docs, tables and rows.",
+    "ask": "Add this idea to my planning doc",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -697,6 +777,7 @@
   "cohere": {
     "name": "Cohere",
     "does": "Cohere models, embeddings and rerank.",
+    "ask": "Sort these results by how well they fit",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "you-decide",
@@ -706,6 +787,7 @@
   "deepgram": {
     "name": "Deepgram",
     "does": "Speech-to-text transcription.",
+    "ask": "Turn this recording into text",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -715,6 +797,7 @@
   "deepseek": {
     "name": "DeepSeek",
     "does": "DeepSeek models for second opinions.",
+    "ask": "What does DeepSeek think of this plan?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "you-decide",
@@ -724,6 +807,7 @@
   "devto": {
     "name": "DEV Community",
     "does": "DEV articles, drafts and comments.",
+    "ask": "Which of my articles got new comments?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -731,6 +815,7 @@
   "digitalocean": {
     "name": "DigitalOcean",
     "does": "Droplets, apps and cloud resources.",
+    "ask": "Are all my servers running?",
     "need": "Personal access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -740,6 +825,7 @@
   "discord": {
     "name": "Discord",
     "does": "Discord servers, channels and messages via a bot.",
+    "ask": "What did I miss in my server today?",
     "need": "Bot token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -749,6 +835,7 @@
   "docusign": {
     "name": "DocuSign",
     "does": "Envelopes and e-signature status.",
+    "ask": "Who hasn’t signed the contract yet?",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -758,6 +845,7 @@
   "dub": {
     "name": "Dub",
     "does": "Short links and click analytics.",
+    "ask": "How many clicks did my link get?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -765,6 +853,7 @@
   "ecovacs": {
     "name": "Ecovacs",
     "does": "Ecovacs robot vacuum status and cleaning.",
+    "ask": "Can you vacuum the living room?",
     "need": "Ecovacs account.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -774,6 +863,7 @@
   "elai": {
     "name": "Elai.io",
     "does": "AI avatar videos from text.",
+    "ask": "Turn this script into a presenter video",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -781,6 +871,7 @@
   "etsy": {
     "name": "Etsy",
     "does": "Etsy shop listings, orders and receipts.",
+    "ask": "Which Etsy orders need shipping?",
     "need": "API key and OAuth.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -790,6 +881,7 @@
   "exa": {
     "name": "Exa",
     "does": "AI-native web search and contents.",
+    "ask": "Find articles like this one",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -799,6 +891,7 @@
   "fal-ai": {
     "name": "fal.ai",
     "does": "Image, video and audio generation models.",
+    "ask": "Turn this idea into a short video",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -808,6 +901,7 @@
   "firecrawl": {
     "name": "Firecrawl",
     "does": "Scrape and crawl websites into clean markdown.",
+    "ask": "Turn this web page into clean notes",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -817,6 +911,7 @@
   "flyio": {
     "name": "Fly.io",
     "does": "Fly apps, machines and deployments.",
+    "ask": "Did my last deploy go through?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -826,6 +921,7 @@
   "framer": {
     "name": "Framer",
     "does": "Framer sites and CMS collections.",
+    "ask": "Add this post to my Framer site",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -833,6 +929,7 @@
   "front": {
     "name": "Front",
     "does": "Shared inboxes, conversations and teammates.",
+    "ask": "Which conversations need a reply?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -842,6 +939,7 @@
   "gitlab": {
     "name": "GitLab",
     "does": "Projects, issues, merge requests and pipelines.",
+    "ask": "Which merge requests need my review?",
     "need": "Personal access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -851,6 +949,7 @@
   "google-nest": {
     "name": "Google Nest",
     "does": "Nest thermostats, cameras and doorbells.",
+    "ask": "Set the heat to 20 degrees",
     "need": "OAuth via Device Access.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -860,6 +959,7 @@
   "google-pollen": {
     "name": "Google Pollen",
     "does": "Pollen forecasts by location.",
+    "ask": "Is the pollen high today?",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -869,6 +969,7 @@
   "heygen": {
     "name": "HeyGen",
     "does": "AI avatar videos and translations.",
+    "ask": "Translate this video into Spanish",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -878,6 +979,7 @@
   "homey": {
     "name": "Homey",
     "does": "Homey smart-home devices and flows.",
+    "ask": "Start my evening routine at home",
     "need": "Homey API key / local token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -887,6 +989,7 @@
   "hubitat": {
     "name": "Hubitat",
     "does": "Hubitat hub devices and modes.",
+    "ask": "Which lights are still on upstairs?",
     "need": "Maker API access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -896,6 +999,7 @@
   "huggingface": {
     "name": "Hugging Face",
     "does": "Models, datasets, Spaces and inference.",
+    "ask": "Find a small model for translation",
     "need": "Access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -905,6 +1009,7 @@
   "hume-ai": {
     "name": "Hume AI",
     "does": "Empathic voice and emotion measurement.",
+    "ask": "How does this voice clip sound?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -914,6 +1019,7 @@
   "ideogram": {
     "name": "Ideogram",
     "does": "Image generation with strong text rendering.",
+    "ask": "Make a poster that says Garage Sale",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -921,6 +1027,7 @@
   "kit": {
     "name": "Kit (ConvertKit)",
     "does": "Email subscribers, forms and broadcasts.",
+    "ask": "How did my last broadcast do?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -930,6 +1037,7 @@
   "kling": {
     "name": "Kling AI",
     "does": "Kling video generation.",
+    "ask": "Turn this photo into a short video",
     "need": "Access key and secret.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -937,6 +1045,7 @@
   "langfuse": {
     "name": "Langfuse",
     "does": "LLM traces, prompts and evals.",
+    "ask": "Which prompts cost the most this week?",
     "need": "Public and secret key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -946,6 +1055,7 @@
   "lemon-squeezy": {
     "name": "Lemon Squeezy",
     "does": "Store orders, subscriptions and customers.",
+    "ask": "How many sales did I make today?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -955,6 +1065,7 @@
   "letta": {
     "name": "Letta",
     "does": "Stateful AI agents with memory.",
+    "ask": "What does my agent remember about me?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -962,6 +1073,7 @@
   "lob": {
     "name": "Lob",
     "does": "Send physical mail and postcards via API.",
+    "ask": "Mail this postcard to my grandmother",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -971,6 +1083,7 @@
   "loops": {
     "name": "Loops",
     "does": "Email contacts, campaigns and loops.",
+    "ask": "How did my welcome email do?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -980,6 +1093,7 @@
   "mastodon": {
     "name": "Mastodon",
     "does": "Mastodon posts, timelines and notifications.",
+    "ask": "Who mentioned me on Mastodon today?",
     "need": "Access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -989,6 +1103,7 @@
   "mem0": {
     "name": "Mem0",
     "does": "Long-term memory layer for AI apps.",
+    "ask": "What have you remembered about me?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -998,6 +1113,7 @@
   "mistral": {
     "name": "Mistral AI",
     "does": "Mistral models for second opinions.",
+    "ask": "What does Mistral think of this draft?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "you-decide",
@@ -1007,6 +1123,7 @@
   "monday": {
     "name": "monday.com",
     "does": "Boards, items and updates.",
+    "ask": "What’s behind schedule on my board?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1016,6 +1133,7 @@
   "moonraker": {
     "name": "Moonraker (Klipper)",
     "does": "Klipper 3D printer status and control.",
+    "ask": "How long until my print is done?",
     "need": "None on LAN, or API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1025,6 +1143,7 @@
   "neon": {
     "name": "Neon",
     "does": "Serverless Postgres projects and branches.",
+    "ask": "Make a test copy of my database",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1034,6 +1153,7 @@
   "netlify": {
     "name": "Netlify",
     "does": "Sites, deploys and forms.",
+    "ask": "Did my site finish deploying?",
     "need": "Personal access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1043,6 +1163,7 @@
   "newsapi": {
     "name": "NewsAPI",
     "does": "News headlines and articles search.",
+    "ask": "What are today’s top headlines?",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only"
@@ -1050,6 +1171,7 @@
   "octoprint": {
     "name": "OctoPrint",
     "does": "3D printer status, jobs and webcam.",
+    "ask": "Is my 3D print going well?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1059,6 +1181,7 @@
   "onedrive": {
     "name": "OneDrive",
     "does": "OneDrive files and folders.",
+    "ask": "Find the tax forms from last year",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1068,6 +1191,7 @@
   "openai": {
     "name": "OpenAI API",
     "does": "OpenAI models for second opinions and drafting.",
+    "ask": "What does GPT think of this plan?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "you-decide"
@@ -1075,6 +1199,7 @@
   "openweathermap": {
     "name": "OpenWeatherMap",
     "does": "Weather, forecasts and air pollution.",
+    "ask": "Do I need an umbrella today?",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1084,6 +1209,7 @@
   "oura": {
     "name": "Oura Ring",
     "does": "Sleep, readiness, activity and heart rate.",
+    "ask": "Am I rested enough to train today?",
     "need": "Personal access token / OAuth.",
     "note": "Read-only.",
     "scope": "read-only"
@@ -1091,6 +1217,7 @@
   "paddle": {
     "name": "Paddle",
     "does": "Payments, subscriptions and customers.",
+    "ask": "How many new subscribers this month?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1100,6 +1227,7 @@
   "patreon": {
     "name": "Patreon",
     "does": "Campaigns, members and posts.",
+    "ask": "How many patrons do I have now?",
     "need": "OAuth access token.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1109,6 +1237,7 @@
   "perplexity": {
     "name": "Perplexity API",
     "does": "Search-grounded answers with citations.",
+    "ask": "What happened in space news this week?",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1118,6 +1247,7 @@
   "pexels": {
     "name": "Pexels",
     "does": "Free stock photos and videos.",
+    "ask": "Find a free photo of a rainy street",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1127,6 +1257,7 @@
   "pipedrive": {
     "name": "Pipedrive",
     "does": "Deals, people, organizations and activities.",
+    "ask": "Which deals should close this month?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1136,6 +1267,7 @@
   "plain": {
     "name": "Plain",
     "does": "Customer support threads and customers.",
+    "ask": "Which support requests are still open?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1145,6 +1277,7 @@
   "playht": {
     "name": "PlayHT",
     "does": "Text-to-speech voices and audio.",
+    "ask": "Turn this article into audio",
     "need": "API key and user ID.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -1152,6 +1285,7 @@
   "podbean": {
     "name": "Podbean",
     "does": "Podcast episodes and publishing.",
+    "ask": "Is my next episode scheduled?",
     "need": "OAuth client credentials.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1161,6 +1295,7 @@
   "polymarket": {
     "name": "Polymarket",
     "does": "Prediction market odds and events.",
+    "ask": "What are the odds on this event?",
     "need": "None for public data.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1170,6 +1305,7 @@
   "posthog": {
     "name": "PostHog",
     "does": "Product analytics, events and feature flags.",
+    "ask": "Where do people leave my signup page?",
     "need": "Personal API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1179,6 +1315,7 @@
   "postmark": {
     "name": "Postmark",
     "does": "Transactional email sending and stats.",
+    "ask": "Did my last email get delivered?",
     "need": "Server token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1188,6 +1325,7 @@
   "printful": {
     "name": "Printful",
     "does": "Print-on-demand products and orders.",
+    "ask": "Has my T-shirt order shipped?",
     "need": "OAuth / API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1197,6 +1335,7 @@
   "prusa-connect": {
     "name": "Prusa Connect",
     "does": "Prusa printer status and jobs.",
+    "ask": "Is my Prusa still printing?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1206,6 +1345,7 @@
   "rachio": {
     "name": "Rachio",
     "does": "Smart sprinkler zones and schedules.",
+    "ask": "Skip watering the lawn tomorrow",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1215,6 +1355,7 @@
   "railway": {
     "name": "Railway",
     "does": "Projects, services and deployments.",
+    "ask": "Why did my last deploy fail?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1224,6 +1365,7 @@
   "ramp": {
     "name": "Ramp",
     "does": "Corporate cards, spend and bills.",
+    "ask": "What did my team spend this month?",
     "need": "OAuth client credentials.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1233,6 +1375,7 @@
   "remove-bg": {
     "name": "remove.bg",
     "does": "Remove image backgrounds.",
+    "ask": "Remove the background from this photo",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1242,6 +1385,7 @@
   "render": {
     "name": "Render",
     "does": "Services, deploys and jobs.",
+    "ask": "Is my service up right now?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1251,6 +1395,7 @@
   "replicate": {
     "name": "Replicate",
     "does": "Run open image, video and language models.",
+    "ask": "Make this old photo sharper",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1260,6 +1405,7 @@
   "restream": {
     "name": "Restream",
     "does": "Multistream channels and events.",
+    "ask": "Which channels am I streaming to?",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -1267,6 +1413,7 @@
   "sendgrid": {
     "name": "SendGrid",
     "does": "Email sending, lists and stats.",
+    "ask": "How many people opened my last email?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1276,6 +1423,7 @@
   "sentry": {
     "name": "Sentry",
     "does": "Errors, issues and releases.",
+    "ask": "What’s the most common error today?",
     "need": "Auth token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1285,6 +1433,7 @@
   "shippo": {
     "name": "Shippo",
     "does": "Shipping labels, rates and tracking.",
+    "ask": "Where is this package right now?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1294,6 +1443,7 @@
   "smartcar": {
     "name": "Smartcar",
     "does": "Connected car location, battery and lock state.",
+    "ask": "Did I lock the car?",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -1301,6 +1451,7 @@
   "smartthings": {
     "name": "SmartThings",
     "does": "SmartThings devices, scenes and locations.",
+    "ask": "Start my good night scene",
     "need": "Personal access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1310,6 +1461,7 @@
   "square": {
     "name": "Square",
     "does": "Payments, orders, catalog and customers.",
+    "ask": "What sold best this week?",
     "need": "Access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1319,6 +1471,7 @@
   "supabase": {
     "name": "Supabase",
     "does": "Postgres database, auth and storage projects.",
+    "ask": "How many rows are in my orders table?",
     "need": "Personal access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1328,6 +1481,7 @@
   "switchbot": {
     "name": "SwitchBot",
     "does": "SwitchBot devices, scenes and sensors.",
+    "ask": "Close the bedroom curtains",
     "need": "Token and secret.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1337,6 +1491,7 @@
   "tally": {
     "name": "Tally",
     "does": "Forms and submissions.",
+    "ask": "What did people say in my survey?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -1344,6 +1499,7 @@
   "tavily": {
     "name": "Tavily",
     "does": "AI search and extract for agents.",
+    "ask": "Research the best cities for cycling",
     "need": "API key.",
     "note": "Read-only.",
     "scope": "read-only"
@@ -1351,6 +1507,7 @@
   "telegram": {
     "name": "Telegram",
     "does": "Telegram bot messages and updates.",
+    "ask": "Any new messages for my bot?",
     "need": "Bot token from BotFather.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1360,6 +1517,7 @@
   "tesla-fleet-api": {
     "name": "Tesla Fleet API",
     "does": "Tesla vehicle state, charging and commands.",
+    "ask": "Is my car charged for tomorrow?",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1369,6 +1527,7 @@
   "tesla-powerwall": {
     "name": "Tesla Powerwall",
     "does": "Powerwall battery and solar energy data.",
+    "ask": "How much solar did I make today?",
     "need": "OAuth access token.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1378,6 +1537,7 @@
   "tiktok": {
     "name": "TikTok",
     "does": "TikTok profile, videos and posting.",
+    "ask": "Which of my videos did best?",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1387,6 +1547,7 @@
   "transistor": {
     "name": "Transistor",
     "does": "Podcast shows, episodes and analytics.",
+    "ask": "How many people heard my last episode?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -1394,6 +1555,7 @@
   "triggerdev": {
     "name": "Trigger.dev",
     "does": "Background jobs and task runs.",
+    "ask": "Did last night’s jobs all finish?",
     "need": "Secret key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1403,6 +1565,7 @@
   "tuya": {
     "name": "Tuya",
     "does": "Tuya smart-home devices and scenes.",
+    "ask": "Turn off the heater plug",
     "need": "Access ID and secret.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1412,6 +1575,7 @@
   "twitch": {
     "name": "Twitch",
     "does": "Streams, channels, clips and chat.",
+    "ask": "Which channels I follow are live?",
     "need": "OAuth access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1421,6 +1585,7 @@
   "uber-direct": {
     "name": "Uber Direct",
     "does": "Local delivery quotes and couriers.",
+    "ask": "What would it cost to deliver this?",
     "need": "OAuth client credentials.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1430,6 +1595,7 @@
   "unifi-protect": {
     "name": "UniFi Protect",
     "does": "UniFi cameras, events and snapshots.",
+    "ask": "Did anyone come to the door today?",
     "need": "Local account credentials.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1439,6 +1605,7 @@
   "unsplash": {
     "name": "Unsplash",
     "does": "Free high-quality photos search.",
+    "ask": "Find a free photo of mountains at dawn",
     "need": "Access key.",
     "note": "Read-only.",
     "scope": "read-only"
@@ -1446,6 +1613,7 @@
   "upstash": {
     "name": "Upstash",
     "does": "Serverless Redis, Kafka and QStash.",
+    "ask": "How big is my Redis database?",
     "need": "Email and API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1455,6 +1623,7 @@
   "vapi": {
     "name": "Vapi",
     "does": "Voice AI phone agents and calls.",
+    "ask": "How did today’s phone calls go?",
     "need": "Private API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write"
@@ -1462,6 +1631,7 @@
   "veed": {
     "name": "VEED",
     "does": "AI video editing and subtitles.",
+    "ask": "Add subtitles to this video",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1471,6 +1641,7 @@
   "webflow": {
     "name": "Webflow",
     "does": "Webflow sites, CMS items and forms.",
+    "ask": "Add this post to my Webflow site",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1480,6 +1651,7 @@
   "wise": {
     "name": "Wise",
     "does": "Multi-currency balances, rates and transfers.",
+    "ask": "How much do I have in euros?",
     "need": "API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1489,6 +1661,7 @@
   "x": {
     "name": "X (Twitter)",
     "does": "Posts, timelines, search and posting.",
+    "ask": "What are people saying about my post?",
     "need": "Bearer token / OAuth.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1498,6 +1671,7 @@
   "xai": {
     "name": "xAI (Grok)",
     "does": "Grok models for second opinions.",
+    "ask": "What does Grok think of this idea?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "you-decide",
@@ -1507,6 +1681,7 @@
   "ynab": {
     "name": "YNAB",
     "does": "Budgets, accounts and transactions.",
+    "ask": "How much is left for groceries?",
     "need": "Personal access token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1516,6 +1691,7 @@
   "zep": {
     "name": "Zep",
     "does": "Memory layer for AI assistants.",
+    "ask": "What do you know about this customer?",
     "need": "API key.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1525,6 +1701,7 @@
   "dowser": {
     "name": "Dowser",
     "does": "Find forgotten subscriptions and money leaks, read-only.",
+    "ask": "Which subscriptions did I forget about?",
     "need": "Per its setup docs.",
     "note": "Read-only.",
     "scope": "read-only",
@@ -1534,6 +1711,7 @@
   "linkedin": {
     "name": "LinkedIn",
     "does": "LinkedIn profile and posts via community connector.",
+    "ask": "Draft a post about my new job",
     "need": "LinkedIn sign-in per its docs.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1543,6 +1721,7 @@
   "atlassian": {
     "name": "Atlassian (Jira + Confluence)",
     "does": "Jira issues and Confluence pages from chat.",
+    "ask": "Which Jira issues are assigned to me?",
     "need": "Atlassian API token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1552,6 +1731,7 @@
   "plex": {
     "name": "Plex",
     "does": "Search and play your Plex library.",
+    "ask": "Play something funny under 90 minutes",
     "need": "Plex token.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1561,6 +1741,7 @@
   "wechat-bridge": {
     "name": "WeChat Bridge",
     "does": "Chat with Muse through WeChat.",
+    "ask": "Answer me here in WeChat",
     "need": "Owner binding per its docs.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1570,6 +1751,7 @@
   "s3-blob-store": {
     "name": "S3 Blob Store",
     "does": "Encrypted blob storage on your own S3.",
+    "ask": "Save this file to my own storage",
     "need": "Per its setup docs.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1579,6 +1761,7 @@
   "burner": {
     "name": "Burner (Spare Android)",
     "does": "Use apps on a spare Android phone.",
+    "ask": "Check this app on my spare phone",
     "need": "Per its setup docs.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
@@ -1588,6 +1771,7 @@
   "muse-local-gateway": {
     "name": "Muse Local Gateway",
     "does": "Work on your own computer over Tailscale, sandboxed.",
+    "ask": "Run the tests in my project folder",
     "need": "Tailnet access.",
     "note": "Read-only first. Confirm before changes.",
     "scope": "read-write",
