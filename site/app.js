@@ -88,7 +88,7 @@
     chosen.removeAllRanges();
     if (!ok) navigator.clipboard?.writeText(text).catch(() => { blocked(PROMPT_HELP); });
   };
-  open.addEventListener('click', () => { if (phone && current.prompt) copyNow(current.prompt, $('.text')); });
+  open.addEventListener('click', () => { if (phone && current.prompt) copyNow(current.prompt, $('.sheet .text')); });
   // Official apps: phones open the Muse app, and iPhones copy the message too because the app starts with an empty chat.
   if (phone) $$('.official-list a').forEach(a => {
     a.href = a.href.replace('muse.ai/?', 'muse.ai/chat?'); a.removeAttribute('target');
@@ -108,6 +108,18 @@
     }
     try { await navigator.clipboard.writeText(url); done(share); }
     catch { blocked('Copy the link from your browser’s address bar instead.'); }
+  });
+
+  // The master prompt asks Muse to pick connectors. It is too long for a link, so it is copied, then the page offers to open Muse.
+  const master = $('[data-act=master]'), masterNote = $('.master-note'), masterText = $('.master .text');
+  if (phone) { const a = masterNote.querySelector('a'); a.href = 'https://muse.ai/chat'; a.removeAttribute('target'); }
+  master.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(masterText.textContent); } catch { ok = false; }
+    if (ok) done(master); else $('.master').open = true;
+    masterNote.classList.toggle('copied', ok);
+    masterNote.firstElementChild.textContent = ok ? 'Copied. Now paste it into a new chat in Muse.' : 'Your browser blocked copying. Select the prompt below and copy it.';
+    masterNote.querySelector('a').hidden = !ok;
   });
 
   $('.search').hidden = false;

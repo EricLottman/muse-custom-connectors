@@ -57,7 +57,7 @@ const themes = THEMES.map(([slug, name, only]) => ({slug, name, only, ...swatch(
 /* ---- Page ---- */
 
 const official = JSON.parse(read(SITE, 'official.json'));
-const app = renderToStaticMarkup(React.createElement(Theme, {theme: museTheme}, React.createElement(Page, {connectors, official, themes, repo: REPO})))
+const app = renderToStaticMarkup(React.createElement(Theme, {theme: museTheme}, React.createElement(Page, {connectors, official, themes, repo: REPO, master: read(SITE, 'master-prompt.txt').trim()})))
   .replace(/<link rel="preload"[^>]*>/g, '') // React's image hints; the page is small enough without them
   .replace(/^<div[^>]*data-astryx-theme=[^>]*>([\s\S]*)<\/div>$/, '$1'); // the theme sits on <html> instead of a wrapper
 if (app.includes('data-astryx-theme=')) throw new Error('The theme wrapper is still on the page, so other themes would not apply.');

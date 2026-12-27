@@ -31,17 +31,21 @@ const HERO = {
 const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {background: c.tile, ...style}},
   c.logo ? h('img', {src: c.logo, alt: '', loading: 'lazy', 'data-letter': c.title[0], width: px, height: px, style: {width: c.size, height: c.size}}) : c.title[0]);
 
-const Hero = ({connectors, repo}) => {
+// Lucide's copy icon.
+const copyIcon = svg(h('rect', {key: 1, x: 8, y: 8, width: 14, height: 14, rx: 2}), h('path', {key: 2, d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'}));
+
+const Hero = ({connectors, repo, master}) => {
   const spots = Object.entries(HERO).filter(([id]) => connectors[id]);
   return h('section', {className: 'hero wrap'},
     h('div', {className: 'pitch'},
       h(Heading, {level: 1}, 'Connect your apps to Muse'),
       h(Text, {as: 'p', display: 'block', type: 'large', weight: 'normal', color: 'secondary'}, 'Pick an app and send its setup prompt. Muse builds the connection and checks that it works.'),
-      h(Text, {as: 'p', display: 'block', color: 'secondary'}, 'Community has connectors you set up with a prompt. Official lists apps Muse already supports, so check there first.'),
       h('div', {className: 'cta'},
-        h(Button, {label: 'Browse connectors', variant: 'primary', size: 'lg', href: '#connectors'}),
-        h(Button, {label: 'Request a connector', variant: 'secondary', size: 'lg', href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener'})),
-      h(Text, {as: 'p', display: 'block', color: 'secondary', type: 'supporting'}, 'Want one that is not here? Request it, or ', h(Link, {href: `${repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'vote on open requests'), ' with a thumbs-up.')),
+        h(Button, {label: 'Copy master prompt', variant: 'primary', size: 'lg', icon: copyIcon, 'data-act': 'master'}),
+        h(Button, {label: 'Browse connectors', variant: 'secondary', size: 'lg', href: '#connectors'})),
+      h('p', {className: 'master-note', role: 'status'}, h('span', null, 'Not sure where to start? Paste the master prompt into Muse and it picks the 10 connectors that suit you best.'), ' ',
+        h('a', {href: 'https://muse.ai/', target: '_blank', rel: 'noopener', hidden: true}, 'Open Muse')),
+      h('details', {className: 'master'}, h('summary', null, 'See the prompt'), h('div', {className: 'text', tabIndex: 0}, master))),
     h('div', {className: 'map', 'aria-hidden': true},
       h('svg', {viewBox: '0 0 480 420', fill: 'none'},
         h('defs', null, h('linearGradient', {id: 'wire', gradientUnits: 'userSpaceOnUse', x1: 40, y1: 40, x2: 440, y2: 380},
@@ -92,19 +96,22 @@ const STEPS = [
   ['Add your key in the secure form', 'Muse checks that it works. Never paste a key into a chat.'],
 ];
 
-export const Page = ({connectors, official, themes, repo}) => h(React.Fragment, null,
+export const Page = ({connectors, official, themes, repo, master}) => h(React.Fragment, null,
   h('header', {className: 'top wrap'},
     h('a', {className: 'brand', href: './'}, h('img', {src: 'favicon.svg', alt: '', width: 36, height: 36}), h('span', null, 'Muse Custom Connectors')),
     h('nav', null, h('a', {href: '#how'}, 'How it works'), h(IconButton, {label: 'GitHub repository', variant: 'ghost', size: 'lg', href: repo, icon: githubMark}),
       h(Button, {label: 'Theme', icon: halfMoon, size: 'lg', popoverTarget: 'themes'}))),
   h(ThemeMenu, {themes}),
   h('main', null,
-    h(Hero, {connectors, repo}),
+    h(Hero, {connectors, repo, master}),
     h('section', {className: 'wrap', id: 'connectors', 'aria-labelledby': 'connectors-title'},
       h('div', {className: 'bar'},
         h(Heading, {level: 2, id: 'connectors-title'}, 'Connectors'),
         h('div', {className: 'search', hidden: true},
           h(TextInput, {label: 'Search connectors', isLabelHidden: true, type: 'search', startIcon: 'search', size: 'lg', placeholder: 'Search apps or photos…', autoComplete: 'off', value: '', onChange: noop}))),
+      h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'tabs-note'}, 'Community has connectors you set up with a prompt. Official lists apps Muse already supports, so check there first. Missing one? ',
+        h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'Request a connector'), ' or ',
+        h(Link, {href: `${repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'vote on open requests'), '.'),
       h('div', {className: 'tabs', role: 'tablist', 'aria-label': 'Connector type'},
         h('button', {type: 'button', role: 'tab', id: 'tab-community', 'aria-controls': 'panel-community', 'aria-selected': 'true', 'data-tab': 'community', 'data-label': 'Community'}, `Community (${Object.keys(connectors).length})`),
         h('button', {type: 'button', role: 'tab', id: 'tab-official', 'aria-controls': 'panel-official', tabIndex: -1, 'aria-selected': 'false', 'data-tab': 'official', 'data-label': 'Official'}, `Official (${official.connectors.length})`)),

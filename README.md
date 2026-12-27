@@ -18,7 +18,7 @@ This is an independent community project. It is not affiliated with, endorsed by
 
 ## Not sure what to connect?
 
-Send this master prompt to your Muse. It scans the official and community lists and suggests what fits you, based on your chat history and preferences.
+Send this master prompt to your Muse, or copy it from the [website](https://muse-custom-connectors.vercel.app/). It scans the official and community lists and suggests what fits you, based on your chat history and preferences.
 
 ```text
 Help me decide which connectors to add. Fetch both lists from the Muse connectors directory: community connectors at https://muse-custom-connectors.vercel.app/catalog.json and official connectors at https://muse-custom-connectors.vercel.app/official.json. Then, using what you already know about me from our chat history, my preferences, goals, and the accounts and devices I already use, and skipping anything I already have connected, suggest the 10 connectors that would be most useful to me. For each one give: name, official or community, one line on why it fits me specifically (name the habit, app, device or goal it matches, not generic benefits), what I need to set it up, its permission scope (read-only, read-write, or I decide), and setup effort (quick, medium, or involved). Rank by usefulness to me, not popularity. Flag anything that needs a paid account, a home server, or sensitive access like passwords, cameras, finances or health. Do not connect anything yet. End by asking which ones I want, and when I pick, walk me through setup one at a time, credentials only through Muse's secure flow, never in chat. If you do not know enough about me to personalize this, ask me up to 5 quick questions first instead of guessing.
