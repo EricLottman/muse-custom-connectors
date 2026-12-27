@@ -6,7 +6,7 @@ Add a connector recipe by editing `catalog.json`, then run:
 python3 scripts/build.py
 ```
 
-That validates the catalog, generates the recipe page under `recipes/`, and builds the website into `docs/`. Commit all of it. It needs Python 3 and Node.js 20 or later; the website's packages install themselves the first time. To give the connector a logo and plain-language copy on the website, add it to `site/connectors.json` first. Its `ask` is the example question shown under the name in the list: one thing a person could really ask that connector, in under 45 characters.
+That validates the catalog, generates the recipe page under `recipes/`, and builds the website into `docs/`. Commit all of it. It needs Python 3 and Node.js 20 or later; the website's packages install themselves the first time. To give the connector a logo and plain-language copy on the website, add it to `site/connectors.json` first. Its `ask` is the example question shown under the name in the list: one thing a person could really ask that connector, in under 45 characters. `site/search-words.json` lists the everyday words that should find an app, such as "fitness" for Garmin; add yours to the lines that fit.
 
 ## Entry requirements
 
@@ -29,4 +29,4 @@ A recipe is rejected if its prompt asks a user to paste a credential in chat, hi
 
 ## Website design system
 
-Reuse the shared pieces instead of adding one-off styles: design tokens live in `:root` in `site/site.css` (tile size/radius/logo fill, pill shape), connector logos render through the single `Tile` component in `site/page.mjs` for both Community and Official lists, and tags/actions use the shared `.pill` classes. New UI should compose these so tabs and lists cannot drift apart visually.
+Reuse the shared pieces instead of adding one-off styles: design tokens live in `:root` in `site/site.css` (tile size/radius/logo fill, pill shape), connector logos render through the single `Tile` component in `site/page.mjs` for every app in the list, and actions use the shared `.pill` classes. New UI should compose these so the list and the details cannot drift apart visually.

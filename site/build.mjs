@@ -31,12 +31,24 @@ const connectors = Object.fromEntries(JSON.parse(read(ROOT, 'catalog.json')).con
   return [e.id, {
     title: x.name ?? e.name, does: x.does ?? e.summary, ask: x.ask ?? '', need: x.need ?? e.auth, note: x.note ?? e.risk,
     scope: {'read-only': 'Read-only', 'read-write': 'Read + write', 'you-decide': 'You decide the scope'}[x.scope] ?? '',
-    logo: x.logo ? `logos/${x.logo}` : '', size: x.size ?? '100%',
+    keys: '', logo: x.logo ? `logos/${x.logo}` : '', size: x.size ?? '100%',
     tile: x.tile ?? (x.logo ? '#fff' : TINTS[[...e.id].reduce((n, ch) => n + ch.codePointAt(0), 0) % TINTS.length]),
     prompt: fullPrompt(e), source: e.source.startsWith('http') && !e.source.startsWith(HOME) ? e.source : '',
-    text: `${e.name} ${x.name ?? ''} ${e.summary} ${x.does ?? ''} ${x.ask ?? ''}`.toLowerCase(),
   }];
-}).sort(([, a], [, b]) => a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1));
+}));
+const official = Object.fromEntries(JSON.parse(read(SITE, 'official.json')).connectors.map(c => [`o-${c.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}`, {
+  title: c.name, does: c.does, official: true, keys: 'official', logo: c.logo, size: '80%',
+  tile: c.tile ?? (c.logo ? '#fff' : TINTS[[...c.name].reduce((n, ch) => n + ch.codePointAt(0), 0) % TINTS.length]),
+}]));
+// Everyday words that should find an app, such as "fitness" for Garmin. A name that is no longer listed is skipped.
+for (const {words, apps} of JSON.parse(read(SITE, 'search-words.json'))) for (const app of apps) {
+  const c = connectors[app] ?? Object.values(official).find(o => o.title.toLowerCase() === app.toLowerCase());
+  if (c) c.keys += ` ${words}`;
+}
+// One list, A to Z. Symbols at the start of a name don't count.
+const order = c => c.title.normalize('NFD').replace(/^[^\p{L}\p{N}]+/u, '').toLowerCase();
+const all = Object.entries({...connectors, ...official}).sort(([, a], [, b]) => order(a) < order(b) ? -1 : 1);
+if (all.length !== Object.keys(connectors).length + JSON.parse(read(SITE, 'official.json')).connectors.length) throw new Error('Two apps share the same address.');
 
 /* ---- Themes ---- */
 
@@ -56,8 +68,7 @@ const themes = THEMES.map(([slug, name, only]) => ({slug, name, only, ...swatch(
 
 /* ---- Page ---- */
 
-const official = JSON.parse(read(SITE, 'official.json'));
-const app = renderToStaticMarkup(React.createElement(Theme, {theme: museTheme}, React.createElement(Page, {connectors, official, themes, repo: REPO, master: read(SITE, 'master-prompt.txt').trim()})))
+const app = renderToStaticMarkup(React.createElement(Theme, {theme: museTheme}, React.createElement(Page, {connectors, all, themes, repo: REPO, master: read(SITE, 'master-prompt.txt').trim()})))
   .replace(/<link rel="preload"[^>]*>/g, '') // React's image hints; the page is small enough without them
   .replace(/^<div[^>]*data-astryx-theme=[^>]*>([\s\S]*)<\/div>$/, '$1'); // the theme sits on <html> instead of a wrapper
 if (app.includes('data-astryx-theme=')) throw new Error('The theme wrapper is still on the page, so other themes would not apply.');
@@ -154,12 +165,12 @@ for (const {slug} of themes.slice(1)) {
 
 /* ---- Write ---- */
 
-const data = JSON.stringify(Object.fromEntries(Object.entries(connectors).map(([id, {text, ask, ...c}]) => [id, c]))).replaceAll('<', '\\u003c');
+const data = JSON.stringify(Object.fromEntries(Object.entries(connectors).map(([id, {title, ask, does, need, note, scope, prompt, source}]) => [id, {title, ask, does, need, note, scope, prompt, source}]))).replaceAll('<', '\\u003c');
 const js = s => s.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
 const page = Object.entries({css, app, data, early: js(read(SITE, 'early.js')), js: js(appJs)})
   .reduce((html, [key, value]) => html.replace(`{{${key}}}`, () => value), read(SITE, 'shell.html'));
 fs.writeFileSync(path.join(DOCS, 'index.html'), page);
-fs.writeFileSync(path.join(DOCS, 'official.json'), JSON.stringify(official) + '\n'); // the master prompt sends Muse here
+fs.writeFileSync(path.join(DOCS, 'official.json'), JSON.stringify(JSON.parse(read(SITE, 'official.json'))) + '\n'); // the master prompt sends Muse here
 for (const folder of fs.readdirSync(path.join(SITE, 'static'))) {
   fs.rmSync(path.join(DOCS, folder), {recursive: true, force: true});
   fs.cpSync(path.join(SITE, 'static', folder), path.join(DOCS, folder), {recursive: true});

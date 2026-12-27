@@ -11,70 +11,117 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const dialog = $('dialog'), input = $('.search input');
   const open = $('[data-act=open]'), copy = $('[data-act=copy]'), share = $('[data-act=share]'), fail = $('.fail'), title = $('#sheet-title');
-  const source = $('.source'), swap = $('.swap'), prompt = $('.prompt');
+  const source = $('.source'), swap = $('.swap'), prompt = $('.sheet .text');
   const label = (button, text) => { button.querySelector('span[dir]').textContent = text; };
   const blocked = what => { fail.textContent = `Your browser blocked copying. ${what}`; fail.hidden = false; };
-  const PROMPT_HELP = 'Select the prompt above and copy it.';
+  const PROMPT_HELP = 'Select the setup prompt below and copy it.';
   // Confirm on the button without changing its width, so the buttons never move under a finger.
   const done = button => { button.style.width = `${button.offsetWidth}px`; button.style.flex = 'none'; button.style.minWidth = 0; label(button, 'Copied'); };
   const undone = (button, text) => { button.removeAttribute('style'); label(button, text); };
-  const id = a => a.getAttribute('href').slice(1);
   // Meta's link settings (muse.ai/.well-known/apple-app-site-association) hand /chat to the Muse app, but not the home page.
   // The Android app fills in the prompt from the link. The iPhone app ignores it, so there people paste.
   const apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
   const phone = apple || /Android/.test(navigator.userAgent);
   const paste = $('.paste');
-  if (apple) paste.textContent = 'This copies the prompt and opens Muse. Then paste it into the chat.';
+
+  // The list. A wide screen shows the chosen app beside it; a narrow one opens the app over the page.
+  const wide = matchMedia('(min-width: 861px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const list = $('.list'), scroller = $('.scroll'), rows = [...list.children], byId = new Map(rows.map(r => [r.dataset.id, r]));
+  const parts = row => row.querySelectorAll('a > span'), nameOf = row => row.querySelector('.name').textContent, lineOf = row => parts(row)[1].textContent;
+  const info = id => {
+    const row = byId.get(id);
+    if (!row) return null;
+    if (Object.hasOwn(data, id)) return {...data[id], id};
+    return {id, official: true, title: nameOf(row), does: lineOf(row), ask: '', prompt: `Connect my ${nameOf(row)} account`};
+  };
+  const fromHash = () => { try { return info(decodeURIComponent(location.hash.slice(1))); } catch { return null; } };
+  const over = () => dialog.matches(':modal');
   let current, pushed = false;
 
-  // The address holds the open connector, so each one can be linked to and Back closes it.
-  const sync = () => {
-    const c = data[decodeURIComponent(location.hash.slice(1))];
-    if (!c) { pushed = false; if (dialog.open) dialog.close(); return; }
-    current = {...c, id: decodeURIComponent(location.hash.slice(1))};
+  const fill = c => {
+    current = c;
     title.textContent = c.title;
-    dialog.querySelectorAll('[data-f]').forEach(n => { n.textContent = c[n.dataset.f]; });
-    const tile = $('.sheet .tile');
-    tile.style.background = c.tile; tile.textContent = '';
-    if (c.logo) {
-      const img = new Image(72, 72);
-      img.alt = ''; img.src = c.logo; img.style.width = img.style.height = c.size; tile.append(img);
-    } else tile.textContent = c.title[0];
-    label(open, !c.prompt ? 'Read the source' : apple ? 'Copy and open Muse' : 'Open in Muse');
+    dialog.querySelectorAll('[data-f]').forEach(n => { n.textContent = c[n.dataset.f] ?? ''; });
+    const from = byId.get(c.id).querySelector('.tile'), tile = $('.sheet .tile');
+    tile.style.background = from.style.background; tile.replaceChildren(...[...from.childNodes].map(n => n.cloneNode(true)));
+    tile.querySelector('img')?.removeAttribute('loading');
+    $('.try-asking').hidden = !c.ask;
+    $('.sheet .official').hidden = $('.ready').hidden = !c.official; $('.setup').hidden = c.official;
+    label(open, !c.prompt ? 'Read the source' : apple ? 'Copy and open Muse' : c.official ? 'Connect in Muse' : 'Open in Muse');
     open.href = c.prompt ? `https://muse.ai/${phone ? 'chat' : ''}?prompt=${encodeURIComponent(c.prompt)}` : c.source;
     if (phone && c.prompt) open.removeAttribute('target'); else open.target = '_blank';
+    const what = c.official ? 'a short message' : 'the prompt';
+    paste.textContent = apple ? `This copies ${what} and opens Muse. Then paste it into the chat.` : `${c.official ? 'Connect' : 'Open'} in Muse also copies ${what}. If the chat is empty, paste it in.`;
     paste.hidden = !phone || !c.prompt;
     undone(copy, 'Copy prompt'); undone(share, 'Share');
-    copy.hidden = prompt.hidden = !c.prompt;
+    copy.hidden = c.official || !c.prompt; $('.prompt').hidden = !c.prompt;
     swap.hidden = !/<[^>]+>/.test(c.prompt);
     fail.hidden = true;
     source.hidden = !c.prompt || !c.source; source.firstElementChild.href = c.source || '#';
-    if (!dialog.open) dialog.showModal();
+    rows.forEach(r => { const on = r.dataset.id === c.id; r.classList.toggle('chosen', on); const a = r.querySelector('a'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     dialog.querySelectorAll('*').forEach(n => { if (n.scrollTop) n.scrollTop = 0; });
+  };
+  // Keep the chosen row in view without moving the page.
+  const reveal = id => {
+    const row = byId.get(id).getBoundingClientRect(), box = scroller.getBoundingClientRect();
+    if (row.top < box.top || row.bottom > box.bottom) scroller.scrollTop += row.top - box.top - box.height / 3;
+  };
+
+  // The address holds the open connector, so each one can be linked to. On a narrow screen Back closes it.
+  const sync = () => {
+    const c = fromHash();
+    if (wide.matches) {
+      if (over()) dialog.close();
+      dialog.open = true; dialog.setAttribute('role', 'region');
+      fill(c ?? current ?? info('garmin') ?? info(rows[0].dataset.id)); reveal(current.id);
+      return;
+    }
+    dialog.removeAttribute('role');
+    if (!over()) dialog.open = false;
+    if (!c) { pushed = false; if (over()) dialog.close(); return; }
+    fill(c);
+    if (!over()) dialog.showModal();
     title.focus({preventScroll: true});
   };
   let place = null;
-  const show = name => { pushed = true; place = scrollY; location.hash = name; };
+  const show = (id, how = {}) => {
+    if (!wide.matches) { pushed = true; place = scrollY; location.hash = id; return; }
+    const from = byId.get(id).querySelector('.tile').getBoundingClientRect();
+    history.replaceState(null, '', `#${encodeURIComponent(id)}`);
+    fill(info(id));
+    if (how.keyboard) title.focus({preventScroll: true});
+    // The logo travels from the list to its place beside it.
+    const tile = $('.sheet .tile'), to = tile.getBoundingClientRect();
+    if (!still.matches && !how.keyboard) tile.animate([{transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.width / to.width})`, transformOrigin: '0 0'}, {transform: 'none', transformOrigin: '0 0'}], {duration: 410, easing: 'cubic-bezier(.24, 1, .4, 1)'});
+  };
 
   // Going back to an address like #connectors would scroll to it, so return to where the visitor was.
   addEventListener('hashchange', () => {
     sync();
-    if (!dialog.open && place !== null) {
+    if (!over() && place !== null) {
       const top = place; place = null;
       const stay = () => scrollTo({top, behavior: 'instant'});
       stay(); requestAnimationFrame(stay);
     }
   });
+  wide.addEventListener('change', sync);
   dialog.addEventListener('close', () => {
-    if (!data[decodeURIComponent(location.hash.slice(1))]) return;
+    if (wide.matches || !fromHash()) return;
     if (pushed) history.back(); else history.replaceState(null, '', location.pathname + location.search);
   });
-  dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('.close button')) dialog.close(); });
+  $('.close button').addEventListener('click', () => dialog.close());
   // The whole row opens its connector, not just the words in it.
-  $('.list').addEventListener('click', e => {
-    const a = e.target.closest('li')?.querySelector('a');
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    e.preventDefault(); show(id(a));
+  list.addEventListener('click', e => {
+    const row = e.target.closest('li');
+    if (!row || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); show(row.dataset.id, {keyboard: e.detail === 0});
+  });
+  list.addEventListener('keydown', e => {
+    const step = {ArrowDown: 'nextElementSibling', ArrowUp: 'previousElementSibling'}[e.key];
+    if (!step) return;
+    let row = e.target.closest('li')[step];
+    while (row && !row.offsetHeight) row = row[step];
+    e.preventDefault(); row?.querySelector('a').focus();
   });
   // Copy before the app takes over. This way finishes at once; the newer way can be cut off by the switch, so it is the backup.
   const copyNow = (text, from) => {
@@ -88,20 +135,14 @@
     chosen.removeAllRanges();
     if (!ok) navigator.clipboard?.writeText(text).catch(() => { blocked(PROMPT_HELP); });
   };
-  open.addEventListener('click', () => { if (phone && current.prompt) copyNow(current.prompt, $('.sheet .text')); });
-  // Official apps: phones open the Muse app, and iPhones copy the message too because the app starts with an empty chat.
-  if (phone) $$('.official-list a').forEach(a => {
-    a.href = a.href.replace('muse.ai/?', 'muse.ai/chat?'); a.removeAttribute('target');
-    if (apple) a.addEventListener('click', () => copyNow(new URL(a.href).searchParams.get('prompt'), a.closest('li')));
-  });
-  if (apple) $('.official-how').textContent = 'Tap Connect to copy a short message and open Muse, then paste it into the chat.';
+  open.addEventListener('click', () => { if (phone && current.prompt) copyNow(current.prompt, title); });
   copy.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(current.prompt); done(copy); }
     catch { blocked(PROMPT_HELP); }
   });
   // Share the direct link to this connector. Phones get the share sheet; elsewhere the link is copied.
   share.addEventListener('click', async () => {
-    const url = `${location.origin}${location.pathname}#${current.id}`;
+    const url = `${location.origin}${location.pathname}#${encodeURIComponent(current.id)}`;
     if (navigator.share) {
       try { await navigator.share({title: `${current.title} for Muse`, text: current.does, url}); return; }
       catch (e) { if (e.name === 'AbortError') return; }
@@ -122,52 +163,85 @@
     masterNote.querySelector('a').hidden = !ok;
   });
 
+  // Search. Whole words come first, then everyday words from search-words.json, then beginnings of words, then a spelling guess.
+  const cut = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const stem = w => w.length > 4 ? w.replace(/ies$/, 'y').replace(/(ing|es|s)$/, '') : w.replace(/s$/, '');
+  const FILLER = new Set(cut('a an the my me i in on of for to and or is are do does did can could will would how what where which who when with from it that this get show find see have has want need help some any today tonight tomorrow now'));
+  const apps = rows.map(row => ({row, names: cut(nameOf(row)), keys: cut(row.dataset.keys ?? ''), rest: cut(`${lineOf(row)} ${row.dataset.more ?? ''}`)}));
+  const rate = (a, w) => {
+    const s = stem(w), same = x => x === w || stem(x) === s, starts = x => w.length > 1 && x.startsWith(w);
+    if (a.names.some(same) || a.names.join('') === w) return 100;
+    if (a.keys.some(same)) return 80;
+    if (a.names[0]?.startsWith(w)) return 60;
+    if (a.names.some(starts)) return 45;
+    if (a.rest.some(same)) return 30;
+    return w.length > 2 && (a.keys.some(starts) || a.rest.some(starts)) ? 12 : 0;
+  };
+  const rank = words => apps.map(a => { const r = words.map(w => rate(a, w)); return [a.row, r.every(Boolean) ? r.reduce((x, y) => x + y) : 0]; })
+    .filter(x => x[1]).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+  const near = (a, b, max) => {
+    if (Math.abs(a.length - b.length) > max) return false;
+    let line = [...Array(b.length + 1).keys()];
+    for (let i = 1; i <= a.length; i++) {
+      const next = [i];
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, line[j] + 1, line[j - 1] + (a[i - 1] !== b[j - 1]));
+      line = next;
+    }
+    return line[b.length] <= max;
+  };
+  const known = [...new Set(apps.flatMap(a => [...a.names, ...a.keys]))].filter(w => w.length > 3);
+  const search = text => {
+    let words = cut(text.replace(/\bto[ -]do\b/i, 'todo'));
+    const meant = words.filter(w => !FILLER.has(w));
+    if (meant.length) words = meant;
+    if (!words.length) return {hits: rows, words: []};
+    const hits = rank(words);
+    if (hits.length) return {hits, words};
+    const guess = words.map(w => w.length < 4 || apps.some(a => rate(a, w)) ? w : known.find(k => near(w, k, 1)) ?? known.find(k => w.length > 5 && near(w, k, 2)) ?? w);
+    const again = rank(guess);
+    return {hits: again, words: guess, guess: again.length ? guess.join(' ') : ''};
+  };
+  // Mark what matched, where the browser can do it without touching the page's elements.
+  const mark = (hits, words) => {
+    if (!window.Highlight || !CSS.highlights) return;
+    const ranges = [];
+    if (words.length) hits.slice(0, 60).forEach(row => parts(row).forEach(part => {
+      const walk = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
+      for (let node; (node = walk.nextNode());) for (const m of node.data.matchAll(/[\p{L}\p{N}]+/gu)) {
+        const low = m[0].toLowerCase(), w = words.find(w => low.startsWith(w) || stem(low) === stem(w));
+        if (w) ranges.push(new StaticRange({startContainer: node, startOffset: m.index, endContainer: node, endOffset: m.index + (low.startsWith(w) ? w.length : low.length)}));
+      }
+    }));
+    CSS.highlights.set('match', new Highlight(...ranges));
+  };
+
   $('.search').hidden = false;
-  const tabs = $$('[data-tab]'), none = $('.none'), elsewhere = $('.elsewhere');
-  const lists = Object.fromEntries(tabs.map(t => [t.dataset.tab, $$(`[data-panel=${t.dataset.tab}] li[data-text]`)]));
-  const officialList = $('.official-list');
-  let tab = 'community', expanded = false;
-  $('.all button').addEventListener('click', () => { expanded = true; filter(); officialList.querySelector('.more a').focus({preventScroll: true}); });
-  // Search covers both tabs: each tab shows how many matches it has, and an empty one points to the other.
+  const none = $('.none'), found = $('.found'), tries = $('.tries');
+  let expanded = false, hits = rows;
   const filter = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean), found = {};
-    tabs.forEach(t => {
-      const name = t.dataset.tab;
-      lists[name].forEach(r => { r.hidden = !words.every(w => r.dataset.text.includes(w)); });
-      found[name] = lists[name].filter(r => !r.hidden).length;
-      t.textContent = `${t.dataset.label} (${found[name]})`;
-    });
-    // The long Official list starts short. Searching looks through all of it.
-    officialList.classList.toggle('full', expanded || !!words.length);
-    $('.all').hidden = expanded || !!words.length;
-    const other = tabs.find(t => t.dataset.tab !== tab);
-    none.hidden = !!found[tab] || !!found[other.dataset.tab];
-    elsewhere.hidden = !!found[tab] || !found[other.dataset.tab];
-    if (!elsewhere.hidden) elsewhere.firstElementChild.textContent = `Show ${found[other.dataset.tab]} in ${other.dataset.label}`;
+    const text = input.value.trim(), r = search(text), split = $('.split');
+    hits = r.hits;
+    const shown = new Set(hits);
+    rows.forEach(row => { row.hidden = !shown.has(row); });
+    list.append(...hits);
+    list.classList.toggle('short', !expanded && !text);
+    tries.hidden = !!text; found.hidden = !text; none.hidden = !!hits.length;
+    found.firstElementChild.textContent = !hits.length ? 'Nothing found' : r.guess ? `Showing results for “${r.guess}”` : `${hits.length} found, best match first`;
+    mark(hits, r.words);
+    scroller.scrollTop = 0;
+    if (!wide.matches && split.getBoundingClientRect().top < 0) scrollTo({top: scrollY + split.getBoundingClientRect().top, behavior: 'instant'});
+    if (!wide.matches || !current) return;
+    if (text && hits.length && !shown.has(byId.get(current.id))) fill(info(hits[0].dataset.id));
+    if (!text) reveal(current.id);
   };
-  const choose = t => {
-    tab = t.dataset.tab;
-    tabs.forEach(o => { o.setAttribute('aria-selected', o === t); o.tabIndex = o === t ? 0 : -1; });
-    $$('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== tab; });
-    filter();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => choose(t));
-    t.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      const next = tabs[(i + 1) % tabs.length];
-      e.preventDefault(); choose(next); next.focus();
-    });
-  });
-  elsewhere.firstElementChild.addEventListener('click', () => { const t = tabs.find(o => o.dataset.tab !== tab); choose(t); t.focus(); });
+  $('.all button').addEventListener('click', () => { expanded = true; filter(); rows[30].querySelector('a').focus({preventScroll: true}); });
   input.addEventListener('input', filter);
   input.addEventListener('keydown', e => {
-    const first = lists[tab].find(r => !r.hidden)?.querySelector('a');
-    if (e.key === 'Enter' && input.value.trim() && first) {
-      // Community opens the first match. Official links leave the site, so only move to the first one.
-      if (tab === 'official') first.focus(); else { input.blur(); show(id(first)); }
-    }
+    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); hits[0].querySelector('a').focus(); }
+    if (e.key === 'Enter' && input.value.trim() && hits.length) { if (!wide.matches) input.blur(); show(hits[0].dataset.id); }
   });
+  tries.addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { input.value = e.target.textContent; filter(); } });
+  found.querySelector('button').addEventListener('click', () => { input.value = ''; filter(); input.focus({preventScroll: true}); });
 
   // Theme and light/dark choices, remembered on this device. early.js applies them on the next visit.
   const root = document.documentElement, looks = $$('[data-theme-choice]'), modes = $$('[data-mode-choice]');
@@ -207,7 +281,7 @@
   // Hero: the example chat sets an app up, then asks it something. The steps below light up along with it.
   const hero = $('.hero'), log = $('.log'), typed = $('.typed'), caret = $('.caret'), send = $('.send'), pauses = $$('[data-act=pause]');
   const examples = $$('.examples button[data-app]'), names = $$('.chat-app > span'), how = $$('.how li'), part = name => log.querySelector(`[data-chat=${name}]`);
-  const still = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.24, 1, .4, 1)';
+  const EASE = 'cubic-bezier(.24, 1, .4, 1)';
   const steps = ['build', 'access', 'check'].map(name => log.querySelector(`[data-step=${name}]`));
   const words = (node, text) => { node.querySelector('.astryx-chat-message-bubble').textContent = text; };
   let now = 0, timers = [], paused = false, seen = true, playing = false;
@@ -260,7 +334,7 @@
   });
   const watch = () => {
     paintPause();
-    const on = !paused && seen && !still.matches && !document.hidden && !dialog.open;
+    const on = !paused && seen && !still.matches && !document.hidden && !over();
     if (on !== playing) { if (on) play(now); else settle(now); }
   };
   examples.forEach((b, i) => b.addEventListener('click', () => { if (still.matches) return settle(i); paused = false; paintPause(); play(i); }));
@@ -271,4 +345,6 @@
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; watch(); }).observe(hero);
 
   filter(); paint(); sync(); watch();
+  // A shared link opens on its app, not at the top of the page.
+  if (wide.matches && fromHash()) $('#connectors').scrollIntoView({behavior: 'instant'});
 })();

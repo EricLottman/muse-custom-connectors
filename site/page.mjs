@@ -4,9 +4,8 @@ import {Button} from '@astryxdesign/core/Button';
 import {ChatMessage, ChatMessageBubble, ChatToolCalls} from '@astryxdesign/core/Chat';
 import {Dialog} from '@astryxdesign/core/Dialog';
 import {Heading} from '@astryxdesign/core/Heading';
-import {Icon} from '@astryxdesign/core/Icon';
 import {IconButton} from '@astryxdesign/core/IconButton';
-import {Layout, LayoutContent, LayoutFooter} from '@astryxdesign/core/Layout';
+import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
 import {Link} from '@astryxdesign/core/Link';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {MetadataList, MetadataListItem} from '@astryxdesign/core/MetadataList';
@@ -35,7 +34,10 @@ const DEMO = [
 const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {background: c.tile, ...style}},
   c.logo ? h('img', {src: c.logo, alt: '', loading: 'lazy', 'data-letter': c.title[0], width: px, height: px, style: {width: c.size, height: c.size}}) : c.title[0]);
 
-// Lucide's copy icon.
+// Lucide's icons.
+const backIcon = svg(h('path', {key: 1, d: 'm12 19-7-7 7-7'}), h('path', {key: 2, d: 'M19 12H5'}));
+const shareIcon = svg(h('circle', {key: 1, cx: 18, cy: 5, r: 3}), h('circle', {key: 2, cx: 6, cy: 12, r: 3}), h('circle', {key: 3, cx: 18, cy: 19, r: 3}), h('path', {key: 4, d: 'm8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98'}));
+const tickIcon = svg(h('path', {key: 1, d: 'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'}), h('path', {key: 2, d: 'm9 12 2 2 4-4'}));
 const copyIcon = svg(h('rect', {key: 1, x: 8, y: 8, width: 14, height: 14, rx: 2}), h('path', {key: 2, d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'}));
 
 // Play/pause for the example chat, in its top bar. app.js swaps the icon.
@@ -51,6 +53,9 @@ const STEPS = [
   ['Send the prompt to Muse', 'Open it in Muse, or copy it and paste it in.'],
   ['Add your key in the secure form', 'Muse checks that it works. Never paste a key into a chat.'],
 ];
+
+// Marks an app from Muse's own connector list, as opposed to one you set up with a prompt.
+const Official = props => h('span', {className: 'pill official', ...props}, tickIcon, 'Official');
 
 // One setup step in the example chat, in both of its states. app.js shows the one that applies.
 const Step = ({name, doing, did}) => h('div', {className: 'step', 'data-step': name},
@@ -102,33 +107,37 @@ const ThemeMenu = ({themes}) => h('div', {id: 'themes', popover: 'auto', role: '
     themes.map(t => h(ToggleButton, {key: t.slug, label: t.name, isPressed: t.slug === 'muse', 'data-theme-choice': t.slug, 'data-only': t.only,
       icon: h('span', {className: 'swatch', style: {background: `linear-gradient(135deg, ${t.body} 50%, ${t.accent} 50%)`}})}, t.name))));
 
-const Details = () => h(Dialog, {isOpen: false, onOpenChange: noop, width: 560, maxHeight: 'calc(100dvh - 32px)', padding: 0, 'aria-labelledby': 'sheet-title'},
+// One connector in full. On a wide screen it sits beside the list; on a phone it opens over the page. app.js fills it in.
+const Details = () => h(Dialog, {isOpen: false, onOpenChange: noop, width: 560, maxHeight: '100dvh', padding: 0, 'aria-labelledby': 'sheet-title'},
   h(Layout, {
     height: 'auto',
     content: h(LayoutContent, {padding: 0},
       h('div', {className: 'sheet'},
+        h('div', {className: 'close'}, h(Button, {label: 'Back to list', size: 'lg', icon: backIcon})),
         h('div', {className: 'sheet-top'}, h('span', {className: 'tile'}),
-          h('div', null, h(Heading, {level: 2, id: 'sheet-title', tabIndex: -1}), h(Text, {as: 'p', display: 'block', 'data-f': 'does'})),
-          h('div', {className: 'close'}, h(IconButton, {label: 'Close', variant: 'ghost', size: 'lg', icon: h(Icon, {icon: 'close'})}))),
-        h(MetadataList, {label: {position: 'top'}},
-          h(MetadataListItem, {label: 'Permissions'}, h('span', {'data-f': 'scope'})),
-          h(MetadataListItem, {label: 'You’ll need'}, h('span', {'data-f': 'need'})),
-          h(MetadataListItem, {label: 'Good to know'}, h('span', {'data-f': 'note'}))),
-        h('section', {className: 'prompt', 'aria-labelledby': 'prompt-title'},
-          h(Heading, {level: 3, id: 'prompt-title'}, 'Setup prompt'),
-          h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'swap'}, 'Swap the parts in <brackets> for your own details.'),
-          h('div', {className: 'text', 'data-f': 'prompt', tabIndex: 0})),
-        h('p', {className: 'source'}, h(Link, {href: '#', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Check the source')))),
-    footer: h(LayoutFooter, {padding: 0},
-      h('p', {className: 'paste', hidden: true}, 'Open in Muse also copies the prompt. If the chat is empty, paste it in.'),
-      h('p', {className: 'fail', role: 'status', hidden: true}),
-      h('div', {className: 'actions'},
-        h(Button, {label: 'Open in Muse', variant: 'primary', size: 'lg', href: '#', target: '_blank', rel: 'noopener', 'data-act': 'open'}),
-        h(Button, {label: 'Copy prompt', size: 'lg', 'data-act': 'copy'}),
-        h(Button, {label: 'Share', size: 'lg', 'data-act': 'share'}))),
+          h('div', null, h(Heading, {level: 2, id: 'sheet-title', tabIndex: -1}), h(Official, {hidden: true}), h(Text, {as: 'p', display: 'block', color: 'secondary', 'data-f': 'does'}))),
+        h('div', {className: 'try-asking'}, h(Text, {as: 'p', display: 'block', color: 'secondary'}, 'Then you can ask'),
+          h(ChatMessage, {sender: 'user'}, h(ChatMessageBubble, {'data-f': 'ask'}, ''))),
+        h('div', {className: 'actions'},
+          h(Button, {label: 'Open in Muse', variant: 'primary', size: 'lg', href: '#', target: '_blank', rel: 'noopener', 'data-act': 'open'}),
+          h(Button, {label: 'Copy prompt', size: 'lg', icon: copyIcon, 'data-act': 'copy'}),
+          h(Button, {label: 'Share', size: 'lg', icon: shareIcon, 'data-act': 'share'})),
+        h('p', {className: 'paste', hidden: true}),
+        h('p', {className: 'fail', role: 'status', hidden: true}),
+        h('p', {className: 'ready', hidden: true}, 'Muse already supports this app, so there is no prompt to set up. You can also find it in Muse under Settings, then Connectors. Availability varies by country and account, and this list isn’t from Meta.'),
+        h('div', {className: 'setup'},
+          h(MetadataList, {label: {position: 'top'}},
+            h(MetadataListItem, {label: 'You’ll need'}, h('span', {'data-f': 'need'})),
+            h(MetadataListItem, {label: 'Permissions'}, h('span', {'data-f': 'scope'})),
+            h(MetadataListItem, {label: 'Good to know'}, h('span', {'data-f': 'note'}))),
+          h('section', {className: 'prompt', 'aria-labelledby': 'prompt-title'},
+            h(Heading, {level: 3, id: 'prompt-title'}, 'Setup prompt'),
+            h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'swap'}, 'Swap the parts in <brackets> for your own details.'),
+            h('div', {className: 'text', 'data-f': 'prompt', tabIndex: 0})),
+          h('p', {className: 'source'}, h(Link, {href: '#', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Check the source'))))),
   }));
 
-export const Page = ({connectors, official, themes, repo, master}) => h(React.Fragment, null,
+export const Page = ({connectors, all, themes, repo, master}) => h(React.Fragment, null,
   h('header', {className: 'top wrap'},
     h('a', {className: 'brand', href: './'}, h('img', {src: 'favicon.svg', alt: '', width: 36, height: 36}), h('span', null, 'Muse Custom Connectors')),
     h('nav', null, h('a', {href: '#how'}, 'How it works'), h(IconButton, {label: 'GitHub repository', variant: 'ghost', size: 'lg', href: repo, icon: githubMark}),
@@ -137,30 +146,23 @@ export const Page = ({connectors, official, themes, repo, master}) => h(React.Fr
   h('main', null,
     h(Hero, {connectors, master}),
     h('section', {className: 'wrap', id: 'connectors', 'aria-labelledby': 'connectors-title'},
-      h('div', {className: 'bar'},
-        h(Heading, {level: 2, id: 'connectors-title'}, 'Connectors'),
-        h('div', {className: 'search', hidden: true},
-          h(TextInput, {label: 'Search connectors', isLabelHidden: true, type: 'search', startIcon: 'search', size: 'lg', placeholder: 'Search apps or photos…', autoComplete: 'off', value: '', onChange: noop}))),
-      h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'tabs-note'}, 'Community has connectors you set up with a prompt. Official lists apps Muse already supports, so check there first. Missing one? ',
+      h(Heading, {level: 2, id: 'connectors-title'}, 'Connectors'),
+      h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'list-note'}, `${all.length} apps. Muse already supports the ones marked Official, and you add the rest with a prompt. Missing one? `,
         h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'Request a connector'), ' or ',
         h(Link, {href: `${repo}/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'vote on open requests'), '.'),
-      h('div', {className: 'tabs', role: 'tablist', 'aria-label': 'Connector type'},
-        h('button', {type: 'button', role: 'tab', id: 'tab-community', 'aria-controls': 'panel-community', 'aria-selected': 'true', 'data-tab': 'community', 'data-label': 'Community'}, `Community (${Object.keys(connectors).length})`),
-        h('button', {type: 'button', role: 'tab', id: 'tab-official', 'aria-controls': 'panel-official', tabIndex: -1, 'aria-selected': 'false', 'data-tab': 'official', 'data-label': 'Official'}, `Official (${official.connectors.length})`)),
-      h('div', {'data-panel': 'community', id: 'panel-community', role: 'tabpanel', 'aria-labelledby': 'tab-community'}, h(List, {className: 'list'}, Object.entries(connectors).map(([id, c]) =>
-        h(ListItem, {key: id, href: `#${id}`, 'data-text': c.text, label: c.title, description: h('span', null, c.ask || c.does, ' ', h('span', {className: 'pill pill-sm'}, c.scope)), startContent: h(Tile, {c, px: 56})})))),
-      h('div', {'data-panel': 'official', id: 'panel-official', role: 'tabpanel', 'aria-labelledby': 'tab-official', hidden: true},
-        h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'official-note'},
-          'Apps Muse already supports. ', h('span', {className: 'official-how'}, 'Tap Connect to open Muse and start connecting.'), ' You can also find them in Muse under Settings, then Connectors. Availability varies by country and account, and this list isn’t from Meta.'),
-        h('ul', {className: 'list official-list'}, official.connectors.map((c, i) =>
-          h('li', {key: c.name, className: i < 24 ? undefined : 'more', 'data-text': `${c.name} ${c.does}`.toLowerCase()},
-            h(Tile, {c: {logo: c.logo, size: '80%', tile: c.tile ? c.tile : c.logo ? '#fff' : ['#d9f5ef', '#dfe8ff', '#eae2ff', '#ffe1f3'][[...c.name].reduce((n, ch) => n + ch.codePointAt(0), 0) % 4], title: c.name}, px: 56}),
-            h('span', null, h('span', {className: 'official-name'}, c.name), h('span', {className: 'official-does'}, c.does)),
-            h('a', {className: 'pill pill-action', href: `https://muse.ai/?prompt=${encodeURIComponent(`Connect my ${c.name} account`)}`, target: '_blank', rel: 'noopener', 'aria-label': `Connect ${c.name}`}, 'Connect')))),
-        h('p', {className: 'all'}, h('button', {type: 'button', className: 'pill pill-action'}, `Show all ${official.connectors.length} apps`))),
-      h('p', {className: 'elsewhere', role: 'status', hidden: true}, h('button', {type: 'button', className: 'pill pill-action'}), ' No matches in this tab.'),
-      h('p', {className: 'none', role: 'status', hidden: true}, 'Nothing matches that. Try an app name, or ',
-        h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'request it on GitHub'), '.'))),
+      h('div', {className: 'split'},
+        h('div', {className: 'side'},
+          h('div', {className: 'search', hidden: true},
+            h(TextInput, {label: 'Search connectors', isLabelHidden: true, type: 'search', startIcon: 'search', size: 'lg', placeholder: 'App name or what you need', autoComplete: 'off', value: '', onChange: noop}),
+            h('p', {className: 'hint tries'}, 'Try ', ['fitness', 'movies', 'money'].map(word => h('button', {key: word, type: 'button', className: 'as-link'}, word))),
+            h('p', {className: 'hint found', role: 'status', hidden: true}, h('span'), h('button', {type: 'button', className: 'as-link'}, 'Clear'))),
+          h('div', {className: 'scroll'},
+            h(List, {className: 'list short'}, all.map(([id, c]) =>
+              h(ListItem, {key: id, href: c.official ? `https://muse.ai/?prompt=${encodeURIComponent(`Connect my ${c.title} account`)}` : `#${id}`, 'data-id': id, 'data-keys': c.keys.trim() || undefined, 'data-more': c.ask ? c.does : undefined,
+                label: h(React.Fragment, null, h('span', {className: 'name'}, c.title), c.official && h(React.Fragment, null, ' ', h(Official))), description: c.ask || c.does, startContent: h(Tile, {c, px: 44})}))),
+            h('p', {className: 'all'}, h('button', {type: 'button', className: 'pill pill-action'}, `Show all ${all.length} apps`)),
+            h('p', {className: 'none', hidden: true}, 'Nothing for that yet. Try an everyday word like music or money, or ',
+              h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'request it on GitHub'), '.'))),
+        h(Details)))),
   h('footer', {className: 'wrap'}, h(Text, {as: 'p', display: 'block', color: 'secondary', type: 'supporting'},
-    'Independent community project, not affiliated with Meta or the apps shown. Logos belong to their owners. Meta doesn’t review custom connectors, so check each one before you install it. ', h(Link, {href: 'https://github.com/sponsors/JaiminBrahmbhatt', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Support this project'), '.')),
-  h(Details));
+    'Independent community project, not affiliated with Meta or the apps shown. Logos belong to their owners. Meta doesn’t review custom connectors, so check each one before you install it. ', h(Link, {href: 'https://github.com/sponsors/JaiminBrahmbhatt', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Support this project'), '.')));
