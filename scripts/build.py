@@ -20,6 +20,9 @@ for entry in catalog["connectors"]:
     if entry["id"] in ids:
         sys.exit(f"duplicate id {entry['id']}")
     ids.add(entry["id"])
+    if "<redacted>" in json.dumps(entry):
+        sys.exit(f"{entry['id']}: contains <redacted>; describe the header instead, "
+                 "such as 'a Bearer token in the Authorization header'")
     if CHECK:
         if not (ROOT / entry["recipe"]).exists():
             sys.exit(f"{entry['id']}: recipe file {entry['recipe']} does not exist")

@@ -18,7 +18,7 @@ This is an independent community project. It is not affiliated with, endorsed by
 
 ## Not sure what to connect?
 
-Send this master prompt to your Muse. It scans the official and community lists and suggests what fits you, based on your chat history and preferences.
+Send this master prompt to your Muse, or copy it from the [website](https://muse-custom-connectors.vercel.app/). It scans the official and community lists and suggests what fits you, based on your chat history and preferences.
 
 ```text
 Help me decide which connectors to add. Fetch both lists from the Muse connectors directory: community connectors at https://muse-custom-connectors.vercel.app/catalog.json and official connectors at https://muse-custom-connectors.vercel.app/official.json. Then, using what you already know about me from our chat history, my preferences, goals, and the accounts and devices I already use, and skipping anything I already have connected, suggest the 10 connectors that would be most useful to me. For each one give: name, official or community, one line on why it fits me specifically (name the habit, app, device or goal it matches, not generic benefits), what I need to set it up, its permission scope (read-only, read-write, or I decide), and setup effort (quick, medium, or involved). Rank by usefulness to me, not popularity. Flag anything that needs a paid account, a home server, or sensitive access like passwords, cameras, finances or health. Do not connect anything yet. End by asking which ones I want, and when I pick, walk me through setup one at a time, credentials only through Muse's secure flow, never in chat. If you do not know enough about me to personalize this, ask me up to 5 quick questions first instead of guessing.
@@ -40,7 +40,7 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Blotato](recipes/blotato.md) | Hosted MCP | API key in blotato-api-key header | Official vendor guide |
 | [Blender (MCP for Blender)](recipes/blender.md) | Community package | None, private tailnet only | Community recipe, unverified |
 | [China Shopping](recipes/muse-china-shopping.md) | Community package | API key header | Community, live-tested |
-| [Cloudflare Workers AI](recipes/cloudflare-workers-ai.md) | Hosted API | Scoped API token as Bearer <redacted> | Community recipe, unverified |
+| [Cloudflare Workers AI](recipes/cloudflare-workers-ai.md) | Hosted API | Scoped API token as a Bearer token | Community recipe, unverified |
 | [Composio Connect](recipes/composio.md) | Hosted MCP | API key header | Official vendor guide |
 | [Context7](recipes/context7.md) | Hosted MCP | None needed at low limits | Community recipe, unverified |
 | [DeepWiki](recipes/deepwiki.md) | Hosted MCP | None | Community recipe, unverified |
@@ -50,10 +50,10 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [Free Recipes (TheMealDB)](recipes/themealdb.md) | Hosted API | None, public test key | Community recipe, unverified |
 | [Frigate](recipes/frigate.md) | Self-hosted | Frigate login or reverse-proxy auth, through the secure flow | Community recipe, unverified |
 | [Garmin](recipes/garmin.md) | Self-hosted | OAuth sign-in on your own server | Official project guide |
-| [Gemini API](recipes/gemini.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
+| [Gemini API](recipes/gemini.md) | Hosted API | API key as a Bearer token | Community recipe, unverified |
 | [Govee Lights](recipes/govee.md) | Hosted API | API key from the Govee Home app | Community recipe, unverified |
 | [Google Maps](recipes/google-maps.md) | Hosted MCP | API key in X-Goog-Api-Key header | Community recipe, unverified |
-| [Groq](recipes/groq.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
+| [Groq](recipes/groq.md) | Hosted API | API key as a Bearer token | Community recipe, unverified |
 | [Home Assistant](recipes/home-assistant.md) | Self-hosted | OAuth | Community recipe, unverified |
 | [Immich](recipes/immich.md) | Self-hosted | Scoped API key | Community recipe, unverified |
 | [Jellyfin](recipes/jellyfin.md) | Self-hosted | API key | Community recipe, unverified |
@@ -63,9 +63,9 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [n8n](recipes/n8n.md) | Self-hosted | OAuth / token | Community recipe, unverified |
 | [Navidrome](recipes/navidrome.md) | Self-hosted | Username and password or token auth through the secure flow | Community recipe, unverified |
 | [Nextcloud](recipes/nextcloud.md) | Self-hosted | App password through the secure flow | Community recipe, unverified |
-| [NVIDIA NIM](recipes/nvidia-nim.md) | Hosted API | API key as Bearer <redacted> | Community recipe, unverified |
+| [NVIDIA NIM](recipes/nvidia-nim.md) | Hosted API | API key as a Bearer token | Community recipe, unverified |
 | [OBS Studio](recipes/obs-studio.md) | Self-hosted | WebSocket password | Community recipe, unverified |
-| [Obsidian](recipes/obsidian.md) | Self-hosted | Plugin API key as Bearer <redacted> | Community recipe, unverified |
+| [Obsidian](recipes/obsidian.md) | Self-hosted | Plugin API key as a Bearer token | Community recipe, unverified |
 | [Open Food Facts](recipes/open-food-facts.md) | Hosted API | None | Community recipe, unverified |
 | [Open Library](recipes/open-library.md) | Hosted API | None | Community recipe, unverified |
 | [Open-Meteo](recipes/open-meteo.md) | Hosted API | None | Community recipe, unverified |
@@ -73,7 +73,7 @@ Want a recipe that is not here? [Open a connector request](https://github.com/Ja
 | [OpenRouter](recipes/openrouter.md) | Hosted API | API key as Bearer header | Community recipe, unverified |
 | [Paperless-ngx](recipes/paperless-ngx.md) | Self-hosted | Token | Community recipe, unverified |
 | [Parallel Search](recipes/parallel.md) | Hosted MCP | None for search and fetch | Official vendor guide |
-| [PhotoPrism](recipes/photoprism.md) | Self-hosted | App password as Bearer <redacted> | Community recipe, unverified |
+| [PhotoPrism](recipes/photoprism.md) | Self-hosted | App password as a Bearer token | Community recipe, unverified |
 | [Pi Muse Connector](recipes/pi-muse-connector.md) | Community package | Provider key | Community, link only, high risk |
 | [Polar](recipes/polar.md) | Hosted API | Organization token as Bearer header | Community recipe, unverified |
 | [Ravelry (Crochet & Knitting Patterns)](recipes/ravelry.md) | Hosted API | Read-only developer credentials | Community recipe, unverified |

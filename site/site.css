@@ -42,10 +42,17 @@ p { margin: 0; }
 [data-astryx-theme="matcha"] :is(h1, h2) { font-weight: 400; line-height: 1.5; }
 [data-astryx-theme="matcha"] .pitch h1 { line-height: 1.5; font-size: clamp(36px, 5vw, 58px); }
 .pitch p { max-width: 34ch; margin: 22px 0 30px; font-size: 20px; line-height: 1.5; }
-.pitch .cta a, .actions > * { min-height: 52px; padding-inline: 24px; font-size: 17px; }
+.pitch .cta > *, .actions > * { min-height: 52px; padding-inline: 24px; font-size: 17px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.pitch .cta + p { margin-top: 16px; font-size: 15px; line-height: 1.5; }
-.pitch .cta + p a { padding: 0; font-size: inherit; }
+.pitch [data-act="master"] { min-height: 60px; padding-inline: 28px; font-size: 19px; }
+.pitch .cta { align-items: center; }
+.pitch .master-note { max-width: 44ch; margin: 16px 0 0; min-height: 3em; color: var(--soft); font-size: 16px; }
+.pitch .master-note.copied { color: var(--ink); font-weight: 600; }
+.master-note a { color: var(--color-text-accent); white-space: nowrap; }
+.master { max-width: 480px; margin-top: 4px; font-size: 16px; }
+.master summary { width: fit-content; padding: 10px 0; color: var(--color-text-accent); cursor: pointer; }
+.tabs-note { max-width: 72ch; padding-bottom: 18px; font-size: 16px; }
+.tabs-note a, .tabs-note a * { font-size: inherit; }
 /* Theme menu */
 #themes { position: absolute; inset: 66px max(clamp(18px, 4vw, 40px), calc((100% - 1160px) / 2 + 40px)) auto auto; width: 330px; max-width: calc(100vw - 36px); margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: min(var(--radius-container), 20px); background: var(--color-background-popover); color: inherit; box-shadow: var(--shadow-high); }
 .modes, .looks { display: grid; gap: 6px; }
@@ -148,6 +155,8 @@ dl dd { color: var(--soft); font-size: 17px; line-height: 1.5; }
 @media (max-width: 620px) {
   .top nav a[href="#how"] { display: none; }
   .top nav { gap: 6px; }
+  .pitch .cta > * { flex: 1 1 100%; padding-inline: 14px; }
+  .pitch .master-note { min-height: 4.5em; }
   .top { gap: 0 10px; }
   .list { grid-template-columns: minmax(0, 1fr); }
   .list li { min-height: 88px; padding-block: 14px; }
