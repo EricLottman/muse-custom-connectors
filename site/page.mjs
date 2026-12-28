@@ -166,5 +166,5 @@ export const Page = ({connectors, all, themes, repo, master}) => h(React.Fragmen
               h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'request it on GitHub'), '.'))),
         h(Details)))),
   h('footer', null, h('div', {className: 'wrap'}, h(Text, {as: 'p', display: 'block', color: 'secondary', type: 'supporting'},
-    'Independent community project, not affiliated with Meta or the apps shown. Logos belong to their owners. Meta doesn’t review custom connectors, so check each one before you install it.'),
+    'Not affiliated with Meta or the apps shown. Meta doesn’t review custom connectors, so check each one before installing.'),
     h('a', {className: 'pill pill-action sponsor', href: 'https://github.com/sponsors/JaiminBrahmbhatt', target: '_blank', rel: 'noopener'}, heartIcon, 'Sponsor'))));
