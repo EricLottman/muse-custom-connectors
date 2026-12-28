@@ -38,6 +38,7 @@ const Tile = ({c, px, style}) => h('span', {className: 'tile', style: {backgroun
 const backIcon = svg(h('path', {key: 1, d: 'm12 19-7-7 7-7'}), h('path', {key: 2, d: 'M19 12H5'}));
 const shareIcon = svg(h('circle', {key: 1, cx: 18, cy: 5, r: 3}), h('circle', {key: 2, cx: 6, cy: 12, r: 3}), h('circle', {key: 3, cx: 18, cy: 19, r: 3}), h('path', {key: 4, d: 'm8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98'}));
 const tickIcon = svg(h('path', {key: 1, d: 'M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z'}), h('path', {key: 2, d: 'm9 12 2 2 4-4'}));
+const heartIcon = svg(h('path', {d: 'M12 20.5C5.5 15.5 3 12.3 3 8.8A4.8 4.8 0 0 1 7.8 4C9.6 4 11.1 4.9 12 6.4 12.9 4.9 14.4 4 16.2 4A4.8 4.8 0 0 1 21 8.8c0 3.5-2.5 6.7-9 11.7Z'}));
 const copyIcon = svg(h('rect', {key: 1, x: 8, y: 8, width: 14, height: 14, rx: 2}), h('path', {key: 2, d: 'M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'}));
 
 // Play/pause for the example chat, in its top bar. app.js swaps the icon.
@@ -164,5 +165,6 @@ export const Page = ({connectors, all, themes, repo, master}) => h(React.Fragmen
             h('p', {className: 'none', hidden: true}, 'Nothing for that yet. Try an everyday word like music or money, or ',
               h(Link, {href: `${repo}/issues/new?template=connector-request.yml`, target: '_blank', rel: 'noopener', hasUnderline: true}, 'request it on GitHub'), '.'))),
         h(Details)))),
-  h('footer', {className: 'wrap'}, h(Text, {as: 'p', display: 'block', color: 'secondary', type: 'supporting'},
-    'Independent community project, not affiliated with Meta or the apps shown. Logos belong to their owners. Meta doesn’t review custom connectors, so check each one before you install it. ', h(Link, {href: 'https://github.com/sponsors/JaiminBrahmbhatt', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Support this project'), '.')));
+  h('footer', null, h('div', {className: 'wrap'}, h(Text, {as: 'p', display: 'block', color: 'secondary', type: 'supporting'},
+    'Independent community project, not affiliated with Meta or the apps shown. Logos belong to their owners. Meta doesn’t review custom connectors, so check each one before you install it.'),
+    h('a', {className: 'pill pill-action sponsor', href: 'https://github.com/sponsors/JaiminBrahmbhatt', target: '_blank', rel: 'noopener'}, heartIcon, 'Sponsor'))));

@@ -64,7 +64,7 @@
   // Bring the chosen row into view, for a link that points at one app.
   const reveal = id => {
     const row = byId.get(id).getBoundingClientRect();
-    if (row.top < $('.search').offsetHeight || row.bottom > innerHeight) scrollTo({top: scrollY + row.top - innerHeight * .4, behavior: 'instant'});
+    if (row.top < $('.search').offsetHeight || row.bottom > $('footer').getBoundingClientRect().top) scrollTo({top: scrollY + row.top - innerHeight * .4, behavior: 'instant'});
   };
 
   // The address holds the open connector, so each one can be linked to. On a narrow screen Back closes it.
