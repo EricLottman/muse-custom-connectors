@@ -58,6 +58,7 @@
     swap.hidden = !/<[^>]+>/.test(c.prompt);
     fail.hidden = true;
     source.hidden = !c.prompt || !c.source; source.firstElementChild.href = c.source || '#';
+    const full = $('.fullpage'); full.hidden = !!c.official; full.firstElementChild.href = `connectors/${c.id}/`;
     rows.forEach(r => { const on = r.dataset.id === c.id; r.classList.toggle('chosen', on); const a = r.querySelector('a'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     dialog.querySelectorAll('*').forEach(n => { if (n.scrollTop) n.scrollTop = 0; });
   };
@@ -143,7 +144,7 @@
   });
   // Share the direct link to this connector. Phones get the share sheet; elsewhere the link is copied.
   share.addEventListener('click', async () => {
-    const url = `${location.origin}${location.pathname}#${encodeURIComponent(current.id)}`;
+    const url = current.official ? `${location.origin}${location.pathname}#${encodeURIComponent(current.id)}` : `${location.origin}/connectors/${encodeURIComponent(current.id)}/`;
     if (navigator.share) {
       try { await navigator.share({title: `${current.title} for Muse`, text: current.does, url}); return; }
       catch (e) { if (e.name === 'AbortError') return; }

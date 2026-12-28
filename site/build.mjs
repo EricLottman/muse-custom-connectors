@@ -34,6 +34,7 @@ const connectors = Object.fromEntries(JSON.parse(read(ROOT, 'catalog.json')).con
     keys: '', logo: x.logo ? `logos/${x.logo}` : '', size: x.size ?? '100%',
     tile: x.tile ?? (x.logo ? '#fff' : TINTS[[...e.id].reduce((n, ch) => n + ch.codePointAt(0), 0) % TINTS.length]),
     prompt: fullPrompt(e), source: e.source.startsWith('http') && !e.source.startsWith(HOME) ? e.source : '',
+    category: e.category, summary: e.summary, maturity: e.maturity, attribution: e.attribution ?? '',
   }];
 }));
 const official = Object.fromEntries(JSON.parse(read(SITE, 'official.json')).connectors.map(c => [`o-${c.name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')}`, {
@@ -172,17 +173,99 @@ const jsonld = JSON.stringify({'@context': 'https://schema.org', '@graph': [
   {'@type': 'WebSite', name: 'Muse Custom Connectors', url: `${HOME}/`,
     description: 'Community setup prompts that connect your apps to Muse.'},
   {'@type': 'ItemList', name: 'Muse custom connectors', numberOfItems: Object.keys(connectors).length,
-    itemListElement: Object.entries(connectors).map(([id, c], i) => ({'@type': 'ListItem', position: i + 1, name: `${c.title} connector for Muse`, url: `${HOME}/#${id}`}))},
+    itemListElement: Object.entries(connectors).map(([id, c], i) => ({'@type': 'ListItem', position: i + 1, name: `${c.title} connector for Muse`, url: `${HOME}/connectors/${id}/`}))},
 ]}).replaceAll('<', '\\u003c');
 const page = Object.entries({css, app, data, jsonld, early: js(read(SITE, 'early.js')), js: js(appJs)})
   .reduce((html, [key, value]) => html.replace(`{{${key}}}`, () => value), read(SITE, 'shell.html'));
 fs.writeFileSync(path.join(DOCS, 'index.html'), page);
 fs.writeFileSync(path.join(DOCS, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${HOME}/sitemap.xml\n`);
-const urls = [`${HOME}/`];
+const urls = [`${HOME}/`, ...Object.keys(connectors).map(id => `${HOME}/connectors/${id}/`)];
 fs.writeFileSync(path.join(DOCS, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DOCS, 'official.json'), JSON.stringify(JSON.parse(read(SITE, 'official.json'))) + '\n'); // the master prompt sends Muse here
 for (const folder of fs.readdirSync(path.join(SITE, 'static'))) {
   fs.rmSync(path.join(DOCS, folder), {recursive: true, force: true});
   fs.cpSync(path.join(SITE, 'static', folder), path.join(DOCS, folder), {recursive: true});
+}
+
+/* ---- One page per community connector, so each can be found in search ---- */
+
+const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const linkify = s => esc(s).replace(/https?:\/\/[^\s,]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+const clip = (s, n) => s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`;
+const pageCss = `:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f8fc;color:#12233a}
+@media(prefers-color-scheme:dark){body{background:#0e1622;color:#e8f0fa}a{color:#8fc1ff}.card,pre{background:#16233a!important;border-color:#2a3d5c!important}.muted{color:#a9bcd4!important}.btn.primary{background:#2f6fed;color:#fff}}
+main{max-width:760px;margin:0 auto;padding:20px 18px 56px}a{color:#175cd3}nav.crumbs{font-size:14px;margin-bottom:22px}.muted{color:#4c6178}
+.head{display:flex;gap:16px;align-items:center}.tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:28px;font-weight:700;flex:none;overflow:hidden}
+.tile img{width:80%;height:80%;object-fit:contain}h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:20px;margin:30px 0 10px}
+.pill{display:inline-block;border:1px solid #b9cbe0;border-radius:999px;padding:2px 10px;font-size:13px;margin:4px 6px 0 0}
+.card{background:#fff;border:1px solid #d8e4f2;border-radius:16px;padding:16px 18px}dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+dt{font-weight:650}dd{margin:0}@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+pre{background:#fff;border:1px solid #d8e4f2;border-radius:16px;padding:16px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.btn{display:inline-block;border:1px solid #b9cbe0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer;background:transparent;color:inherit;text-decoration:none;min-height:44px}
+.btn.primary{background:#12233a;color:#fff;border-color:#12233a}ul.related{padding-left:20px}footer{margin-top:40px;font-size:14px}`;
+const entries = Object.entries(connectors);
+fs.rmSync(path.join(DOCS, 'connectors'), {recursive: true, force: true});
+for (const [id, c] of entries) {
+  const url = `${HOME}/connectors/${id}/`;
+  const desc = clip(`${c.does} Connect ${c.title} to Muse with one setup prompt. You will need: ${c.need}`, 158);
+  const related = entries.filter(([oid, o]) => oid !== id && o.category === c.category)
+    .sort(([, a], [, b]) => order(a) < order(b) ? -1 : 1).slice(0, 6);
+  const ld = JSON.stringify({'@context': 'https://schema.org', '@graph': [
+    {'@type': 'WebPage', name: `${c.title} connector for Muse`, url, description: desc},
+    {'@type': 'BreadcrumbList', itemListElement: [
+      {'@type': 'ListItem', position: 1, name: 'Muse Custom Connectors', item: `${HOME}/`},
+      {'@type': 'ListItem', position: 2, name: `${c.title} connector for Muse`, item: url}]},
+  ]}).replaceAll('<', '\\u003c');
+  const open = c.prompt ? `https://muse.ai/chat?prompt=${encodeURIComponent(c.prompt)}` : c.source;
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(c.title)} connector for Muse</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${esc(c.title)} connector for Muse">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<meta property="og:site_name" content="Muse Custom Connectors">
+<meta property="og:image" content="${c.logo ? `${HOME}/${c.logo}` : `${HOME}/apple-touch-icon.png`}">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">${ld}</script>
+<style>${pageCss}</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Muse Custom Connectors</a> › <a href="../../#connectors">Connectors</a> › ${esc(c.title)}</nav>
+<div class="head"><span class="tile" style="background:${esc(c.tile)}">${c.logo ? `<img src="../../${esc(c.logo)}" alt="">` : esc(c.title[0])}</span>
+<div><h1>${esc(c.title)} connector for Muse</h1><span class="pill">${esc(c.category)}</span>${c.scope ? `<span class="pill">${esc(c.scope)}</span>` : ''}</div></div>
+<p>${esc(c.summary)}</p>
+${c.ask ? `<p class="muted">Then you can ask Muse: “${esc(c.ask)}”</p>` : ''}
+<div class="actions">${open ? `<a class="btn primary" href="${esc(open)}" target="_blank" rel="noopener">${c.prompt ? 'Open in Muse' : 'Read the source'}</a>` : ''}${c.prompt ? '<button class="btn" id="copy" type="button">Copy setup prompt</button>' : ''}</div>
+<h2>What you need</h2>
+<div class="card"><dl>
+<dt>You’ll need</dt><dd>${esc(c.need)}</dd>
+${c.scope ? `<dt>Permissions</dt><dd>${esc(c.scope)}</dd>` : ''}
+<dt>Good to know</dt><dd>${esc(c.note)}</dd>
+<dt>Maturity</dt><dd>${esc(c.maturity)}</dd>
+</dl></div>
+${c.prompt ? `<h2>Setup prompt</h2>
+<p class="muted">Send this to Muse, swapping the parts in &lt;brackets&gt; for your own details. Enter credentials only in the secure form Muse shows, never in chat. Start read-only and verify before any write.</p>
+<pre id="prompt">${esc(c.prompt)}</pre>` : `<h2>Setup</h2><p>Link only. Review the source yourself before installing; this catalog intentionally does not copy its setup prompt.</p>`}
+${c.source ? `<p>Source: <a href="${esc(c.source)}" target="_blank" rel="noopener">${esc(c.source)}</a></p>` : ''}
+${c.attribution ? `<p class="muted">Found via: ${linkify(c.attribution)}</p>` : ''}
+<h2>Related connectors</h2>
+<ul class="related">${related.map(([oid, o]) => `<li><a href="../${oid}/">${esc(o.title)} connector for Muse</a>: ${esc(o.does)}</li>`).join('')}</ul>
+<footer class="muted">Part of <a href="../../">Muse Custom Connectors</a>, a community catalog. Not affiliated with Meta or ${esc(c.title)}. Meta doesn’t review custom connectors, so check each one before installing.</footer>
+</main>
+<script>document.getElementById('copy')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('prompt').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the prompt and copy it'}})</script>
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(DOCS, 'connectors', id), {recursive: true});
+  fs.writeFileSync(path.join(DOCS, 'connectors', id, 'index.html'), html);
 }

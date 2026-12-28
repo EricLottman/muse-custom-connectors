@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhotoPrism connector for Muse</title>
+<meta name="description" content="Search your self-hosted photo library by label, place or date. Connect PhotoPrism to Muse with one setup prompt. You will need: Your PhotoPrism server,…">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://muse-custom-connectors.vercel.app/connectors/photoprism/">
+<meta property="og:title" content="PhotoPrism connector for Muse">
+<meta property="og:description" content="Search your self-hosted photo library by label, place or date. Connect PhotoPrism to Muse with one setup prompt. You will need: Your PhotoPrism server,…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muse-custom-connectors.vercel.app/connectors/photoprism/">
+<meta property="og:site_name" content="Muse Custom Connectors">
+<meta property="og:image" content="https://muse-custom-connectors.vercel.app/logos/photoprism.svg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"PhotoPrism connector for Muse","url":"https://muse-custom-connectors.vercel.app/connectors/photoprism/","description":"Search your self-hosted photo library by label, place or date. Connect PhotoPrism to Muse with one setup prompt. You will need: Your PhotoPrism server,…"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Muse Custom Connectors","item":"https://muse-custom-connectors.vercel.app/"},{"@type":"ListItem","position":2,"name":"PhotoPrism connector for Muse","item":"https://muse-custom-connectors.vercel.app/connectors/photoprism/"}]}]}</script>
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f8fc;color:#12233a}
+@media(prefers-color-scheme:dark){body{background:#0e1622;color:#e8f0fa}a{color:#8fc1ff}.card,pre{background:#16233a!important;border-color:#2a3d5c!important}.muted{color:#a9bcd4!important}.btn.primary{background:#2f6fed;color:#fff}}
+main{max-width:760px;margin:0 auto;padding:20px 18px 56px}a{color:#175cd3}nav.crumbs{font-size:14px;margin-bottom:22px}.muted{color:#4c6178}
+.head{display:flex;gap:16px;align-items:center}.tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:28px;font-weight:700;flex:none;overflow:hidden}
+.tile img{width:80%;height:80%;object-fit:contain}h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:20px;margin:30px 0 10px}
+.pill{display:inline-block;border:1px solid #b9cbe0;border-radius:999px;padding:2px 10px;font-size:13px;margin:4px 6px 0 0}
+.card{background:#fff;border:1px solid #d8e4f2;border-radius:16px;padding:16px 18px}dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+dt{font-weight:650}dd{margin:0}@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+pre{background:#fff;border:1px solid #d8e4f2;border-radius:16px;padding:16px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.btn{display:inline-block;border:1px solid #b9cbe0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer;background:transparent;color:inherit;text-decoration:none;min-height:44px}
+.btn.primary{background:#12233a;color:#fff;border-color:#12233a}ul.related{padding-left:20px}footer{margin-top:40px;font-size:14px}</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Muse Custom Connectors</a> › <a href="../../#connectors">Connectors</a> › PhotoPrism</nav>
+<div class="head"><span class="tile" style="background:#fff"><img src="../../logos/photoprism.svg" alt=""></span>
+<div><h1>PhotoPrism connector for Muse</h1><span class="pill">Self-hosted</span><span class="pill">Read-only</span></div></div>
+<p>Search and browse your self-hosted PhotoPrism photo library: recent photos, labels, places and albums.</p>
+<p class="muted">Then you can ask Muse: “Show my photos from Japan”</p>
+<div class="actions"><a class="btn primary" href="https://muse.ai/chat?prompt=Create%20a%20custom%20connector%20named%20photoprism%20for%20my%20self-hosted%20PhotoPrism%20photo%20library%20at%20https%3A%2F%2F%3Cmy-host%3E%20(reachable%20from%20Muse%20over%20my%20tailnet%2C%20for%20example%20with%20Tailscale%20Serve).%20Use%20the%20PhotoPrism%20REST%20API%20under%20%2Fapi%2Fv1.%20For%20auth%2C%20walk%20me%20through%20creating%20an%20app%20password%20in%20PhotoPrism%20under%20Settings%2C%20Account%2C%20Apps%20and%20Devices%2C%20with%20the%20read%20scope%20if%20offered%2C%20and%20ask%20me%20for%20it%20through%20Muse's%20secure%20form%2C%20never%20in%20chat.%20Send%20it%20as%20a%20Bearer%20Authorization%20header%20only%20to%20my%20PhotoPrism%20host.%20Verify%20read-only%20first%3A%20fetch%20my%20library%20statistics%20and%20my%2010%20most%20recent%20photos%20(GET%20%2Fapi%2Fv1%2Fphotos%3Fcount%3D10)%20and%20show%20me%20titles%20and%20dates.%20After%20that%20I%20may%20ask%20you%20to%20search%20photos%20by%20keyword%2C%20label%2C%20place%20or%20date%2C%20and%20to%20list%20albums.%20Do%20not%20upload%2C%20edit%2C%20move%2C%20archive%20or%20delete%20any%20photo%20or%20album%20until%20I%20ask%2C%20and%20confirm%20with%20me%20before%20any%20delete.%20Photo%20metadata%20can%20include%20GPS%20locations%20and%20faces%2C%20so%20treat%20everything%20you%20read%20as%20private%20and%20do%20not%20quote%20locations%20or%20share%20photos%20outside%20our%20chat%20unless%20I%20ask." target="_blank" rel="noopener">Open in Muse</a><button class="btn" id="copy" type="button">Copy setup prompt</button></div>
+<h2>What you need</h2>
+<div class="card"><dl>
+<dt>You’ll need</dt><dd>Your PhotoPrism server, reachable over your tailnet, and an app password.</dd>
+<dt>Permissions</dt><dd>Read-only</dd>
+<dt>Good to know</dt><dd>Read-only first. Photos and locations stay private.</dd>
+<dt>Maturity</dt><dd>Community recipe, unverified</dd>
+</dl></div>
+<h2>Setup prompt</h2>
+<p class="muted">Send this to Muse, swapping the parts in &lt;brackets&gt; for your own details. Enter credentials only in the secure form Muse shows, never in chat. Start read-only and verify before any write.</p>
+<pre id="prompt">Create a custom connector named photoprism for my self-hosted PhotoPrism photo library at https://&lt;my-host&gt; (reachable from Muse over my tailnet, for example with Tailscale Serve). Use the PhotoPrism REST API under /api/v1. For auth, walk me through creating an app password in PhotoPrism under Settings, Account, Apps and Devices, with the read scope if offered, and ask me for it through Muse's secure form, never in chat. Send it as a Bearer Authorization header only to my PhotoPrism host. Verify read-only first: fetch my library statistics and my 10 most recent photos (GET /api/v1/photos?count=10) and show me titles and dates. After that I may ask you to search photos by keyword, label, place or date, and to list albums. Do not upload, edit, move, archive or delete any photo or album until I ask, and confirm with me before any delete. Photo metadata can include GPS locations and faces, so treat everything you read as private and do not quote locations or share photos outside our chat unless I ask.</pre>
+<p>Source: <a href="https://docs.photoprism.app/developer-guide/api/" target="_blank" rel="noopener">https://docs.photoprism.app/developer-guide/api/</a></p>
+<p class="muted">Found via: Requested by @lonly.tiger3 on Threads, <a href="https://www.threads.com/@jaimin_brahmbhatt_/post/DhYeTl0hip9" target="_blank" rel="noopener">https://www.threads.com/@jaimin_brahmbhatt_/post/DhYeTl0hip9</a>, 2026-12-25</p>
+<h2>Related connectors</h2>
+<ul class="related"><li><a href="../actual-budget/">Actual Budget connector for Muse</a>: Ask about spending and budgets from your own finance app.</li><li><a href="../audiobookshelf/">Audiobookshelf connector for Muse</a>: Browse your audiobooks and check listening progress.</li><li><a href="../frigate/">Frigate connector for Muse</a>: Ask who was at the door and see camera events.</li><li><a href="../garmin/">Garmin connector for Muse</a>: Ask about your sleep, heart rate and training.</li><li><a href="../home-assistant/">Home Assistant connector for Muse</a>: Check and control your smart home.</li><li><a href="../homey/">Homey connector for Muse</a>: Homey smart-home devices and flows.</li></ul>
+<footer class="muted">Part of <a href="../../">Muse Custom Connectors</a>, a community catalog. Not affiliated with Meta or PhotoPrism. Meta doesn’t review custom connectors, so check each one before installing.</footer>
+</main>
+<script>document.getElementById('copy')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('prompt').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the prompt and copy it'}})</script>
+</body>
+</html>

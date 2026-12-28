@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FODMAP Checker connector for Muse</title>
+<meta name="description" content="Check if a food is low FODMAP, with portions and swaps. Connect FODMAP Checker to Muse with one setup prompt. You will need: Nothing. No account or key.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://muse-custom-connectors.vercel.app/connectors/fodmap-checker/">
+<meta property="og:title" content="FODMAP Checker connector for Muse">
+<meta property="og:description" content="Check if a food is low FODMAP, with portions and swaps. Connect FODMAP Checker to Muse with one setup prompt. You will need: Nothing. No account or key.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muse-custom-connectors.vercel.app/connectors/fodmap-checker/">
+<meta property="og:site_name" content="Muse Custom Connectors">
+<meta property="og:image" content="https://muse-custom-connectors.vercel.app/logos/fodmap-checker.svg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"FODMAP Checker connector for Muse","url":"https://muse-custom-connectors.vercel.app/connectors/fodmap-checker/","description":"Check if a food is low FODMAP, with portions and swaps. Connect FODMAP Checker to Muse with one setup prompt. You will need: Nothing. No account or key."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Muse Custom Connectors","item":"https://muse-custom-connectors.vercel.app/"},{"@type":"ListItem","position":2,"name":"FODMAP Checker connector for Muse","item":"https://muse-custom-connectors.vercel.app/connectors/fodmap-checker/"}]}]}</script>
+<style>:root{color-scheme:light dark}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#f4f8fc;color:#12233a}
+@media(prefers-color-scheme:dark){body{background:#0e1622;color:#e8f0fa}a{color:#8fc1ff}.card,pre{background:#16233a!important;border-color:#2a3d5c!important}.muted{color:#a9bcd4!important}.btn.primary{background:#2f6fed;color:#fff}}
+main{max-width:760px;margin:0 auto;padding:20px 18px 56px}a{color:#175cd3}nav.crumbs{font-size:14px;margin-bottom:22px}.muted{color:#4c6178}
+.head{display:flex;gap:16px;align-items:center}.tile{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:28px;font-weight:700;flex:none;overflow:hidden}
+.tile img{width:80%;height:80%;object-fit:contain}h1{font-size:30px;line-height:1.2;margin:0}h2{font-size:20px;margin:30px 0 10px}
+.pill{display:inline-block;border:1px solid #b9cbe0;border-radius:999px;padding:2px 10px;font-size:13px;margin:4px 6px 0 0}
+.card{background:#fff;border:1px solid #d8e4f2;border-radius:16px;padding:16px 18px}dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+dt{font-weight:650}dd{margin:0}@media(max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:8px}}
+pre{background:#fff;border:1px solid #d8e4f2;border-radius:16px;padding:16px;white-space:pre-wrap;word-break:break-word;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.btn{display:inline-block;border:1px solid #b9cbe0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:650;cursor:pointer;background:transparent;color:inherit;text-decoration:none;min-height:44px}
+.btn.primary{background:#12233a;color:#fff;border-color:#12233a}ul.related{padding-left:20px}footer{margin-top:40px;font-size:14px}</style>
+</head>
+<body>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Muse Custom Connectors</a> › <a href="../../#connectors">Connectors</a> › FODMAP Checker</nav>
+<div class="head"><span class="tile" style="background:#fff"><img src="../../logos/fodmap-checker.svg" alt=""></span>
+<div><h1>FODMAP Checker connector for Muse</h1><span class="pill">Community package</span><span class="pill">Read-only</span></div></div>
+<p>Check foods against an open low-FODMAP database with portion guidance and swaps, no account needed.</p>
+<p class="muted">Then you can ask Muse: “Is garlic low FODMAP?”</p>
+<div class="actions"><a class="btn primary" href="https://muse.ai/chat?prompt=Create%20a%20custom%20connector%20named%20fodmap-checker.%20Fetch%20the%20open%20low-FODMAP%20food%20database%20from%20https%3A%2F%2Fraw.githubusercontent.com%2Fts-sz%2Ffodmap-data%2Frefs%2Fheads%2Fmain%2Ffodmap.json%20fresh%20when%20I%20ask%20about%20a%20food%2C%20and%20answer%20from%20that%20data%3A%20rating%2C%20safe%20portion%20if%20listed%2C%20which%20FODMAP%20groups%20are%20the%20issue%2C%20and%20a%20low-FODMAP%20swap.%20If%20a%20food%20is%20not%20in%20the%20database%2C%20say%20so%20plainly%20instead%20of%20guessing.%20Remind%20me%20when%20it%20matters%20that%20this%20is%20a%20community%20dataset%2C%20not%20the%20Monash%20University%20app%2C%20and%20not%20medical%20advice%3B%20for%20elimination%20or%20reintroduction%20decisions%20I%20should%20check%20Monash%20or%20my%20dietitian.%20Verify%20setup%20by%20checking%20garlic%2C%20onion%20and%20firm%20tofu%20and%20showing%20me%20the%20three%20answers.%20You%20may%20also%20scan%20a%20recipe%20or%20shopping%20list%20I%20paste%20and%20flag%20likely%20high-FODMAP%20ingredients%20with%20swaps." target="_blank" rel="noopener">Open in Muse</a><button class="btn" id="copy" type="button">Copy setup prompt</button></div>
+<h2>What you need</h2>
+<div class="card"><dl>
+<dt>You’ll need</dt><dd>Nothing. No account or key.</dd>
+<dt>Permissions</dt><dd>Read-only</dd>
+<dt>Good to know</dt><dd>Community data, not Monash. Not medical advice.</dd>
+<dt>Maturity</dt><dd>Community recipe, unverified</dd>
+</dl></div>
+<h2>Setup prompt</h2>
+<p class="muted">Send this to Muse, swapping the parts in &lt;brackets&gt; for your own details. Enter credentials only in the secure form Muse shows, never in chat. Start read-only and verify before any write.</p>
+<pre id="prompt">Create a custom connector named fodmap-checker. Fetch the open low-FODMAP food database from https://raw.githubusercontent.com/ts-sz/fodmap-data/refs/heads/main/fodmap.json fresh when I ask about a food, and answer from that data: rating, safe portion if listed, which FODMAP groups are the issue, and a low-FODMAP swap. If a food is not in the database, say so plainly instead of guessing. Remind me when it matters that this is a community dataset, not the Monash University app, and not medical advice; for elimination or reintroduction decisions I should check Monash or my dietitian. Verify setup by checking garlic, onion and firm tofu and showing me the three answers. You may also scan a recipe or shopping list I paste and flag likely high-FODMAP ingredients with swaps.</pre>
+<p>Source: <a href="https://github.com/ts-sz/fodmap-data" target="_blank" rel="noopener">https://github.com/ts-sz/fodmap-data</a></p>
+<p class="muted">Found via: Requested by a commenter on Reddit, <a href="https://www.reddit.com/r/MuseAgent/s/6FZy6V55E5" target="_blank" rel="noopener">https://www.reddit.com/r/MuseAgent/s/6FZy6V55E5</a>, 2026-12-26</p>
+<h2>Related connectors</h2>
+<ul class="related"><li><a href="../amap/">Amap connector for Muse</a>: Find places and routes in China.</li><li><a href="../atlassian/">Atlassian (Jira + Confluence) connector for Muse</a>: Jira issues and Confluence pages from chat.</li><li><a href="../blender/">Blender connector for Muse</a>: Build 3D scenes in your Blender by describing them.</li><li><a href="../burner/">Burner (Spare Android) connector for Muse</a>: Use apps on a spare Android phone.</li><li><a href="../muse-china-shopping/">China Shopping connector for Muse</a>: Compare prices on Taobao, JD and Pinduoduo.</li><li><a href="../dowser/">Dowser connector for Muse</a>: Find forgotten subscriptions and money leaks, read-only.</li></ul>
+<footer class="muted">Part of <a href="../../">Muse Custom Connectors</a>, a community catalog. Not affiliated with Meta or FODMAP Checker. Meta doesn’t review custom connectors, so check each one before installing.</footer>
+</main>
+<script>document.getElementById('copy')?.addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('prompt').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the prompt and copy it'}})</script>
+</body>
+</html>
