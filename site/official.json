@@ -1103,7 +1103,7 @@
     {
       "name": "Meta AI",
       "category": "Official directory",
-      "does": "In these chats, user turns are your and assistant turns are Meta AI's, a different assistant from Muse.",
+      "does": "Let Muse look at your chats with Meta AI.",
       "logo": "logos/official/metaai.svg"
     },
     {
