@@ -167,9 +167,20 @@ for (const {slug} of themes.slice(1)) {
 
 const data = JSON.stringify(Object.fromEntries(Object.entries(connectors).map(([id, {title, ask, does, need, note, scope, prompt, source}]) => [id, {title, ask, does, need, note, scope, prompt, source}]))).replaceAll('<', '\\u003c');
 const js = s => s.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('//')).join('\n');
-const page = Object.entries({css, app, data, early: js(read(SITE, 'early.js')), js: js(appJs)})
+// Structured data and crawl files, so search engines can index the catalog.
+const jsonld = JSON.stringify({'@context': 'https://schema.org', '@graph': [
+  {'@type': 'WebSite', name: 'Muse Custom Connectors', url: `${HOME}/`,
+    description: 'Community setup prompts that connect your apps to Muse.'},
+  {'@type': 'ItemList', name: 'Muse custom connectors', numberOfItems: Object.keys(connectors).length,
+    itemListElement: Object.entries(connectors).map(([id, c], i) => ({'@type': 'ListItem', position: i + 1, name: `${c.title} connector for Muse`, url: `${HOME}/#${id}`}))},
+]}).replaceAll('<', '\\u003c');
+const page = Object.entries({css, app, data, jsonld, early: js(read(SITE, 'early.js')), js: js(appJs)})
   .reduce((html, [key, value]) => html.replace(`{{${key}}}`, () => value), read(SITE, 'shell.html'));
 fs.writeFileSync(path.join(DOCS, 'index.html'), page);
+fs.writeFileSync(path.join(DOCS, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${HOME}/sitemap.xml\n`);
+const urls = [`${HOME}/`];
+fs.writeFileSync(path.join(DOCS, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(DOCS, 'official.json'), JSON.stringify(JSON.parse(read(SITE, 'official.json'))) + '\n'); // the master prompt sends Muse here
 for (const folder of fs.readdirSync(path.join(SITE, 'static'))) {
   fs.rmSync(path.join(DOCS, folder), {recursive: true, force: true});
