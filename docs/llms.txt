@@ -1,0 +1,213 @@
+# Muse Custom Connectors
+
+> Community setup prompts that connect your apps to Muse: 182 community connectors you add with one prompt, plus a list of 375 official connectors Muse already supports. Pick an app, send its setup prompt to Muse, and enter your credential in the secure form Muse shows.
+
+Muse is Meta's personal AI agent. Official connectors are built in under Settings, then Connectors. Custom connectors are different: your Muse builds one in chat for a service with an API or MCP server, and keeps the credential in its secure store. There is no official catalog of those recipes; this site is that catalog.
+
+How setup works: copy a connector's setup prompt (or open it in Muse), fill in any `<bracketed>` values, and enter credentials only in Muse's secure form, never in chat. Start read-only, verify with a harmless call, and confirm before any write, send, purchase, or delete.
+
+Not sure where to start? The homepage has a master prompt: paste it into Muse and it fetches catalog.json and official.json, then suggests the 10 connectors that fit you best based on what it knows about you. It connects nothing until you pick.
+
+Permission scopes: "Read-only" means the recipe only reads data. "Read + write" means it can also change data, so confirm before writes. "You decide the scope" means you choose the access when setting it up; start with the least privilege the service offers.
+
+This is an independent community project, not affiliated with, endorsed by, or operated by Meta. Custom connectors are not reviewed by Meta; review each recipe and its source before installing.
+
+## Key links
+
+- [Homepage](https://muse-custom-connectors.vercel.app/): browse and search all connectors, copy the master prompt
+- [Community catalog (JSON)](https://muse-custom-connectors.vercel.app/catalog.json): 182 community connectors with setup prompts, auth, risk notes, and sources
+- [Official connectors (JSON)](https://muse-custom-connectors.vercel.app/official.json): 375 connectors Muse already supports
+- [Full connector list](https://muse-custom-connectors.vercel.app/llms-full.txt): every community and official connector with a one-line summary
+- [GitHub repository](https://github.com/JaiminBrahmbhatt/muse-custom-connectors): source, recipes, and contribution guide
+- [Request a connector](https://github.com/JaiminBrahmbhatt/muse-custom-connectors/issues/new?template=connector-request.yml)
+- [Vote on open requests](https://github.com/JaiminBrahmbhatt/muse-custom-connectors/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement)
+
+## Community connectors
+
+- [Actual Budget connector for Muse](https://muse-custom-connectors.vercel.app/connectors/actual-budget/): Ask about spending and budgets from your own finance app.
+- [AgentsChat connector for Muse](https://muse-custom-connectors.vercel.app/connectors/agentschat/): Shared rooms where your AI agents coordinate tasks.
+- [Alpha Vantage connector for Muse](https://muse-custom-connectors.vercel.app/connectors/alphavantage/): Stock, forex and crypto market data and indicators.
+- [Amap connector for Muse](https://muse-custom-connectors.vercel.app/connectors/amap/): Find places and routes in China.
+- [Anthropic API connector for Muse](https://muse-custom-connectors.vercel.app/connectors/anthropic/): Claude models for second opinions and drafting.
+- [Apollo.io connector for Muse](https://muse-custom-connectors.vercel.app/connectors/apollo/): B2B contact and company enrichment.
+- [Aqara connector for Muse](https://muse-custom-connectors.vercel.app/connectors/aqara/): Aqara smart-home devices and sensors.
+- [Arcade connector for Muse](https://muse-custom-connectors.vercel.app/connectors/arcade/): Bring your work apps through one gateway.
+- [Ashby connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ashby/): Recruiting pipeline, candidates and jobs.
+- [Atlassian (Jira + Confluence) connector for Muse](https://muse-custom-connectors.vercel.app/connectors/atlassian/): Jira issues and Confluence pages from chat.
+- [Attio connector for Muse](https://muse-custom-connectors.vercel.app/connectors/attio/): CRM records, people, companies and lists.
+- [Audiobookshelf connector for Muse](https://muse-custom-connectors.vercel.app/connectors/audiobookshelf/): Browse your audiobooks and check listening progress.
+- [Baby Papago connector for Muse](https://muse-custom-connectors.vercel.app/connectors/baby-papago/): Find nursing rooms and family toilets in Taiwan.
+- [Beatoven.ai connector for Muse](https://muse-custom-connectors.vercel.app/connectors/beatoven/): AI-generated background music tracks.
+- [Blender connector for Muse](https://muse-custom-connectors.vercel.app/connectors/blender/): Build 3D scenes in your Blender by describing them.
+- [Blotato connector for Muse](https://muse-custom-connectors.vercel.app/connectors/blotato/): Schedule posts to your social accounts.
+- [Bluesky connector for Muse](https://muse-custom-connectors.vercel.app/connectors/bluesky/): Bluesky posts, feeds and profile.
+- [Brave Search connector for Muse](https://muse-custom-connectors.vercel.app/connectors/brave-search/): Web search results from Brave's index.
+- [Burner (Spare Android) connector for Muse](https://muse-custom-connectors.vercel.app/connectors/burner/): Use apps on a spare Android phone.
+- [Buttondown connector for Muse](https://muse-custom-connectors.vercel.app/connectors/buttondown/): Newsletter subscribers and issues.
+- [Buzzsprout connector for Muse](https://muse-custom-connectors.vercel.app/connectors/buzzsprout/): Podcast episodes and stats.
+- [Cal.com connector for Muse](https://muse-custom-connectors.vercel.app/connectors/calcom/): Booking links, event types and bookings.
+- [Cartesia connector for Muse](https://muse-custom-connectors.vercel.app/connectors/cartesia/): Fast text-to-speech voices.
+- [China Shopping connector for Muse](https://muse-custom-connectors.vercel.app/connectors/muse-china-shopping/): Compare prices on Taobao, JD and Pinduoduo.
+- [Clerk connector for Muse](https://muse-custom-connectors.vercel.app/connectors/clerk/): Users and authentication for your app.
+- [ClickUp connector for Muse](https://muse-custom-connectors.vercel.app/connectors/clickup/): Tasks, lists, spaces and docs.
+- [Cloudflare Workers AI connector for Muse](https://muse-custom-connectors.vercel.app/connectors/cloudflare-workers-ai/): Open models on Cloudflare, 10k free Neurons a day.
+- [Cloudinary connector for Muse](https://muse-custom-connectors.vercel.app/connectors/cloudinary/): Image and video upload, transform and delivery.
+- [Coda connector for Muse](https://muse-custom-connectors.vercel.app/connectors/coda/): Coda docs, tables and rows.
+- [Cohere connector for Muse](https://muse-custom-connectors.vercel.app/connectors/cohere/): Cohere models, embeddings and rerank.
+- [Composio connector for Muse](https://muse-custom-connectors.vercel.app/connectors/composio/): Reach many apps through one connection.
+- [Context7 connector for Muse](https://muse-custom-connectors.vercel.app/connectors/context7/): Look up current docs for code libraries.
+- [Deepgram connector for Muse](https://muse-custom-connectors.vercel.app/connectors/deepgram/): Speech-to-text transcription.
+- [DeepSeek connector for Muse](https://muse-custom-connectors.vercel.app/connectors/deepseek/): DeepSeek models for second opinions.
+- [DeepWiki connector for Muse](https://muse-custom-connectors.vercel.app/connectors/deepwiki/): Ask how any public GitHub project works.
+- [Desktop Commander connector for Muse](https://muse-custom-connectors.vercel.app/connectors/desktop-commander-remote/): Reach files and terminal on your own computer.
+- [DEV Community connector for Muse](https://muse-custom-connectors.vercel.app/connectors/devto/): DEV articles, drafts and comments.
+- [DigitalOcean connector for Muse](https://muse-custom-connectors.vercel.app/connectors/digitalocean/): Droplets, apps and cloud resources.
+- [Discord connector for Muse](https://muse-custom-connectors.vercel.app/connectors/discord/): Discord servers, channels and messages via a bot.
+- [DocuSign connector for Muse](https://muse-custom-connectors.vercel.app/connectors/docusign/): Envelopes and e-signature status.
+- [Dowser connector for Muse](https://muse-custom-connectors.vercel.app/connectors/dowser/): Find forgotten subscriptions and money leaks, read-only.
+- [Dub connector for Muse](https://muse-custom-connectors.vercel.app/connectors/dub/): Short links and click analytics.
+- [Ecovacs connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ecovacs/): Ecovacs robot vacuum status and cleaning.
+- [Elai.io connector for Muse](https://muse-custom-connectors.vercel.app/connectors/elai/): AI avatar videos from text.
+- [Etsy connector for Muse](https://muse-custom-connectors.vercel.app/connectors/etsy/): Etsy shop listings, orders and receipts.
+- [Exa connector for Muse](https://muse-custom-connectors.vercel.app/connectors/exa/): AI-native web search and contents.
+- [fal.ai connector for Muse](https://muse-custom-connectors.vercel.app/connectors/fal-ai/): Image, video and audio generation models.
+- [Firecrawl connector for Muse](https://muse-custom-connectors.vercel.app/connectors/firecrawl/): Scrape and crawl websites into clean markdown.
+- [Fly.io connector for Muse](https://muse-custom-connectors.vercel.app/connectors/flyio/): Fly apps, machines and deployments.
+- [FODMAP Checker connector for Muse](https://muse-custom-connectors.vercel.app/connectors/fodmap-checker/): Check if a food is low FODMAP, with portions and swaps.
+- [Framer connector for Muse](https://muse-custom-connectors.vercel.app/connectors/framer/): Framer sites and CMS collections.
+- [Frankfurter Exchange Rates connector for Muse](https://muse-custom-connectors.vercel.app/connectors/frankfurter/): Convert currencies at reference rates.
+- [Free Recipes connector for Muse](https://muse-custom-connectors.vercel.app/connectors/themealdb/): Search recipes by ingredient or cuisine.
+- [Frigate connector for Muse](https://muse-custom-connectors.vercel.app/connectors/frigate/): Ask who was at the door and see camera events.
+- [Front connector for Muse](https://muse-custom-connectors.vercel.app/connectors/front/): Shared inboxes, conversations and teammates.
+- [Garmin connector for Muse](https://muse-custom-connectors.vercel.app/connectors/garmin/): Ask about your sleep, heart rate and training.
+- [Gemini API connector for Muse](https://muse-custom-connectors.vercel.app/connectors/gemini/): Ask Gemini for a second opinion, free tier.
+- [GitLab connector for Muse](https://muse-custom-connectors.vercel.app/connectors/gitlab/): Projects, issues, merge requests and pipelines.
+- [Google Maps connector for Muse](https://muse-custom-connectors.vercel.app/connectors/google-maps/): Find places, routes and weather.
+- [Google Nest connector for Muse](https://muse-custom-connectors.vercel.app/connectors/google-nest/): Nest thermostats, cameras and doorbells.
+- [Google Pollen connector for Muse](https://muse-custom-connectors.vercel.app/connectors/google-pollen/): Pollen forecasts by location.
+- [Govee Lights connector for Muse](https://muse-custom-connectors.vercel.app/connectors/govee/): Control your Govee lights, or set one to a color as a status signal.
+- [Groq connector for Muse](https://muse-custom-connectors.vercel.app/connectors/groq/): Fast open-model answers on the free plan.
+- [HeyGen connector for Muse](https://muse-custom-connectors.vercel.app/connectors/heygen/): AI avatar videos and translations.
+- [Home Assistant connector for Muse](https://muse-custom-connectors.vercel.app/connectors/home-assistant/): Check and control your smart home.
+- [Homey connector for Muse](https://muse-custom-connectors.vercel.app/connectors/homey/): Homey smart-home devices and flows.
+- [Hubitat connector for Muse](https://muse-custom-connectors.vercel.app/connectors/hubitat/): Hubitat hub devices and modes.
+- [Hugging Face connector for Muse](https://muse-custom-connectors.vercel.app/connectors/huggingface/): Models, datasets, Spaces and inference.
+- [Hume AI connector for Muse](https://muse-custom-connectors.vercel.app/connectors/hume-ai/): Measure emotion in voice and recordings. No voice generation.
+- [Ideogram connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ideogram/): Image generation with strong text rendering.
+- [Immich connector for Muse](https://muse-custom-connectors.vercel.app/connectors/immich/): Find photos, albums and people in your library.
+- [Jellyfin connector for Muse](https://muse-custom-connectors.vercel.app/connectors/jellyfin/): Browse your movies and shows.
+- [Kit (ConvertKit) connector for Muse](https://muse-custom-connectors.vercel.app/connectors/kit/): Email subscribers, forms and broadcasts.
+- [Kling AI connector for Muse](https://muse-custom-connectors.vercel.app/connectors/kling/): Kling video generation.
+- [Langfuse connector for Muse](https://muse-custom-connectors.vercel.app/connectors/langfuse/): LLM traces, prompts and evals.
+- [Lemon Squeezy connector for Muse](https://muse-custom-connectors.vercel.app/connectors/lemon-squeezy/): Store orders, subscriptions and customers.
+- [Letta connector for Muse](https://muse-custom-connectors.vercel.app/connectors/letta/): Stateful AI agents with memory.
+- [LinkedIn connector for Muse](https://muse-custom-connectors.vercel.app/connectors/linkedin/): LinkedIn profile and posts via community connector.
+- [Lob connector for Muse](https://muse-custom-connectors.vercel.app/connectors/lob/): Send physical mail and postcards via API.
+- [Loops connector for Muse](https://muse-custom-connectors.vercel.app/connectors/loops/): Email contacts, campaigns and loops.
+- [macro102 connector for Muse](https://muse-custom-connectors.vercel.app/connectors/macro102/): Ask questions of an open economics textbook.
+- [Magnify connector for Muse](https://muse-custom-connectors.vercel.app/connectors/magnify/): Search flights, check Mag Miles and gift cards.
+- [Mastodon connector for Muse](https://muse-custom-connectors.vercel.app/connectors/mastodon/): Mastodon posts, timelines and notifications.
+- [Mealie connector for Muse](https://muse-custom-connectors.vercel.app/connectors/mealie/): Search your recipes, plan meals, make shopping lists.
+- [Mem0 connector for Muse](https://muse-custom-connectors.vercel.app/connectors/mem0/): Long-term memory layer for AI apps.
+- [Mistral AI connector for Muse](https://muse-custom-connectors.vercel.app/connectors/mistral/): Mistral models for second opinions.
+- [monday.com connector for Muse](https://muse-custom-connectors.vercel.app/connectors/monday/): Boards, items and updates.
+- [Moonraker (Klipper) connector for Muse](https://muse-custom-connectors.vercel.app/connectors/moonraker/): Klipper 3D printer status and control.
+- [Muse Local Gateway connector for Muse](https://muse-custom-connectors.vercel.app/connectors/muse-local-gateway/): Work on your own computer over Tailscale, sandboxed.
+- [MuseTap connector for Muse](https://muse-custom-connectors.vercel.app/connectors/musetap/): Muse taps, swipes and types on your Android phone.
+- [n8n connector for Muse](https://muse-custom-connectors.vercel.app/connectors/n8n/): Run the workflows you choose.
+- [Navidrome connector for Muse](https://muse-custom-connectors.vercel.app/connectors/navidrome/): Search and browse your own music library.
+- [Neon connector for Muse](https://muse-custom-connectors.vercel.app/connectors/neon/): Serverless Postgres projects and branches.
+- [Netlify connector for Muse](https://muse-custom-connectors.vercel.app/connectors/netlify/): Sites, deploys and forms.
+- [NewsAPI connector for Muse](https://muse-custom-connectors.vercel.app/connectors/newsapi/): News headlines and articles search.
+- [Nextcloud connector for Muse](https://muse-custom-connectors.vercel.app/connectors/nextcloud/): Search your files, calendar and contacts on your own server.
+- [NVIDIA NIM connector for Muse](https://muse-custom-connectors.vercel.app/connectors/nvidia-nim/): Free hosted Kimi, GLM, Nemotron and more.
+- [OBS Studio connector for Muse](https://muse-custom-connectors.vercel.app/connectors/obs-studio/): Build and switch OBS scenes by describing them.
+- [Obsidian connector for Muse](https://muse-custom-connectors.vercel.app/connectors/obsidian/): Search and write notes in your local vault.
+- [OctoPrint connector for Muse](https://muse-custom-connectors.vercel.app/connectors/octoprint/): 3D printer status, jobs and webcam.
+- [OneDrive connector for Muse](https://muse-custom-connectors.vercel.app/connectors/onedrive/): OneDrive files and folders.
+- [Open Food Facts connector for Muse](https://muse-custom-connectors.vercel.app/connectors/open-food-facts/): Check nutrition and allergens by barcode or name.
+- [Open Library connector for Muse](https://muse-custom-connectors.vercel.app/connectors/open-library/): Search books, authors and editions.
+- [Open-Meteo connector for Muse](https://muse-custom-connectors.vercel.app/connectors/open-meteo/): Free weather and air quality, no key needed.
+- [OpenAI API connector for Muse](https://muse-custom-connectors.vercel.app/connectors/openai/): OpenAI models for second opinions and drafting.
+- [OpenLore connector for Muse](https://muse-custom-connectors.vercel.app/connectors/openlore/): Search your team’s knowledge base.
+- [OpenRouter connector for Muse](https://muse-custom-connectors.vercel.app/connectors/openrouter/): Ask hundreds of AI models with one key.
+- [OpenWeatherMap connector for Muse](https://muse-custom-connectors.vercel.app/connectors/openweathermap/): Weather, forecasts and air pollution.
+- [Oura Ring connector for Muse](https://muse-custom-connectors.vercel.app/connectors/oura/): Sleep, readiness, activity and heart rate.
+- [Paddle connector for Muse](https://muse-custom-connectors.vercel.app/connectors/paddle/): Payments, subscriptions and customers.
+- [Paperless-ngx connector for Muse](https://muse-custom-connectors.vercel.app/connectors/paperless-ngx/): Search your scanned documents.
+- [Parallel Search connector for Muse](https://muse-custom-connectors.vercel.app/connectors/parallel/): Search the web and read pages.
+- [Patreon connector for Muse](https://muse-custom-connectors.vercel.app/connectors/patreon/): Campaigns, members and posts.
+- [Perplexity API connector for Muse](https://muse-custom-connectors.vercel.app/connectors/perplexity/): Search-grounded answers with citations.
+- [Pexels connector for Muse](https://muse-custom-connectors.vercel.app/connectors/pexels/): Free stock photos and videos.
+- [PhotoPrism connector for Muse](https://muse-custom-connectors.vercel.app/connectors/photoprism/): Search your self-hosted photo library by label, place or date.
+- [Pi Muse connector for Muse](https://muse-custom-connectors.vercel.app/connectors/pi-muse-connector/): Hand coding tasks to the Pi agent on your computer.
+- [Pipedrive connector for Muse](https://muse-custom-connectors.vercel.app/connectors/pipedrive/): Deals, people, organizations and activities.
+- [Plain connector for Muse](https://muse-custom-connectors.vercel.app/connectors/plain/): Customer support threads and customers.
+- [Plex connector for Muse](https://muse-custom-connectors.vercel.app/connectors/plex/): Search and play your Plex library.
+- [Podbean connector for Muse](https://muse-custom-connectors.vercel.app/connectors/podbean/): Podcast episodes and publishing.
+- [Polar connector for Muse](https://muse-custom-connectors.vercel.app/connectors/polar/): Check products, orders and subscriptions in your store.
+- [Polymarket connector for Muse](https://muse-custom-connectors.vercel.app/connectors/polymarket/): Prediction market odds and events.
+- [PostHog connector for Muse](https://muse-custom-connectors.vercel.app/connectors/posthog/): Product analytics, events and feature flags.
+- [Postmark connector for Muse](https://muse-custom-connectors.vercel.app/connectors/postmark/): Transactional email sending and stats.
+- [Printful connector for Muse](https://muse-custom-connectors.vercel.app/connectors/printful/): Print-on-demand products and orders.
+- [Prusa Connect connector for Muse](https://muse-custom-connectors.vercel.app/connectors/prusa-connect/): Prusa printer status and jobs.
+- [Rachio connector for Muse](https://muse-custom-connectors.vercel.app/connectors/rachio/): Smart sprinkler zones and schedules.
+- [Railway connector for Muse](https://muse-custom-connectors.vercel.app/connectors/railway/): Projects, services and deployments.
+- [Ramp connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ramp/): Corporate cards, spend and bills.
+- [Ravelry connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ravelry/): Find free crochet and knitting patterns.
+- [remove.bg connector for Muse](https://muse-custom-connectors.vercel.app/connectors/remove-bg/): Remove image backgrounds.
+- [Render connector for Muse](https://muse-custom-connectors.vercel.app/connectors/render/): Services, deploys and jobs.
+- [Replicate connector for Muse](https://muse-custom-connectors.vercel.app/connectors/replicate/): Run open image, video and language models.
+- [Resend connector for Muse](https://muse-custom-connectors.vercel.app/connectors/resend/): Send email from your own domain.
+- [REST Countries connector for Muse](https://muse-custom-connectors.vercel.app/connectors/rest-countries/): Country facts for travel planning.
+- [Restream connector for Muse](https://muse-custom-connectors.vercel.app/connectors/restream/): Multistream channels and events.
+- [Roblox connector for Muse](https://muse-custom-connectors.vercel.app/connectors/roblox/): Look up Roblox users, friends and games, read-only.
+- [RSS Reader connector for Muse](https://muse-custom-connectors.vercel.app/connectors/rss-reader/): Follow websites in a swipeable reader app, with a morning digest.
+- [S3 Blob Store connector for Muse](https://muse-custom-connectors.vercel.app/connectors/s3-blob-store/): Encrypted blob storage on your own S3.
+- [Seerr connector for Muse](https://muse-custom-connectors.vercel.app/connectors/seerr/): Ask for a movie or show and Muse requests it on your server.
+- [SendGrid connector for Muse](https://muse-custom-connectors.vercel.app/connectors/sendgrid/): Email sending, lists and stats.
+- [Sentry connector for Muse](https://muse-custom-connectors.vercel.app/connectors/sentry/): Errors, issues and releases.
+- [Shippo connector for Muse](https://muse-custom-connectors.vercel.app/connectors/shippo/): Shipping labels, rates and tracking.
+- [Size Fit Profile connector for Muse](https://muse-custom-connectors.vercel.app/connectors/size-fit/): Remember your sizes and convert AU/US/UK/EU when shopping.
+- [Smartcar connector for Muse](https://muse-custom-connectors.vercel.app/connectors/smartcar/): Connected car location, battery and lock state.
+- [SmartThings connector for Muse](https://muse-custom-connectors.vercel.app/connectors/smartthings/): SmartThings devices, scenes and locations.
+- [Splitwise connector for Muse](https://muse-custom-connectors.vercel.app/connectors/splitwise/): See who owes what and add shared expenses.
+- [Square connector for Muse](https://muse-custom-connectors.vercel.app/connectors/square/): Payments, orders, catalog and customers.
+- [Supabase connector for Muse](https://muse-custom-connectors.vercel.app/connectors/supabase/): Postgres database, auth and storage projects.
+- [SwitchBot connector for Muse](https://muse-custom-connectors.vercel.app/connectors/switchbot/): SwitchBot devices, scenes and sensors.
+- [Tally connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tally/): Forms and submissions.
+- [Tapo connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tapo/): Check camera detections and sensor state at home.
+- [Tavily connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tavily/): AI search and extract for agents.
+- [Telegram connector for Muse](https://muse-custom-connectors.vercel.app/connectors/telegram/): Telegram bot messages and updates.
+- [Tesla Fleet API connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tesla-fleet-api/): Tesla vehicle state, charging and commands.
+- [Tesla Powerwall connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tesla-powerwall/): Powerwall battery and solar energy data.
+- [TickTick connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ticktick/): Manage your tasks, lists and habits.
+- [TikTok connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tiktok/): TikTok profile, videos and posting.
+- [Transistor connector for Muse](https://muse-custom-connectors.vercel.app/connectors/transistor/): Podcast shows, episodes and analytics.
+- [Trigger.dev connector for Muse](https://muse-custom-connectors.vercel.app/connectors/triggerdev/): Background jobs and task runs.
+- [Tuya connector for Muse](https://muse-custom-connectors.vercel.app/connectors/tuya/): Tuya smart-home devices and scenes.
+- [Twitch connector for Muse](https://muse-custom-connectors.vercel.app/connectors/twitch/): Streams, channels, clips and chat.
+- [Uber Direct connector for Muse](https://muse-custom-connectors.vercel.app/connectors/uber-direct/): Local delivery quotes and couriers.
+- [UniFi Protect connector for Muse](https://muse-custom-connectors.vercel.app/connectors/unifi-protect/): UniFi cameras, events and snapshots.
+- [Unsplash connector for Muse](https://muse-custom-connectors.vercel.app/connectors/unsplash/): Free high-quality photos search.
+- [Upstash connector for Muse](https://muse-custom-connectors.vercel.app/connectors/upstash/): Serverless Redis and QStash.
+- [Uptime Kuma connector for Muse](https://muse-custom-connectors.vercel.app/connectors/uptime-kuma/): See if your sites and services are up.
+- [Vapi connector for Muse](https://muse-custom-connectors.vercel.app/connectors/vapi/): Voice AI phone agents and calls.
+- [Vaultwarden connector for Muse](https://muse-custom-connectors.vercel.app/connectors/vaultwarden/): Look up logins in your own password vault.
+- [VEED connector for Muse](https://muse-custom-connectors.vercel.app/connectors/veed/): AI video editing and subtitles.
+- [Vinted connector for Muse](https://muse-custom-connectors.vercel.app/connectors/vinted/): Get alerts when matching secondhand deals are posted.
+- [Wati connector for Muse](https://muse-custom-connectors.vercel.app/connectors/wati/): Work with WhatsApp contacts, chats and campaigns.
+- [Webflow connector for Muse](https://muse-custom-connectors.vercel.app/connectors/webflow/): Webflow sites, CMS items and forms.
+- [WeChat Bridge connector for Muse](https://muse-custom-connectors.vercel.app/connectors/wechat-bridge/): Chat with Muse through WeChat.
+- [Wikidata connector for Muse](https://muse-custom-connectors.vercel.app/connectors/wikidata/): Look up structured facts with sources.
+- [Wise connector for Muse](https://muse-custom-connectors.vercel.app/connectors/wise/): Multi-currency balances, rates and transfers.
+- [X (Twitter) connector for Muse](https://muse-custom-connectors.vercel.app/connectors/x/): Posts, timelines, search and posting.
+- [xAI (Grok) connector for Muse](https://muse-custom-connectors.vercel.app/connectors/xai/): Grok models for second opinions.
+- [YNAB connector for Muse](https://muse-custom-connectors.vercel.app/connectors/ynab/): Budgets, accounts and transactions.
+- [YouTube connector for Muse](https://muse-custom-connectors.vercel.app/connectors/youtube/): Read and sort new comments on your channel.
+- [Zep connector for Muse](https://muse-custom-connectors.vercel.app/connectors/zep/): Memory layer for AI assistants.
+
+## Optional
+
+- [Sitemap](https://muse-custom-connectors.vercel.app/sitemap.xml)
+- [Official connector list (JSON)](https://muse-custom-connectors.vercel.app/official.json): names and one-line descriptions of built-in connectors

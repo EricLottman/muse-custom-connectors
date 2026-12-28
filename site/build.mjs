@@ -178,7 +178,65 @@ const jsonld = JSON.stringify({'@context': 'https://schema.org', '@graph': [
 const page = Object.entries({css, app, data, jsonld, early: js(read(SITE, 'early.js')), js: js(appJs)})
   .reduce((html, [key, value]) => html.replace(`{{${key}}}`, () => value), read(SITE, 'shell.html'));
 fs.writeFileSync(path.join(DOCS, 'index.html'), page);
-fs.writeFileSync(path.join(DOCS, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${HOME}/sitemap.xml\n`);
+fs.writeFileSync(path.join(DOCS, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${HOME}/sitemap.xml\n# llms.txt: ${HOME}/llms.txt\n`);
+// llms.txt (llmstxt.org): a plain-text map for AI assistants, generated so counts and links stay current.
+const communityCount = Object.keys(connectors).length, officialCount = Object.keys(official).length;
+const oneLine = s => String(s).replace(/\s+/g, ' ').trim();
+const mdLink = (title, url, note) => `- [${oneLine(title).replaceAll(']', '\\]')}](${url})${note ? `: ${oneLine(note)}` : ''}`;
+const sortedCommunity = Object.entries(connectors).sort(([, a], [, b]) => order(a) < order(b) ? -1 : 1);
+const sortedOfficial = Object.values(official).sort((a, b) => order(a) < order(b) ? -1 : 1);
+const intro = [
+  '# Muse Custom Connectors',
+  '',
+  `> Community setup prompts that connect your apps to Muse: ${communityCount} community connectors you add with one prompt, plus a list of ${officialCount} official connectors Muse already supports. Pick an app, send its setup prompt to Muse, and enter your credential in the secure form Muse shows.`,
+  '',
+  'Muse is Meta\'s personal AI agent. Official connectors are built in under Settings, then Connectors. Custom connectors are different: your Muse builds one in chat for a service with an API or MCP server, and keeps the credential in its secure store. There is no official catalog of those recipes; this site is that catalog.',
+  '',
+  'How setup works: copy a connector\'s setup prompt (or open it in Muse), fill in any `<bracketed>` values, and enter credentials only in Muse\'s secure form, never in chat. Start read-only, verify with a harmless call, and confirm before any write, send, purchase, or delete.',
+  '',
+  'Not sure where to start? The homepage has a master prompt: paste it into Muse and it fetches catalog.json and official.json, then suggests the 10 connectors that fit you best based on what it knows about you. It connects nothing until you pick.',
+  '',
+  'Permission scopes: "Read-only" means the recipe only reads data. "Read + write" means it can also change data, so confirm before writes. "You decide the scope" means you choose the access when setting it up; start with the least privilege the service offers.',
+  '',
+  'This is an independent community project, not affiliated with, endorsed by, or operated by Meta. Custom connectors are not reviewed by Meta; review each recipe and its source before installing.',
+  '',
+];
+const keyLinks = [
+  '## Key links',
+  '',
+  mdLink('Homepage', `${HOME}/`, 'browse and search all connectors, copy the master prompt'),
+  mdLink('Community catalog (JSON)', `${HOME}/catalog.json`, `${communityCount} community connectors with setup prompts, auth, risk notes, and sources`),
+  mdLink('Official connectors (JSON)', `${HOME}/official.json`, `${officialCount} connectors Muse already supports`),
+  mdLink('Full connector list', `${HOME}/llms-full.txt`, 'every community and official connector with a one-line summary'),
+  mdLink('GitHub repository', REPO, 'source, recipes, and contribution guide'),
+  mdLink('Request a connector', `${REPO}/issues/new?template=connector-request.yml`),
+  mdLink('Vote on open requests', `${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement`),
+  '',
+];
+fs.writeFileSync(path.join(DOCS, 'llms.txt'), [
+  ...intro, ...keyLinks,
+  '## Community connectors', '',
+  ...sortedCommunity.map(([id, c]) => mdLink(`${c.title} connector for Muse`, `${HOME}/connectors/${id}/`, c.does)),
+  '',
+  '## Optional', '',
+  mdLink('Sitemap', `${HOME}/sitemap.xml`),
+  mdLink('Official connector list (JSON)', `${HOME}/official.json`, 'names and one-line descriptions of built-in connectors'),
+  '',
+].join('\n'));
+fs.writeFileSync(path.join(DOCS, 'llms-full.txt'), [
+  ...intro, ...keyLinks,
+  `## Community connectors (${communityCount})`, '',
+  'Each link is a page with what it does, what you need, its permission scope, and the setup prompt to send Muse.',
+  '',
+  ...sortedCommunity.map(([id, c]) => mdLink(`${c.title} connector for Muse`, `${HOME}/connectors/${id}/`,
+    `${c.does} Category: ${c.category}.${c.scope ? ` Scope: ${c.scope}.` : ''} You will need: ${c.need}`)),
+  '',
+  `## Official connectors (${officialCount})`, '',
+  'These are already supported by Muse; connect them in Settings, then Connectors. No setup prompt needed.',
+  '',
+  ...sortedOfficial.map(c => `- ${oneLine(c.title)}: ${oneLine(c.does)}`),
+  '',
+].join('\n'));
 const urls = [`${HOME}/`, ...Object.keys(connectors).map(id => `${HOME}/connectors/${id}/`)];
 fs.writeFileSync(path.join(DOCS, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
