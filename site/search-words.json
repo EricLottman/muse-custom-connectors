@@ -39,7 +39,7 @@
   {"words": "errors bugs monitoring", "apps": ["sentry", "uptime-kuma", "posthog"]},
   {"words": "analytics stats", "apps": ["posthog", "langfuse", "dub"]},
   {"words": "database sql", "apps": ["supabase", "neon", "upstash", "Airtable"]},
-  {"words": "ai model models llm chatgpt gpt", "apps": ["openai", "anthropic", "gemini", "mistral", "deepseek", "groq", "xai", "cohere", "openrouter", "nvidia-nim", "huggingface", "perplexity", "cloudflare-workers-ai"]},
+  {"words": "ai model models llm chatgpt gpt agents multi-agent coordination rooms okr", "apps": ["openai", "anthropic", "gemini", "mistral", "deepseek", "groq", "xai", "cohere", "openrouter", "nvidia-nim", "huggingface", "perplexity", "cloudflare-workers-ai", "agentschat"]},
   {"words": "claude", "apps": ["anthropic"]},
   {"words": "voice speech transcribe transcription audio", "apps": ["deepgram", "cartesia", "playht", "hume-ai", "vapi", "ElevenLabs", "Otter"]},
   {"words": "meeting transcript recording", "apps": ["Granola", "Otter", "Circleback", "Zoom"]},
