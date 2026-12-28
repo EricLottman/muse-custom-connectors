@@ -135,7 +135,8 @@ const Details = () => h(Dialog, {isOpen: false, onOpenChange: noop, width: 560, 
             h(Heading, {level: 3, id: 'prompt-title'}, 'Setup prompt'),
             h(Text, {as: 'p', display: 'block', color: 'secondary', className: 'swap'}, 'Swap the parts in <brackets> for your own details.'),
             h('div', {className: 'text', 'data-f': 'prompt', tabIndex: 0})),
-          h('p', {className: 'source'}, h(Link, {href: '#', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Check the source'))))),
+          h('p', {className: 'source'}, h(Link, {href: '#', target: '_blank', rel: 'noopener', hasUnderline: true}, 'Check the source')),
+          h('p', {className: 'source fullpage'}, h(Link, {href: '#', hasUnderline: true}, 'Full page for this connector'))))),
   }));
 
 export const Page = ({connectors, all, themes, repo, master}) => h(React.Fragment, null,
@@ -159,7 +160,7 @@ export const Page = ({connectors, all, themes, repo, master}) => h(React.Fragmen
             h('p', {className: 'hint found', role: 'status', hidden: true}, h('span'), h('button', {type: 'button', className: 'as-link'}, 'Clear'))),
           h('div', {className: 'scroll'},
             h(List, {className: 'list short'}, all.map(([id, c]) =>
-              h(ListItem, {key: id, href: c.official ? `https://muse.ai/?prompt=${encodeURIComponent(`Connect my ${c.title} account`)}` : `#${id}`, 'data-id': id, 'data-keys': c.keys.trim() || undefined, 'data-more': c.ask ? c.does : undefined,
+              h(ListItem, {key: id, href: c.official ? `https://muse.ai/?prompt=${encodeURIComponent(`Connect my ${c.title} account`)}` : `connectors/${id}/`, 'data-id': id, 'data-keys': c.keys.trim() || undefined, 'data-more': c.ask ? c.does : undefined,
                 label: h(React.Fragment, null, h('span', {className: 'name'}, c.title), c.official && h(React.Fragment, null, ' ', h(Official))), description: c.ask || c.does, startContent: h(Tile, {c, px: 44})}))),
             h('p', {className: 'all'}, h('button', {type: 'button', className: 'pill pill-action'}, `Show all ${all.length} apps`)),
             h('p', {className: 'none', hidden: true}, 'Nothing for that yet. Try an everyday word like music or money, or ',
