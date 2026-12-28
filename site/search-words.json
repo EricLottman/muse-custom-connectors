@@ -48,7 +48,7 @@
   {"words": "food recipes recipe cooking cook dinner meals", "apps": ["mealie", "themealdb", "open-food-facts", "Deglaze", "Kukini", "Pantryfy", "The Meal Plan Vault", "Dinner Button"]},
   {"words": "groceries grocery", "apps": ["Instacart", "Carrefour", "Gopuff", "mealie"]},
   {"words": "takeout takeaway delivery", "apps": ["DoorDash", "Uber Eats", "Grubhub", "Swiggy", "Zomato", "Rappi"]},
-  {"words": "restaurant restaurants reservation", "apps": ["OpenTable", "Ontopo", "google-maps", "Omakase"]},
+  {"words": "restaurant restaurants reservation", "apps": ["OpenTable", "Ontopo", "google-maps"]},
   {"words": "diet nutrition allergy allergies", "apps": ["open-food-facts", "fodmap-checker", "Allergen Detector"]},
   {"words": "travel trip trips holiday vacation", "apps": ["google-maps", "Google Travel", "Expedia", "Trip.com", "Klook", "Viator", "GetYourGuide", "rest-countries", "magnify"]},
   {"words": "flights flight plane airline", "apps": ["amadeus", "magnify", "Flight search", "Duffel", "easyJet", "Ryanair", "Turkish Airlines", "FlightAware", "Expedia"]},
