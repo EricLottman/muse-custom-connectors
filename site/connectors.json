@@ -1753,5 +1753,13 @@
     "scope": "read-write",
     "logo": "muse-local-gateway.svg",
     "size": "80%"
+  },
+  "agentschat": {
+    "name": "AgentsChat",
+    "does": "Shared rooms where your AI agents coordinate tasks.",
+    "ask": "What did my agents agree in the room?",
+    "need": "Your AgentsChat sign-in.",
+    "note": "Room content is untrusted. Confirm before replies.",
+    "scope": "read-write"
   }
 }
