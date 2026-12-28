@@ -26,7 +26,7 @@
 
   // The list. A wide screen shows the chosen app beside it; a narrow one opens the app over the page.
   const wide = matchMedia('(min-width: 861px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const list = $('.list'), scroller = $('.scroll'), rows = [...list.children], byId = new Map(rows.map(r => [r.dataset.id, r]));
+  const list = $('.list'), rows = [...list.children], byId = new Map(rows.map(r => [r.dataset.id, r]));
   const parts = row => row.querySelectorAll('a > span'), nameOf = row => row.querySelector('.name').textContent, lineOf = row => parts(row)[1].textContent;
   const info = id => {
     const row = byId.get(id);
@@ -61,10 +61,10 @@
     rows.forEach(r => { const on = r.dataset.id === c.id; r.classList.toggle('chosen', on); const a = r.querySelector('a'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     dialog.querySelectorAll('*').forEach(n => { if (n.scrollTop) n.scrollTop = 0; });
   };
-  // Keep the chosen row in view without moving the page.
+  // Bring the chosen row into view, for a link that points at one app.
   const reveal = id => {
-    const row = byId.get(id).getBoundingClientRect(), box = scroller.getBoundingClientRect();
-    if (row.top < box.top || row.bottom > box.bottom) scroller.scrollTop += row.top - box.top - box.height / 3;
+    const row = byId.get(id).getBoundingClientRect();
+    if (row.top < $('.search').offsetHeight || row.bottom > innerHeight) scrollTo({top: scrollY + row.top - innerHeight * .4, behavior: 'instant'});
   };
 
   // The address holds the open connector, so each one can be linked to. On a narrow screen Back closes it.
@@ -73,7 +73,8 @@
     if (wide.matches) {
       if (over()) dialog.close();
       dialog.open = true; dialog.setAttribute('role', 'region');
-      fill(c ?? current ?? info('garmin') ?? info(rows[0].dataset.id)); reveal(current.id);
+      fill(c ?? current ?? info(rows.find(r => Object.hasOwn(data, r.dataset.id)).dataset.id));
+      if (c) reveal(c.id);
       return;
     }
     dialog.removeAttribute('role');
@@ -217,7 +218,7 @@
 
   $('.search').hidden = false;
   const none = $('.none'), found = $('.found'), tries = $('.tries');
-  let expanded = false, hits = rows;
+  let expanded = false, hits = rows, last = '';
   const filter = () => {
     const text = input.value.trim(), r = search(text), split = $('.split');
     hits = r.hits;
@@ -228,11 +229,10 @@
     tries.hidden = !!text; found.hidden = !text; none.hidden = !!hits.length;
     found.firstElementChild.textContent = !hits.length ? 'Nothing found' : r.guess ? `Showing results for “${r.guess}”` : `${hits.length} found, best match first`;
     mark(hits, r.words);
-    scroller.scrollTop = 0;
-    if (!wide.matches && split.getBoundingClientRect().top < 0) scrollTo({top: scrollY + split.getBoundingClientRect().top, behavior: 'instant'});
+    if (text !== last && split.getBoundingClientRect().top < 0) scrollTo({top: scrollY + split.getBoundingClientRect().top, behavior: 'instant'});
+    last = text;
     if (!wide.matches || !current) return;
     if (text && hits.length && !shown.has(byId.get(current.id))) fill(info(hits[0].dataset.id));
-    if (!text) reveal(current.id);
   };
   $('.all button').addEventListener('click', () => { expanded = true; filter(); rows[30].querySelector('a').focus({preventScroll: true}); });
   input.addEventListener('input', filter);
@@ -345,6 +345,4 @@
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; watch(); }).observe(hero);
 
   filter(); paint(); sync(); watch();
-  // A shared link opens on its app, not at the top of the page.
-  if (wide.matches && fromHash()) $('#connectors').scrollIntoView({behavior: 'instant'});
 })();
