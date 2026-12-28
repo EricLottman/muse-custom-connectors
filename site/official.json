@@ -636,7 +636,7 @@
     {
       "name": "GetYourGuide",
       "category": "Official directory",
-      "does": "Use to find tours, tickets and activities on GetYourGuide."
+      "does": "Find tours, tickets and activities."
     },
     {
       "name": "Gift Genius",
@@ -1026,7 +1026,7 @@
     {
       "name": "Lovable",
       "category": "Official directory",
-      "does": "Lovable connects through its own sign-in page, so never ask for tokens or credentials in chat.",
+      "does": "Build apps and websites by describing them.",
       "logo": "https://icon.horse/icon/lovable.dev"
     },
     {
@@ -1038,7 +1038,7 @@
     {
       "name": "Lugg",
       "category": "Official directory",
-      "does": "Use to get quotes and book moves between US addresses.",
+      "does": "Get quotes and book moves between US addresses.",
       "logo": "https://icon.horse/icon/lugg.com"
     },
     {
@@ -1452,7 +1452,7 @@
     {
       "name": "Replit",
       "category": "Official directory",
-      "does": "Replit connects through its own sign-in page, so never ask for tokens or credentials in chat.",
+      "does": "Build and run apps in your Replit account.",
       "logo": "logos/official/replit.svg"
     },
     {
@@ -1653,7 +1653,7 @@
     {
       "name": "Spotify",
       "category": "Official directory",
-      "does": "For a spoken request on a call to start music, a podcast, an episode or an audiobook, follow Voice playback below.",
+      "does": "Play and manage your music and podcasts.",
       "logo": "logos/official/spotify.svg"
     },
     {
@@ -1896,7 +1896,7 @@
     {
       "name": "Vercel",
       "category": "Official directory",
-      "does": "Use to inspect Vercel projects and deployments and make approved changes and purchases.",
+      "does": "Check your projects and deployments, and make changes you approve.",
       "logo": "logos/official/vercel.svg"
     },
     {
