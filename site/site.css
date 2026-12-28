@@ -113,7 +113,7 @@ p { margin: 0; }
 .found { justify-content: space-between; }
 .as-link { min-height: 44px; padding: 0 2px; border: 0; background: none; color: var(--color-text-accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .scroll { margin-inline: -10px; }
-.list a { scroll-margin-block: 130px 24px; }
+.list a { scroll-margin-block: 130px 90px; }
 .list { overflow: visible; display: block; margin: 0; padding: 0; list-style: none; }
 .list li { gap: 14px; min-height: 68px; padding: 8px 10px; border-radius: min(var(--radius-element), 16px); background: none; cursor: pointer; }
 .list li:hover { background: var(--color-overlay-hover); }
@@ -137,10 +137,14 @@ p { margin: 0; }
 .how li::after { background: var(--color-accent); transform: scaleX(0); transform-origin: 0 0; transition: transform .975s var(--ease); }
 .how .past::after { transform: none; }
 footer { margin-top: 72px; padding-block: 26px 40px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; }
 footer p { max-width: 82ch; font-size: 15px; }
+footer .sponsor { gap: 8px; margin: 0; }
+.sponsor svg { color: light-dark(#bf3989, #db61a2); }
+.sponsor:hover svg { color: inherit; }
 
 /* Astryx opens dialogs from React. This page has none, so follow the browser's own open state. */
-dialog[open] { position: sticky; top: 0; display: flex; width: 100%; max-width: none; height: auto; max-height: 100dvh; margin: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1; transform: none; animation: none; min-height: 0; overflow: hidden; }
+dialog[open] { position: sticky; top: 0; display: flex; width: 100%; max-width: none; height: auto; max-height: calc(100dvh - 64px); margin: 0; border-radius: 0; background: none; box-shadow: none; opacity: 1; transform: none; animation: none; min-height: 0; overflow: hidden; }
 dialog > div { width: 100%; max-height: none; }
 dialog .astryx-layout, dialog .astryx-layout > div, dialog div:has(> .astryx-layout-content) { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
 dialog .astryx-layout > div > div { flex: 1 1 auto; min-height: 0; }
@@ -191,6 +195,12 @@ dl dd { color: var(--soft); font-size: 17px; line-height: 1.5; }
   .pitch .cta > * { flex: 1 1 100%; padding-inline: 14px; }
   .pitch .master-note { min-height: 4.5em; }
   .top { gap: 0 10px; }
+}
+/* Wide screens: the list is long, so the footer stays in reach at the bottom of the window. */
+@media (min-width: 861px) {
+  footer { position: sticky; bottom: 0; z-index: 3; margin-top: 40px; padding-block: 9px; border-top: 1px solid var(--line); background: var(--color-background-body); }
+  footer .wrap { flex-wrap: nowrap; justify-content: space-between; }
+  footer p { font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 }
 /* Narrow screens: a chosen app opens over the list. */
 @media (max-width: 860px) {
