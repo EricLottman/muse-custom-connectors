@@ -506,7 +506,7 @@
     {
       "name": "Expedia",
       "category": "Official directory",
-      "does": "Before a user-facing search or booking, read Hotel Booking, which compares Expedia with other sources, and checkout.",
+      "does": "Search and book hotels and trips.",
       "logo": "logos/official/expedia.svg"
     },
     {
@@ -524,7 +524,7 @@
     {
       "name": "Fever",
       "category": "Official directory",
-      "does": "Event Tickets owns choosing tickets and checkout.",
+      "does": "Find events and tickets near you.",
       "logo": "https://icon.horse/icon/feverup.com"
     },
     {
@@ -535,7 +535,7 @@
     {
       "name": "Figma",
       "category": "Official directory",
-      "does": "Figma connects through OAuth with dynamic client registration, and Muse keeps the generated client secret outside the conversation.",
+      "does": "Work with your Figma design files.",
       "logo": "logos/official/figma.svg"
     },
     {
@@ -855,7 +855,7 @@
     {
       "name": "Instagram",
       "category": "Official directory",
-      "does": "Direct messages use the separate Instagram Messages connector and its own connection.",
+      "does": "Work with your Instagram account. Direct messages use a separate connector.",
       "logo": "logos/official/instagram.svg"
     },
     {
@@ -1219,7 +1219,7 @@
     {
       "name": "OpenTable",
       "category": "Official directory",
-      "does": "Restaurant Reservations compares OpenTable with the restaurant's own route and other platforms.",
+      "does": "Find and book restaurant tables.",
       "logo": "https://icon.horse/icon/opentable.com"
     },
     {
@@ -1310,7 +1310,7 @@
     {
       "name": "Personal Agent Protocol",
       "category": "Official directory",
-      "does": "Muse's browser uses the API of companies that publish a Personal Agent Protocol document for Poppy 0.3 or 0.4.",
+      "does": "Lets Muse's browser work directly with companies that support this protocol.",
       "logo": "https://icon.horse/icon/personalagentprotocol.com"
     },
     {
@@ -1486,7 +1486,7 @@
     {
       "name": "Ryanair",
       "category": "Official directory",
-      "does": "Flight Booking owns comparing flight sources and presenting flights.",
+      "does": "Search Ryanair flights and fares.",
       "logo": "logos/official/ryanair.svg"
     },
     {
@@ -1799,7 +1799,7 @@
     {
       "name": "Threads",
       "category": "Official directory",
-      "does": "Inboxes and message threads use the separate Threads Messages connector and its own connection.",
+      "does": "Work with your Threads account. Direct messages use a separate connector.",
       "logo": "logos/official/threads.svg"
     },
     {
@@ -1810,7 +1810,7 @@
     {
       "name": "Ticketmaster",
       "category": "Official directory",
-      "does": "Event Tickets compares Ticketmaster with official box offices and resale.",
+      "does": "Find event tickets.",
       "logo": "logos/official/ticketmaster.svg"
     },
     {
@@ -1821,7 +1821,7 @@
     {
       "name": "TIX – theatre and live event ticket deals",
       "category": "Official directory",
-      "does": "TIX – theatre and live event ticket deals."
+      "does": "Find theatre and live event ticket deals."
     },
     {
       "name": "Todoist",
@@ -1880,7 +1880,7 @@
     {
       "name": "Uber Courier",
       "category": "Official directory",
-      "does": "Request local deliveries through Uber, which connects users with independent."
+      "does": "Request local deliveries through Uber."
     },
     {
       "name": "Uber Eats",
@@ -1896,7 +1896,7 @@
     {
       "name": "Vercel",
       "category": "Official directory",
-      "does": "Check your projects and deployments, and make changes you approve.",
+      "does": "Check your projects and deployments, and make changes and purchases you approve.",
       "logo": "logos/official/vercel.svg"
     },
     {
@@ -2018,7 +2018,7 @@
     {
       "name": "Xero",
       "category": "Official directory",
-      "does": "Connecting Xero requires a Xero account with access to the target organisation.",
+      "does": "Work with your Xero accounting. Needs access to the organisation.",
       "logo": "logos/official/xero.svg"
     },
     {
@@ -2029,7 +2029,7 @@
     {
       "name": "Zapier",
       "category": "Official directory",
-      "does": "Zapier's sign-in grants identity access only, so Muse's connector permissions decide what counts as read-only.",
+      "does": "Connect Muse to the apps you use in Zapier.",
       "logo": "logos/official/zapier.svg"
     },
     {
