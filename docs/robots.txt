@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://muse-custom-connectors.vercel.app/sitemap.xml
+# llms.txt: https://muse-custom-connectors.vercel.app/llms.txt
