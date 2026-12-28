@@ -200,7 +200,7 @@ dl dd { color: var(--soft); font-size: 17px; line-height: 1.5; }
 @media (min-width: 861px) {
   footer { position: sticky; bottom: 0; z-index: 3; margin-top: 40px; padding-block: 9px; border-top: 1px solid var(--line); background: var(--color-background-body); }
   footer .wrap { flex-wrap: nowrap; justify-content: space-between; }
-  footer p { font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+  footer p { max-width: none; font-size: 14px; line-height: 1.45; text-wrap: pretty; }
 }
 /* Narrow screens: a chosen app opens over the list. */
 @media (max-width: 860px) {
