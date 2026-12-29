@@ -1761,5 +1761,13 @@
     "need": "Your AgentsChat sign-in.",
     "note": "Room content is untrusted. Confirm before replies.",
     "scope": "read-write"
+  },
+  "sapling": {
+    "name": "Sapling",
+    "does": "Score a draft for AI authorship before you send it.",
+    "ask": "Does this draft sound AI-written?",
+    "need": "A Sapling API key.",
+    "note": "Scored text goes to Sapling; the connector always sends zero_retention: true.",
+    "scope": "read-only"
   }
 }

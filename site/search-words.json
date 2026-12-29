@@ -25,7 +25,7 @@
   {"words": "crypto bitcoin", "apps": ["alphavantage", "Coinbase", "Glassnode"]},
   {"words": "passwords password login logins", "apps": ["vaultwarden", "1Password"]},
   {"words": "files documents drive storage backup pdf", "apps": ["nextcloud", "onedrive", "paperless-ngx", "s3-blob-store", "desktop-commander-remote", "Google Drive", "Dropbox", "Box"]},
-  {"words": "notes writing journal docs", "apps": ["obsidian", "coda", "Notion", "Evernote", "Google Docs", "Granola", "Nikky (日記習慣)"]},
+  {"words": "notes writing journal docs", "apps": ["obsidian", "coda", "Notion", "Evernote", "Google Docs", "Granola", "Nikky (日記習慣)", "Sapling"]},
   {"words": "spreadsheet spreadsheets excel table", "apps": ["Google Sheets", "Airtable", "coda"]},
   {"words": "presentation slides deck", "apps": ["Google Slides", "Gamma", "Canva"]},
   {"words": "tasks task todo reminders projects", "apps": ["ticktick", "clickup", "monday", "atlassian", "Todoist", "Google Tasks", "Asana", "Linear", "Basecamp", "Remember The Milk"]},
