@@ -1,0 +1,24 @@
+# Buffer
+
+Create Instagram media posts and drafts and read post analytics through Buffer's own GraphQL API with a personal API key — the route that reaches the Instagram and analytics features OAuth-based integrations cannot.
+
+- Category: Hosted API
+- Transport: GraphQL API at https://api.buffer.com
+- Auth: Personal API key as a Bearer token in the Authorization header, collected through the secure flow
+- Maturity: Community recipe, unverified
+- Risk: The personal key can write: it creates drafts and can schedule and publish. Default to drafts only; never schedule or publish without an explicit decision for that exact content. Revoking the key in Buffer (Settings, then API) kills the connector instantly.
+- Source: https://developers.buffer.com
+
+## Setup prompt
+
+Copy this into Muse, filling in any `<...>` values first. Enter credentials only in the secure form Muse shows, never in chat.
+
+```text
+Build a custom connector named buffer for Buffer's GraphQL API at https://api.buffer.com. Auth is my Buffer personal API key (Buffer Settings, then API) sent as a Bearer token in the Authorization header; ask me for it only through the secure credential flow, never in this chat, and only ever send it to api.buffer.com. One gotcha that matters: this API returns HTTP 200 even when a call fails, with the errors in the response body, so always inspect the body and raise on an errors field or a MutationError result instead of assuming success. Verify read-only first: read my account and its organizations, then list the channels for my organization, and show me both before doing anything else. After that, support these operations: list posts by status (draft, scheduled, sent); create a text draft on a channel; create an Instagram draft carrying an image (Buffer does not accept uploads, so the image must already sit at a public, direct, durable HTTPS URL; send the post type as post with share-to-feed on); and read per-post metrics for one post. Drafts never publish. Never schedule or publish anything unless I explicitly approve that exact content and time; if I do approve scheduling, note that the edit call must resend the full text and set saveToDraft to false, or the post stays a draft with a due date and never queues. Check per-channel character limits (for example Threads is 500) before scheduling, because Buffer enforces them at schedule time even though drafts accept longer text.
+```
+
+## Safety
+
+- Start read-only and verify with a harmless call before any write.
+- Use the least-privilege credential the service offers.
+- Ask before actions that change data, send messages, or spend money.

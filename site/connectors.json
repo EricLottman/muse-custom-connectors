@@ -1761,5 +1761,13 @@
     "need": "Your AgentsChat sign-in.",
     "note": "Room content is untrusted. Confirm before replies.",
     "scope": "read-write"
+  },
+  "buffer": {
+    "name": "Buffer",
+    "does": "Draft and schedule social posts and read their analytics.",
+    "ask": "Draft an Instagram post for me",
+    "need": "A Buffer account and its personal API key.",
+    "note": "The key can publish. Keep the connector drafts-only.",
+    "scope": "read-write"
   }
 }
