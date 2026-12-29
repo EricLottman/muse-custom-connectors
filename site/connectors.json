@@ -1761,5 +1761,13 @@
     "need": "Your AgentsChat sign-in.",
     "note": "Room content is untrusted. Confirm before replies.",
     "scope": "read-write"
+  },
+  "webull": {
+    "name": "Webull",
+    "does": "See Webull balances, positions and orders, read-only.",
+    "ask": "What are my Webull positions worth?",
+    "need": "A Webull OpenAPI app key and secret, kept in a local file.",
+    "note": "Read-only by construction. The secret signs locally and is never sent.",
+    "scope": "read-only"
   }
 }

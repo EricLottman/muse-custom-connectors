@@ -21,7 +21,7 @@
   {"words": "3d print printer printing", "apps": ["octoprint", "moonraker", "prusa-connect"]},
   {"words": "money budget finance spending bank banking savings", "apps": ["actual-budget", "ynab", "splitwise", "wise", "dowser", "ramp", "Cadence Money", "Money Forward ME", "PayPal", "Mercury", "Nubank", "Plaid"]},
   {"words": "subscriptions bills", "apps": ["dowser", "actual-budget", "ynab"]},
-  {"words": "stocks shares investing market", "apps": ["alphavantage", "Robinhood", "Financial Datasets", "SentiSense", "StockLens", "$Distill Markets", "polymarket"]},
+  {"words": "stocks shares investing market", "apps": ["alphavantage", "Robinhood", "Financial Datasets", "SentiSense", "StockLens", "$Distill Markets", "polymarket", "Webull"]},
   {"words": "crypto bitcoin", "apps": ["alphavantage", "Coinbase", "Glassnode"]},
   {"words": "passwords password login logins", "apps": ["vaultwarden", "1Password"]},
   {"words": "files documents drive storage backup pdf", "apps": ["nextcloud", "onedrive", "paperless-ngx", "s3-blob-store", "desktop-commander-remote", "Google Drive", "Dropbox", "Box"]},
