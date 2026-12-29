@@ -32,7 +32,7 @@
   {"words": "email mail inbox", "apps": ["Gmail", "Outlook Mail", "HEY", "Superhuman Mail", "IMAP Email", "Muse Mail", "resend", "postmark", "sendgrid"]},
   {"words": "newsletter subscribers", "apps": ["kit", "buttondown", "loops", "Beehiiv", "Klaviyo"]},
   {"words": "messages message chat sms text texting", "apps": ["telegram", "discord", "wati", "wechat-bridge", "front", "WhatsApp", "Messenger", "Slack", "Instagram Messages", "Threads Messages"]},
-  {"words": "social posts posting", "apps": ["x", "bluesky", "mastodon", "tiktok", "linkedin", "blotato", "Threads", "Instagram", "Facebook", "Hootsuite", "Postiz", "Postpone", "Buffer"]},
+  {"words": "social posts posting", "apps": ["x", "bluesky", "mastodon", "tiktok", "linkedin", "blotato", "Threads", "Instagram", "Facebook", "Hootsuite", "Postiz", "Postpone", "buffer"]},
   {"words": "tweet tweets twitter", "apps": ["x"]},
   {"words": "code coding programming developer git", "apps": ["gitlab", "deepwiki", "context7", "pi-muse-connector", "GitHub", "Replit", "Lovable"]},
   {"words": "deploy hosting server website", "apps": ["netlify", "railway", "render", "flyio", "digitalocean", "webflow", "framer", "Vercel", "Cloudflare", "Wix", "uptime-kuma"]},
