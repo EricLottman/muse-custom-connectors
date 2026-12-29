@@ -1767,7 +1767,7 @@
     "does": "Draft and schedule social posts and read their analytics.",
     "ask": "Draft an Instagram post for me",
     "need": "A Buffer account and its personal API key.",
-    "note": "The key can publish. Keep the connector drafts-only.",
+    "note": "Drafts are the default; scheduling or publishing is allowed only after explicit approval of the exact content and time.",
     "scope": "read-write"
   }
 }
